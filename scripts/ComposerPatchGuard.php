@@ -40,13 +40,8 @@ final class ComposerPatchGuard
             return;
         }
 
-        $composer = $event->getComposer();
-
-        if (! self::isPatchesPluginLoaded($composer)) {
-            return;
-        }
-
-        self::registerPackageListeners($composer);
+        // A clean install loads the patches plugin after this event.
+        self::registerPackageListeners($event->getComposer());
     }
 
     public static function recordTouchedPackage(PackageEvent $event): void
