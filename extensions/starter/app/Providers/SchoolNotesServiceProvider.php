@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace BDUHub\SchoolNotes\Providers;
 
 use App\Modules\ExtensionServiceProvider;
-use Illuminate\Support\Facades\Gate;
 use BDUHub\SchoolNotes\Models\SchoolNote;
 use BDUHub\SchoolNotes\Policies\SchoolNotePolicy;
+use Illuminate\Support\Facades\Gate;
 
 final class SchoolNotesServiceProvider extends ExtensionServiceProvider
 {

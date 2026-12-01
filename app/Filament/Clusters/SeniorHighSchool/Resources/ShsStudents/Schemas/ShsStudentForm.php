@@ -59,7 +59,7 @@ final class ShsStudentForm
                                                 ->maxLength(100),
                                             TextInput::make('nationality')
                                                 ->maxLength(100)
-                                                ->default(fn (): ?string => app(StudentConfigurationService::class)->get()['defaults']['nationality'] ?: null),
+                                                ->default(fn (): ?string => app(StudentConfigurationService::class)->defaultNationality()),
                                         ]),
                                     ]),
                             ]),

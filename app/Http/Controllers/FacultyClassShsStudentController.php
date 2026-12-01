@@ -61,7 +61,7 @@ final class FacultyClassShsStudentController extends Controller
             }
             $strand = ShsStrand::query()->findOrFail($validated['strand_id']);
 
-            $nationality = $configuration->get($class->school_id)['defaults']['nationality'] ?: null;
+            $nationality = $configuration->defaultNationality($class->school_id);
             $birthDate = Carbon::parse($validated['birth_date']);
             $age = $birthDate->age;
 

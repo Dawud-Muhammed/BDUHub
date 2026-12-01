@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace BDUHub\SchoolNotes\Http\Requests;
 
 use App\Models\User;
-use Illuminate\Foundation\Http\FormRequest;
 use BDUHub\SchoolNotes\Models\SchoolNote;
+use Illuminate\Foundation\Http\FormRequest;
 
 final class StoreSchoolNoteRequest extends FormRequest
 {

@@ -46,7 +46,7 @@ final class PortalPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->brandName(fn (): string => $this->settings->getPortalName())
-            ->brandLogo(fn (): ?string => $this->settings->logo ? $this->settings->getLogo() : asset('images/bduhub-wordmark.svg'))
+            ->brandLogo(fn (): string => $this->settings->logo ? $this->settings->getLogo() : asset('images/bduhub-wordmark.svg'))
             ->brandLogoHeight('3rem')
             ->favicon(fn (): string => $this->settings->getFavicon())
             ->colors([

@@ -54,6 +54,10 @@ return new class extends Migration
             ->whereIn('name', array_keys($siteDefaults))
             ->lockForUpdate()->get(['id', 'name', 'payload'])
             ->each(function (object $row) use ($siteDefaults): void {
+                if (! is_string($row->name) || ! isset($siteDefaults[$row->name]) || ! is_string($row->payload)) {
+                    return;
+                }
+
                 [$old, $new] = $siteDefaults[$row->name];
 
                 if (json_decode($row->payload, true) === $old) {
@@ -97,7 +101,11 @@ return new class extends Migration
         DB::table('general_settings')->select('id', 'seo_metadata', 'social_network')->lockForUpdate()->eachById(
             function (object $row) use ($jsonDefaults): void {
                 foreach ($jsonDefaults as $column => $fields) {
-                    $old = json_decode((string) $row->{$column}, true);
+                    $payload = $row->{$column};
+                    if (! is_string($payload)) {
+                        continue;
+                    }
+                    $old = json_decode($payload, true);
                     if (! is_array($old)) {
                         continue;
                     }

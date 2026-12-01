@@ -184,10 +184,10 @@ final class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->domain($domain)
             ->brandName(fn (): string => $settings->getAppName())
-            ->brandLogo(fn (): ?string => $settings->logo ? $settings->getLogo() : asset('images/bduhub-wordmark.svg'))
+            ->brandLogo(fn (): string => $settings->logo ? $settings->getLogo() : asset('images/bduhub-wordmark.svg'))
             ->brandLogoHeight('3rem')
             ->passwordReset()
-            ->favicon(fn (): ?string => $settings->getFavicon())
+            ->favicon(fn (): string => $settings->getFavicon())
             ->login()
 
             ->navigationGroups([

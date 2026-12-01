@@ -7,13 +7,13 @@ namespace BDUHub\SchoolNotes\Http\Controllers;
 use App\Models\School;
 use App\Models\User;
 use App\Services\TenantContext;
+use BDUHub\SchoolNotes\Http\Requests\StoreSchoolNoteRequest;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
-use BDUHub\SchoolNotes\Http\Requests\StoreSchoolNoteRequest;
-use BDUHub\SchoolNotes\Models\SchoolNote;
 
 final class SchoolNoteController
 {

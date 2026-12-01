@@ -9,9 +9,9 @@ use App\Modules\ModuleManifestRepository;
 use App\Modules\ModulePermissionService;
 use App\Modules\ModuleStateRepository;
 use App\Services\TenantContext;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia;
-use BDUHub\SchoolNotes\Models\SchoolNote;
 
 uses(Tests\TestCase::class);
 

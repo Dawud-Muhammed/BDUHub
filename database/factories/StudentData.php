@@ -20,14 +20,16 @@ final class StudentData
     /** @return array{city: string, region: string} */
     public static function randomOrigin(): array
     {
-        return fake()->randomElement([
+        $origins = [
             ['city' => 'Bahir Dar', 'region' => 'Amhara'],
             ['city' => 'Gondar', 'region' => 'Amhara'],
             ['city' => 'Dessie', 'region' => 'Amhara'],
             ['city' => 'Adama', 'region' => 'Oromia'],
             ['city' => 'Hawassa', 'region' => 'Sidama'],
             ['city' => 'Addis Ababa', 'region' => 'Addis Ababa'],
-        ]);
+        ];
+
+        return $origins[array_rand($origins)];
     }
 
     public static function randomAddress(): string
@@ -57,12 +59,14 @@ final class StudentData
 
     public static function emergencyContact(): string
     {
-        $name = fake()->randomElement([...self::MALE_NAMES, ...self::FEMALE_NAMES]);
-        $parent = fake()->randomElement(self::MALE_NAMES);
+        $names = [...self::MALE_NAMES, ...self::FEMALE_NAMES];
+        $name = $names[array_rand($names)];
+        $parent = self::MALE_NAMES[array_rand(self::MALE_NAMES)];
 
         return "Guardian: {$name} {$parent} - ".self::randomPhoneNumber();
     }
 
+    /** @return array{mobile: string, whatsapp: string} */
     public static function randomContacts(): array
     {
         return ['mobile' => self::randomPhoneNumber(), 'whatsapp' => self::randomPhoneNumber()];

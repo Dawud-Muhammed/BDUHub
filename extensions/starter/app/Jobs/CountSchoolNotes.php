@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace BDUHub\SchoolNotes\Jobs;
 
+use BDUHub\SchoolNotes\Models\SchoolNote;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Cache;
-use BDUHub\SchoolNotes\Models\SchoolNote;
 
 final class CountSchoolNotes implements ShouldQueue
 {

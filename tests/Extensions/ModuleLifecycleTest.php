@@ -12,15 +12,15 @@ use App\Modules\ModuleManifestRepository;
 use App\Modules\ModulePermissionService;
 use App\Modules\ModuleStateRepository;
 use App\Services\ModuleAdminNavigationService;
+use BDUHub\SchoolNotes\Jobs\CountSchoolNotes;
+use BDUHub\SchoolNotes\Livewire\NoteSummary;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 use Filament\Panel;
 use Illuminate\Queue\CallQueuedHandler;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Queue;
-use BDUHub\SchoolNotes\Jobs\CountSchoolNotes;
-use BDUHub\SchoolNotes\Livewire\NoteSummary;
-use BDUHub\SchoolNotes\Models\SchoolNote;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 

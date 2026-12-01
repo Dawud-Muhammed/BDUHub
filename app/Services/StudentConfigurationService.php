@@ -649,6 +649,13 @@ final class StudentConfigurationService
         unset($this->resolved[self::scope($schoolId ?? $this->schoolId())]);
     }
 
+    public function defaultNationality(?int $schoolId = null): ?string
+    {
+        $nationality = data_get($this->get($schoolId), 'defaults.nationality');
+
+        return is_string($nationality) && $nationality !== '' ? $nationality : null;
+    }
+
     public function externalFor(string $type, ?int $schoolId = null): array
     {
         $external = $this->get($schoolId)['external_identifier'];

@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Illuminate\Support\Facades\Route;
 use BDUHub\SchoolNotes\Http\Controllers\SchoolNoteController;
+use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'administrators.only'])->prefix('administrators/school-notes')->name('administrators.school-notes.')->group(function (): void {
     Route::get('/', [SchoolNoteController::class, 'index'])->name('index');

@@ -34,11 +34,9 @@ final class StudentFactory extends Factory
         $academicYear = $this->faker->numberBetween(1, 4);
         $birthDate = StudentData::randomBirthDate(16 + ($academicYear - 1), 25 + ($academicYear - 1));
 
-        $firstName = $gender === Gender::Male
-            ? $this->faker->randomElement(StudentData::MALE_NAMES)
-            : $this->faker->randomElement(StudentData::FEMALE_NAMES);
-
-        $lastName = $this->faker->randomElement(StudentData::MALE_NAMES);
+        $firstNames = $gender === Gender::Male ? StudentData::MALE_NAMES : StudentData::FEMALE_NAMES;
+        $firstName = $firstNames[array_rand($firstNames)];
+        $lastName = StudentData::MALE_NAMES[array_rand(StudentData::MALE_NAMES)];
 
         return [
             'institution_id' => $schoolId,
@@ -50,7 +48,7 @@ final class StudentFactory extends Factory
             'middle_name' => $this->faker->randomElement(StudentData::MALE_NAMES),
             'last_name' => $lastName,
             'suffix' => null,
-            'email' => mb_strtolower((string) $firstName).'.'.mb_strtolower((string) $lastName).$this->faker->unique()->numerify('######').'@student.bduhub.test',
+            'email' => mb_strtolower($firstName).'.'.mb_strtolower($lastName).$this->faker->unique()->numerify('######').'@student.bduhub.test',
             'phone' => StudentData::randomPhoneNumber(),
             'birth_date' => $birthDate,
             'gender' => $gender->value,
