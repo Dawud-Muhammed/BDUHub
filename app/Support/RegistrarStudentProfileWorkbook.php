@@ -238,14 +238,12 @@ final class RegistrarStudentProfileWorkbook
         $country = app(TenantContext::class)->getCurrentSchool()?->country_code;
 
         return array_map(function (array $field) use ($options, $country): array {
-            if ($field['key'] === 'region_of_origin' && $country !== null && $country !== 'PH') {
-                $field['type'] = 'string';
-                unset($field['options']);
-            }
-
             if (in_array($field['key'], ['family_income_bracket', 'father_income_bracket', 'mother_income_bracket'], true) && $options !== []) {
                 $field['type'] = 'choice';
                 $field['options'] = $options;
+            } elseif ($field['key'] === 'region_of_origin' && $country !== null && $country !== 'PH') {
+                $field['type'] = 'string';
+                unset($field['options']);
             }
 
             return $field;

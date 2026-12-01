@@ -20,7 +20,7 @@ final class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        $this->schoolId = School::query()->where('code', 'BDU')->value('id');
+        $this->schoolId = School::query()->where('code', 'BDU')->first(['id'])?->id;
 
         // Create System Developer account
         $this->createUserWithRole(

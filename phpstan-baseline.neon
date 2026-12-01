@@ -17232,12 +17232,6 @@ parameters:
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
-			message: '#^Access to an undefined property App\\Models\\ShsStrand\|Illuminate\\Database\\Eloquent\\Collection\<int, App\\Models\\ShsStrand\>\:\:\$track_id\.$#'
-			identifier: property.notFound
-			count: 2
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
 			message: '#^Access to an undefined property App\\Models\\Student\:\:\$name\.$#'
 			identifier: property.notFound
 			count: 4
@@ -17294,7 +17288,7 @@ parameters:
 		-
 			message: '#^Binary operation "\." between non\-falsy\-string and mixed results in an error\.$#'
 			identifier: binaryOp.invalid
-			count: 2
+			count: 1
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
@@ -17322,18 +17316,6 @@ parameters:
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
-			message: '#^Cannot access offset ''contact'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Cannot access offset ''enroll_in_class'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 1
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
 			message: '#^Cannot access offset ''enrollment_id'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -17352,18 +17334,6 @@ parameters:
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
-			message: '#^Cannot access offset ''first_name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Cannot access offset ''grade_level'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
 			message: '#^Cannot access offset ''grades'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
@@ -17376,27 +17346,9 @@ parameters:
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
-			message: '#^Cannot access offset ''last_name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
 			message: '#^Cannot access offset ''late'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Cannot access offset ''lrn'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Cannot access offset ''middle_name'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 2
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
@@ -17433,12 +17385,6 @@ parameters:
 			message: '#^Cannot access offset ''status'' on mixed\.$#'
 			identifier: offsetAccess.nonOffsetAccessible
 			count: 1
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Cannot access offset ''strand_id'' on mixed\.$#'
-			identifier: offsetAccess.nonOffsetAccessible
-			count: 3
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-
@@ -18122,19 +18068,7 @@ parameters:
 		-
 			message: '#^Part \$student\-\>full_name \(mixed\) of encapsed string cannot be cast to string\.$#'
 			identifier: encapsedStringPart.nonString
-			count: 6
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Part \$validated\[''first_name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
-			path: app/Http/Controllers/FacultyClassController.php
-
-		-
-			message: '#^Part \$validated\[''last_name''\] \(mixed\) of encapsed string cannot be cast to string\.$#'
-			identifier: encapsedStringPart.nonString
-			count: 1
+			count: 5
 			path: app/Http/Controllers/FacultyClassController.php
 
 		-

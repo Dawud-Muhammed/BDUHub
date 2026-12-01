@@ -8,6 +8,7 @@ use Composer\InstalledVersions;
 use Filament\Panel;
 use Modules\LibrarySystem\Enums\DigitalRightsBasis;
 use Modules\LibrarySystem\Models\DigitalEdition;
+use PHPUnit\Framework\Assert;
 
 it('runs each extracted feature from exactly one Composer-owned package', function (string $name, string $package): void {
     $installed = app(ModuleManifestRepository::class)->installedModule($name);
@@ -47,7 +48,10 @@ it('keeps packaged Filament resources and the cashier page registered', function
 it('retains the original owner on legacy library rights records', function (): void {
     $edition = (new DigitalEdition)->newFromBuilder(['rights_basis' => 'koakademy_owned']);
 
-    expect($edition->rights_basis->label())->toBe('Original platform owner (legacy record)')
-        ->and($edition->rights_basis)->not->toBe(DigitalRightsBasis::InstitutionOwned)
+    $basis = $edition->getAttribute('rights_basis');
+    Assert::assertInstanceOf(DigitalRightsBasis::class, $basis);
+
+    expect($basis->label())->toBe('Original platform owner (legacy record)')
+        ->and($basis)->not->toBe(DigitalRightsBasis::InstitutionOwned)
         ->and(DigitalRightsBasis::from('institution_owned')->label())->toBe('University-owned work');
 });
