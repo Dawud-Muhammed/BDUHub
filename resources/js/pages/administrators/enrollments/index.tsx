@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Alert, AlertDescription, AlertTitle } from "@/components/reui/alert";
 import { Badge } from "@/components/reui/badge";
@@ -67,8 +68,8 @@ import type { Branding, BulkReportFilters, EnrollmentManagementProps, Enrollment
 
 type ViewMode = "table" | "board";
 
-const VIEW_MODE_STORAGE_KEY = "koakademy.administrators.enrollments.view_mode";
-const WORKSPACE_PREFS_STORAGE_KEY = "koakademy.administrators.enrollments.workspace_prefs";
+const VIEW_MODE_STORAGE_KEY = "bduhub.administrators.enrollments.view_mode";
+const WORKSPACE_PREFS_STORAGE_KEY = "bduhub.administrators.enrollments.workspace_prefs";
 
 const DEFAULT_WORKSPACE_PREFS: EnrollmentWorkspacePreferences = {
     defaultView: "table",
@@ -154,7 +155,7 @@ export default function AdministratorEnrollmentsIndex({
     assessment_export_options,
 }: EnrollmentManagementProps) {
     const { props } = usePage<{ branding?: Branding; flash?: { success?: string; error?: string; warning?: string } }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
 
     const [workspacePrefs, setWorkspacePrefs] = useState<EnrollmentWorkspacePreferences>(() => loadWorkspacePrefs());
     const [configSheetOpen, setConfigSheetOpen] = useState(false);

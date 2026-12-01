@@ -350,7 +350,7 @@
 
     <div class="header">
         <div class="logo-cell">
-            <img src="{{ data_get($school, 'logo', asset('logo.png')) }}" alt="School Logo" class="logo">
+            <x-pdf-logo :src="data_get($school, 'logo')" class="logo" />
         </div>
         <div class="header-text">
             <h1 class="school-name">{{ data_get($school, 'name', config('app.name')) }}</h1>

@@ -17,7 +17,7 @@ beforeEach(function (): void {
 
     config([
         'inertia.testing.ensure_pages_exist' => false,
-        'services.github.repo' => 'private-school/koakademy',
+        'services.github.repo' => 'private-school/bduhub',
         'services.github.token' => 'rejected-test-token',
     ]);
 });
@@ -30,7 +30,7 @@ function changelogPageReleasePayload(): array
         'prerelease' => true,
         'published_at' => '2026-07-20T08:15:00Z',
         'created_at' => '2026-07-20T08:15:00Z',
-        'html_url' => 'https://github.com/private-school/koakademy/releases/tag/v1.10.0-dev.10.1',
+        'html_url' => 'https://github.com/private-school/bduhub/releases/tag/v1.10.0-dev.10.1',
         'body' => "## What's Changed\n- feat: improve the mobile classroom (abcdef1)",
     ];
 }
@@ -50,7 +50,7 @@ it('retries a rejected GitHub token anonymously and shows public release notes',
             ->component('changelog')
             ->where('changelog_status', 'live')
             ->has('changelog_last_synced_at')
-            ->where('github_repo', 'private-school/koakademy')
+            ->where('github_repo', 'private-school/bduhub')
             ->where('versionInfo.commit', null)
             ->where('versionInfo.build_url', null)
             ->where('changelog.0.title', 'Mobile classroom update')
@@ -60,14 +60,14 @@ it('retries a rejected GitHub token anonymously and shows public release notes',
         );
 
     Http::assertSent(fn (Request $request): bool => $request->hasHeader('Authorization', 'Bearer rejected-test-token')
-        && $request->url() === 'https://api.github.com/repos/private-school/koakademy/releases?per_page=30');
+        && $request->url() === 'https://api.github.com/repos/private-school/bduhub/releases?per_page=30');
     Http::assertSent(fn (Request $request): bool => ! $request->hasHeader('Authorization')
-        && $request->url() === 'https://api.github.com/repos/private-school/koakademy/releases?per_page=30');
+        && $request->url() === 'https://api.github.com/repos/private-school/bduhub/releases?per_page=30');
 });
 
 it('shows an honest unavailable timeline state instead of a build metadata release', function (): void {
     Http::fake([
-        'api.github.com/repos/private-school/koakademy/releases*' => Http::response(['message' => 'Service unavailable'], 500),
+        'api.github.com/repos/private-school/bduhub/releases*' => Http::response(['message' => 'Service unavailable'], 500),
     ]);
 
     $this->get(route('changelog'))
@@ -75,7 +75,7 @@ it('shows an honest unavailable timeline state instead of a build metadata relea
         ->assertInertia(fn (Assert $page): Assert => $page
             ->component('changelog')
             ->where('changelog_status', 'unavailable')
-            ->where('github_repo', 'private-school/koakademy')
+            ->where('github_repo', 'private-school/bduhub')
             ->where('versionInfo.commit', null)
             ->where('versionInfo.build_url', null)
             ->where('changelog', [])
@@ -84,7 +84,7 @@ it('shows an honest unavailable timeline state instead of a build metadata relea
 
 it('identifies a valid but empty GitHub release history', function (): void {
     Http::fake([
-        'api.github.com/repos/private-school/koakademy/releases*' => Http::response([], 200),
+        'api.github.com/repos/private-school/bduhub/releases*' => Http::response([], 200),
     ]);
 
     $this->get(route('changelog'))
@@ -98,7 +98,7 @@ it('identifies a valid but empty GitHub release history', function (): void {
 
 it('preserves build metadata for an administrator', function (): void {
     Http::fake([
-        'api.github.com/repos/private-school/koakademy/releases*' => Http::response([changelogPageReleasePayload()]),
+        'api.github.com/repos/private-school/bduhub/releases*' => Http::response([changelogPageReleasePayload()]),
     ]);
 
     $expectedVersionInfo = app(VersionService::class)->getVersionInfo();
@@ -118,7 +118,7 @@ it('blocks unauthenticated changelog access without calling GitHub when PUBLIC_C
     config(['app.public_changelog_enabled' => false]);
 
     Http::fake([
-        'api.github.com/repos/private-school/koakademy/releases*' => Http::response([changelogPageReleasePayload()]),
+        'api.github.com/repos/private-school/bduhub/releases*' => Http::response([changelogPageReleasePayload()]),
     ]);
 
     $this->get(route('changelog'))->assertForbidden();

@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "11b2de29d5b6b6a64ce2ad40de6e2df2",
+    "content-hash": "e19007087cfecfa9c6fbedcea8b9beaf",
     "packages": [
         {
             "name": "achyutn/filament-log-viewer",
@@ -20861,6 +20861,44 @@
             "time": "2026-03-05T20:09:01+00:00"
         },
         {
+            "name": "bduhub/school-notes-starter",
+            "version": "0.1.0",
+            "version_normalized": "0.1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "extensions/starter",
+                "reference": "ebc0893f2b0e7c3bcee11310e929ed5802bcb1aa"
+            },
+            "require": {
+                "filament/filament": "^5.0",
+                "inertiajs/inertia-laravel": "^3.0",
+                "laravel/framework": "^13.0",
+                "nwidart/laravel-modules": "^13.0",
+                "php": ">=8.5.12 <8.6"
+            },
+            "type": "library",
+            "extra": {
+                "laravel": {
+                    "providers": [
+                        "BDUHub\\SchoolNotes\\Providers\\SchoolNotesServiceProvider"
+                    ]
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "BDUHub\\SchoolNotes\\": "app/"
+                }
+            },
+            "license": [
+                "AGPL-3.0-or-later"
+            ],
+            "description": "A working community extension starter for BDUHub.",
+            "transport-options": {
+                "symlink": false,
+                "relative": true
+            }
+        },
+        {
             "name": "brianium/paratest",
             "version": "v7.29.0",
             "source": {
@@ -21313,43 +21351,6 @@
                 "source": "https://github.com/iamcal/SQLParser/tree/v0.7"
             },
             "time": "2026-01-28T22:20:33+00:00"
-        },
-        {
-            "name": "koakademy/school-notes-starter",
-            "version": "0.1.0",
-            "dist": {
-                "type": "path",
-                "url": "extensions/starter",
-                "reference": "eb5edf0d1fdddd3e523fd7068a864d1bb51f2ff8"
-            },
-            "require": {
-                "filament/filament": "^5.0",
-                "inertiajs/inertia-laravel": "^3.0",
-                "laravel/framework": "^13.0",
-                "nwidart/laravel-modules": "^13.0",
-                "php": ">=8.5.12 <8.6"
-            },
-            "type": "library",
-            "extra": {
-                "laravel": {
-                    "providers": [
-                        "Koakademy\\SchoolNotes\\Providers\\SchoolNotesServiceProvider"
-                    ]
-                }
-            },
-            "autoload": {
-                "psr-4": {
-                    "Koakademy\\SchoolNotes\\": "app/"
-                }
-            },
-            "license": [
-                "AGPL-3.0-or-later"
-            ],
-            "description": "A working community extension starter for Koakademy.",
-            "transport-options": {
-                "symlink": false,
-                "relative": true
-            }
         },
         {
             "name": "larastan/larastan",
@@ -25100,6 +25101,6 @@
     "platform": {
         "php": ">=8.5.12 <8.6"
     },
-    "platform-dev": {},
+    "platform-dev": [],
     "plugin-api-version": "2.9.0"
 }

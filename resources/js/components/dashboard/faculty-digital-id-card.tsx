@@ -70,7 +70,7 @@ export function FacultyDigitalIdCard({
     const [isOpen, setIsOpen] = React.useState(false);
     const [isFlipped, setIsFlipped] = React.useState(false);
     const { props } = usePage<{ branding?: Branding }>();
-    const orgName = props.branding?.organizationShortName || "UNI";
+    const orgName = props.branding?.organizationShortName || "BDU";
 
     return (
         <TooltipProvider>

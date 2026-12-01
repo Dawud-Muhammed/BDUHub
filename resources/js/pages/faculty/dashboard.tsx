@@ -580,7 +580,7 @@ function MobileFacultyDashboard({ greeting, faculty_data, currentSemester, curre
             </div>
 
             <div className="relative z-20 -mt-4 space-y-3 px-3.5 pb-32">
-                {/* 2. KOA Official ID */}
+                {/* 2. BDU Official ID */}
                 {id_card && (
                     <section>
                         <DigitalIdCard

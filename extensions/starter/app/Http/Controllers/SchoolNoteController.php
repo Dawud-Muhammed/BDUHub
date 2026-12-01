@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Http\Controllers;
+namespace BDUHub\SchoolNotes\Http\Controllers;
 
 use App\Models\School;
 use App\Models\User;
@@ -12,8 +12,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Inertia\Inertia;
 use Inertia\Response;
-use Koakademy\SchoolNotes\Http\Requests\StoreSchoolNoteRequest;
-use Koakademy\SchoolNotes\Models\SchoolNote;
+use BDUHub\SchoolNotes\Http\Requests\StoreSchoolNoteRequest;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 
 final class SchoolNoteController
 {

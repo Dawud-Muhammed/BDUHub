@@ -122,7 +122,7 @@ export function AuthLayout({
 
     return (
         <div className="relative min-h-svh w-full overflow-x-hidden bg-background text-foreground selection:bg-primary selection:text-primary-foreground flex flex-col lg:flex-row">
-            <Head title={metaTitle ? `${metaTitle} - ${appName}` : `${appName} - Academic Management Portal`}>
+            <Head title={metaTitle || "University Portal"}>
                 <meta
                     name="description"
                     content={
@@ -325,7 +325,7 @@ export function AuthLayout({
                     <footer className="relative z-10 pt-6 text-center text-xs text-muted-foreground">
                         <div className="space-y-1">
                             <p className="hover:[&_a]:text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:transition-colors">
-                                By continuing, you agree to our{" "}
+                                Review our{" "}
                                 <Link href="/terms-of-service">Terms of Service</Link> and{" "}
                                 <Link href="/privacy-policy">Privacy Policy</Link>.
                             </p>
@@ -345,10 +345,10 @@ export function AuthLayout({
             {isSplitLayout && (
                 <div className="hidden lg:flex lg:w-1/2 lg:min-h-svh p-3 sm:p-4 lg:p-6 flex-col">
                     <div className="relative h-full w-full overflow-hidden rounded-[28px] border border-border/80 bg-card shadow-2xl flex flex-col justify-between">
-                        {/* High-Resolution Fluid Wave Abstract Artwork */}
+                        {/* Lake landscape */}
                         <img
-                            src="/images/auth-editorial-wave.webp"
-                            alt="Editorial Showcase"
+                            src="/images/bduhub-login.svg"
+                            alt=""
                             className="absolute inset-0 h-full w-full object-cover select-none pointer-events-none"
                         />
 

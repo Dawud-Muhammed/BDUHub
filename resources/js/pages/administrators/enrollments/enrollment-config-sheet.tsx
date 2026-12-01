@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { upsert as upsertEnrollmentPeriod } from "@/actions/App/Http/Controllers/AdministratorEnrollmentPeriodController";
 import { updateEnrollmentPipeline } from "@/actions/App/Http/Controllers/AdministratorSystemManagementController";
 import { Alert, AlertDescription, AlertTitle } from "@/components/reui/alert";
@@ -91,7 +92,7 @@ export function EnrollmentConfigSheet({
     pipeline,
     pipelineMeta,
     enrollmentPeriod,
-    currency = "PHP",
+    currency = campusCurrency(),
     onPipelineSaved,
 }: EnrollmentConfigSheetProps) {
     const isPolicyEngine = pipelineMeta?.engine === "policy_v1";

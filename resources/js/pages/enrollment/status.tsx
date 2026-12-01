@@ -61,7 +61,7 @@ interface EnrollmentStatusProps {
     };
 }
 
-export default function EnrollmentStatusPage({ school_name = "KoAkademy", prefill }: EnrollmentStatusProps) {
+export default function EnrollmentStatusPage({ school_name = "Bahir Dar University", prefill }: EnrollmentStatusProps) {
     const [email, setEmail] = useState(prefill?.email ?? "");
     const [referenceId, setReferenceId] = useState(prefill?.reference_id ?? "");
     const [isChecking, setIsChecking] = useState(false);

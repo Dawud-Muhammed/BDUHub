@@ -95,7 +95,7 @@ function seedDuplicatedPrograms(): void
 {
     DB::table('schools')->insert([
         'id' => 4,
-        'name' => 'KoAkademy Production Clone',
+        'name' => 'BDUHub Production Clone',
         'code' => 'KPCC',
         'created_at' => now(),
         'updated_at' => now(),

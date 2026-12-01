@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Ai\Tools\GetCurriculumProgressTool;
 use App\Enums\UserRole;
-use App\Mcp\Servers\KoAkademyServer;
+use App\Mcp\Servers\BDUHubServer;
 use App\Mcp\Tools\GetAvailableSubjectsTool;
 use App\Mcp\Tools\GetStudentChecklistTool;
 use App\Models\Course;
@@ -31,7 +31,7 @@ beforeEach(function (): void {
         'school_starting_date' => now()->startOfYear(),
         'school_ending_date' => now()->startOfYear()->addYear(),
         'semester' => 1,
-        'site_name' => 'KoAkademy Checklist Test School',
+        'site_name' => 'BDUHub Checklist Test School',
     ]);
 
     $this->admin = User::factory()->create([
@@ -72,10 +72,10 @@ it('prevents student checklist and eligibility tools from inferring hidden final
     $service = app(App\Services\GradeReleaseService::class);
     $service->publish($student, $year, 1, $this->admin);
 
-    KoAkademyServer::actingAs($user)->tool(GetStudentChecklistTool::class, [])
+    BDUHubServer::actingAs($user)->tool(GetStudentChecklistTool::class, [])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('checklist.0.grade', null)->where('checklist.0.grade_outcome', null)
         ->where('checklist.0.status', 'In Progress')->where('academic_summary.cumulative_gwa', null)->etc());
-    KoAkademyServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
+    BDUHubServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('subjects.0.status', 'currently_enrolled')->etc());
     $this->actingAs($user);
     $ai = json_decode(app(GetCurriculumProgressTool::class)->handle(new AiRequest([])), true);
@@ -83,18 +83,18 @@ it('prevents student checklist and eligibility tools from inferring hidden final
         ->and($ai['academic_summary']['cumulative_gwa'])->toBeNull();
 
     $service->updateClearance($student, $year, 1, true, null, $this->admin);
-    KoAkademyServer::actingAs($user)->tool(GetStudentChecklistTool::class, [])
+    BDUHubServer::actingAs($user)->tool(GetStudentChecklistTool::class, [])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('checklist.0.grade', '87.00')->where('checklist.0.grade_outcome', 'pass')->etc());
-    KoAkademyServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
+    BDUHubServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('subjects.0.status', 'completed')->where('subjects.0.last_grade', 87)->etc());
     $subjectEnrollment->update(['grade' => 92]);
-    KoAkademyServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
+    BDUHubServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('subjects.0.last_grade', 87)->etc());
-    KoAkademyServer::actingAs($user)->tool(GetStudentChecklistTool::class, [])
+    BDUHubServer::actingAs($user)->tool(GetStudentChecklistTool::class, [])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('checklist.0.grade', '87.00')->etc());
     expect((float) $subjectEnrollment->fresh()->grade)->toBe(92.0);
     $service->updateClearance($student, $year, 1, false, null, $this->admin);
-    KoAkademyServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
+    BDUHubServer::actingAs($user)->tool(GetAvailableSubjectsTool::class, ['year_level' => 1, 'semester' => 1])
         ->assertOk()->assertStructuredContent(fn ($json) => $json->where('subjects.0.status', 'currently_enrolled')->where('subjects.0.last_grade', null)->etc());
 });
 
@@ -172,7 +172,7 @@ it('evaluates student curriculum checklist and computes real GWA and deficiencie
         'school_id' => $this->school->id,
     ]);
 
-    $response = KoAkademyServer::actingAs($this->admin)
+    $response = BDUHubServer::actingAs($this->admin)
         ->tool(GetStudentChecklistTool::class, [
             'student_id' => $student->id,
         ]);

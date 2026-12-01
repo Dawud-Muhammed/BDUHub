@@ -1,20 +1,20 @@
 ---
 title: Model Context Protocol (MCP) Server
-description: Expose authorized KoAkademy student, academic, enrollment, and administrative tools to internal AI agents using the standard Model Context Protocol.
+description: Expose authorized BDUHub student, academic, enrollment, and administrative tools to internal AI agents using the standard Model Context Protocol.
 ---
 
 # Model Context Protocol (MCP) Server
 
-KoAkademy provides an authenticated **Model Context Protocol (MCP)** HTTP server that enables AI agents (such as OpenCode, Claude Desktop, Cursor, or custom assistants) to query and modify school administration data safely.
+BDUHub provides an authenticated **Model Context Protocol (MCP)** HTTP server that enables AI agents (such as OpenCode, Claude Desktop, Cursor, or custom assistants) to query and modify university administration data safely.
 
 Every tool invocation runs under the authenticated user's account, enforces tenant school scoping, and honors fine-grained application permissions.
 
 ## Endpoint & Transport
 
-KoAkademy implements the MCP specification (`2025-11-25`) over HTTP transport using JSON-RPC 2.0.
+BDUHub implements the MCP specification (`2025-11-25`) over HTTP transport using JSON-RPC 2.0.
 
 ```text
-POST /mcp/koakademy
+POST /mcp/bduhub
 ```
 
 ### Request Headers
@@ -24,7 +24,7 @@ POST /mcp/koakademy
 | `Authorization` | `Bearer <oauth_access_token>` or `Bearer <sanctum_personal_access_token>` | **Yes** |
 | `Content-Type` | `application/json` | **Yes** |
 | `Accept` | `application/json` | **Yes** |
-| `X-KoAkademy-School` | ID of the school to scope operations to | Optional (defaults to caller's primary school) |
+| `X-BDUHub-School` | ID of the school to scope operations to | Optional (defaults to caller's primary school) |
 
 ### Rate Limiting
 
@@ -74,7 +74,7 @@ A token with `mcp:write` alone without `mcp:read` is automatically rejected. Wil
 
 ## Tool Catalog
 
-KoAkademy registers 36 core tools across its school administration, enrollment lifecycle, curriculum, scheduling, and financial domains.
+BDUHub registers 36 core tools across its university administration, enrollment lifecycle, curriculum, scheduling, and financial domains.
 
 ### 1. Context & School Overview
 
@@ -85,8 +85,8 @@ KoAkademy registers 36 core tools across its school administration, enrollment l
 * **Sample Response:**
   ```json
   {
-    "user": { "id": 14, "name": "Maria Santos", "role": "registrar" },
-    "school": { "id": 1, "name": "School of Computer Studies", "code": "SCS" },
+    "user": { "id": 14, "name": "Hana Bekele", "role": "registrar" },
+    "school": { "id": 1, "name": "Bahir Dar University", "code": "BDU" },
     "academic_period": { "school_year": "2026 - 2027", "semester": 1 },
     "mcp": { "token_name": "OpenCode Assistant", "can_write": true }
   }
@@ -131,8 +131,8 @@ KoAkademy registers 36 core tools across its school administration, enrollment l
   {
     "id": 42,
     "student_number": "202611",
-    "name": "Eduardo Reyes",
-    "email": "eduardo.reyes@student.koakademy.edu",
+    "name": "Abel Mulu",
+    "email": "abel.mulu@student.bduhub.test",
     "status": "enrolled",
     "clearance_status": "cleared",
     "academic_year": 2,
@@ -305,9 +305,9 @@ Add the server to your OpenCode configuration (e.g. `opencode.json`). OpenCode u
 {
   "mcp": {
     "servers": {
-      "koakademy": {
+      "bduhub": {
         "type": "remote",
-        "url": "https://your-school.edu/mcp/koakademy"
+        "url": "https://your-school.edu/mcp/bduhub"
       }
     }
   }
@@ -320,13 +320,13 @@ To use a scoped API key instead (including a key with write access), disable OAu
 {
   "mcp": {
     "servers": {
-      "koakademy": {
+      "bduhub": {
         "type": "remote",
-        "url": "https://your-school.edu/mcp/koakademy",
+        "url": "https://your-school.edu/mcp/bduhub",
         "oauth": false,
         "headers": {
-          "Authorization": "Bearer {env:KOAKADEMY_MCP_TOKEN}",
-          "X-KoAkademy-School": "1"
+          "Authorization": "Bearer {env:BDUHUB_MCP_TOKEN}",
+          "X-BDUHub-School": "1"
         }
       }
     }
@@ -341,11 +341,11 @@ Use your client's remote MCP configuration and complete OAuth sign-in when promp
 ```json
 {
   "mcpServers": {
-    "koakademy": {
-      "url": "https://your-school.edu/mcp/koakademy",
+    "bduhub": {
+      "url": "https://your-school.edu/mcp/bduhub",
       "headers": {
         "Authorization": "Bearer YOUR_SANCTUM_TOKEN",
-        "X-KoAkademy-School": "1"
+        "X-BDUHub-School": "1"
       }
     }
   }
@@ -359,8 +359,8 @@ In `.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "koakademy": {
-      "url": "https://your-school.edu/mcp/koakademy",
+    "bduhub": {
+      "url": "https://your-school.edu/mcp/bduhub",
       "headers": {
         "Authorization": "Bearer YOUR_SANCTUM_TOKEN"
       }
@@ -374,11 +374,11 @@ In `.cursor/mcp.json`:
 To list available tools:
 
 ```bash
-curl -X POST https://your-school.edu/mcp/koakademy \
+curl -X POST https://your-school.edu/mcp/bduhub \
   -H "Authorization: Bearer YOUR_SANCTUM_TOKEN" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
-  -H "X-KoAkademy-School: 1" \
+  -H "X-BDUHub-School: 1" \
   -d '{
     "jsonrpc": "2.0",
     "id": 1,
@@ -390,7 +390,7 @@ curl -X POST https://your-school.edu/mcp/koakademy \
 To call a tool:
 
 ```bash
-curl -X POST https://your-school.edu/mcp/koakademy \
+curl -X POST https://your-school.edu/mcp/bduhub \
   -H "Authorization: Bearer YOUR_SANCTUM_TOKEN" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
@@ -401,7 +401,7 @@ curl -X POST https://your-school.edu/mcp/koakademy \
     "params": {
       "name": "search_students",
       "arguments": {
-        "query": "Maria"
+        "query": "Hana"
       }
     }
   }'

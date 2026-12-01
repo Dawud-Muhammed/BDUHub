@@ -1,10 +1,10 @@
 {
     "name": "EnterpriseReporting",
     "alias": "enterprise-reporting",
-    "composer_package": "koakademy/enterprise-reporting",
+    "composer_package": "bduhub/enterprise-reporting",
     "version": "0.1.0",
     "description": "Consolidated enrollment reporting across licensed schools.",
-    "author": "KoAkademy contributors",
+    "author": "BDUHub contributors",
     "license": "AGPL-3.0-or-later",
     "requires": { "core": ">=1.20.0", "php": ">=8.5", "modules": {} },
     "compatibility": { "laravel": "^13.0", "filament": "^5.0" },

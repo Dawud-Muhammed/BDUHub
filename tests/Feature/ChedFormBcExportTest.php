@@ -606,7 +606,7 @@ test('administrator can preview and download ched form bc report', function (): 
         'country_code' => 'PH',
         'curriculum_framework' => null,
         'location' => 'Session Road, Baguio City',
-        'phone' => '(074) 444-5389',
+        'phone' => '(074) 555-0101',
         'email' => 'registrar@btc.edu.ph',
     ]);
     SchoolCurriculumCapability::factory()->for($school)->create([
@@ -628,8 +628,8 @@ test('administrator can preview and download ched form bc report', function (): 
         ->assertJsonPath('type', 'ched_eform_bc')
         ->assertJsonPath('school.name', 'Baguio Technical College')
         ->assertJsonPath('school.code', 'BTC')
-        ->assertJsonPath('school.contact', '(074) 444-5389')
-        ->assertJsonPath('school.phone', '(074) 444-5389')
+        ->assertJsonPath('school.contact', '(074) 555-0101')
+        ->assertJsonPath('school.phone', '(074) 555-0101')
         ->assertJsonPath('school.email', 'registrar@btc.edu.ph')
         ->assertJsonPath('school.address', 'Session Road, Baguio City')
         ->assertJsonPath('school.location', 'Session Road, Baguio City')

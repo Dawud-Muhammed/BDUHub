@@ -17,7 +17,7 @@ final class GeographicDistributionChart extends ChartWidget
     protected ?string $heading = 'Geographic Distribution by Region';
 
     #[Override]
-    protected ?string $description = 'Student distribution across Philippine regions';
+    protected ?string $description = 'Students by reported region of origin';
 
     #[Override]
     protected string $color = 'info';

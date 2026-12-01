@@ -169,7 +169,7 @@ it('renders a stored salutation-free intro without doubling the greeting', funct
 
 it('interpolates the intro without repeating the student name', function (): void {
     $renderer = app(EmailTemplateRenderer::class);
-    $tokens = ['student_name' => 'Dana Reyes', 'organization_name' => 'KoAkademy', 'status' => 'Cleared'];
+    $tokens = ['student_name' => 'Dana Reyes', 'organization_name' => 'BDUHub', 'status' => 'Cleared'];
 
     foreach (EmailTemplateCatalog::ENROLLMENT_KEYS as $key) {
         $intro = $renderer->intro($key, $tokens);

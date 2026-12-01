@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\UserRole;
-use App\Mcp\Servers\KoAkademyServer;
+use App\Mcp\Servers\BDUHubServer;
 use App\Mcp\Tools\InvestigateStudentEnrollmentTool;
 use App\Mcp\Tools\InvestigateStudentFinancesTool;
 use App\Mcp\Tools\ManageEnrollmentTool;
@@ -33,7 +33,7 @@ beforeEach(function (): void {
         'school_starting_date' => now()->startOfYear(),
         'school_ending_date' => now()->startOfYear()->addYear(),
         'semester' => 1,
-        'site_name' => 'KoAkademy MCP Test School',
+        'site_name' => 'BDUHub MCP Test School',
     ]);
 
     $this->admin = User::factory()->create([
@@ -81,7 +81,7 @@ it('soft deletes and restores student record via ManageStudentTool', function ()
     ]);
 
     // Soft delete
-    $deleteResponse = KoAkademyServer::actingAs($this->admin)
+    $deleteResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageStudentTool::class, [
             'action' => 'soft_delete',
             'student_id' => (string) $student->id,
@@ -98,7 +98,7 @@ it('soft deletes and restores student record via ManageStudentTool', function ()
     expect($student->fresh()->trashed())->toBeTrue();
 
     // Inspect with trashed
-    $getResponse = KoAkademyServer::actingAs($this->admin)
+    $getResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageStudentTool::class, [
             'action' => 'get',
             'student_id' => (string) $student->id,
@@ -113,7 +113,7 @@ it('soft deletes and restores student record via ManageStudentTool', function ()
         });
 
     // Restore
-    $restoreResponse = KoAkademyServer::actingAs($this->admin)
+    $restoreResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageStudentTool::class, [
             'action' => 'restore',
             'student_id' => (string) $student->id,
@@ -160,7 +160,7 @@ it('previews and transfers records from one student to another', function (): vo
     ]);
 
     // Preview
-    $previewResponse = KoAkademyServer::actingAs($this->admin)
+    $previewResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageStudentTool::class, [
             'action' => 'transfer_records',
             'student_id' => (string) $studentA->id,
@@ -177,7 +177,7 @@ it('previews and transfers records from one student to another', function (): vo
         });
 
     // Execute transfer with confirm=true
-    $transferResponse = KoAkademyServer::actingAs($this->admin)
+    $transferResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageStudentTool::class, [
             'action' => 'transfer_records',
             'student_id' => (string) $studentA->id,
@@ -208,7 +208,7 @@ it('manages enrollment lifecycle including soft delete and restore via ManageEnr
     ]);
 
     // Create enrollment
-    $createResponse = KoAkademyServer::actingAs($this->admin)
+    $createResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageEnrollmentTool::class, [
             'action' => 'create',
             'student_id' => (string) $student->id,
@@ -232,7 +232,7 @@ it('manages enrollment lifecycle including soft delete and restore via ManageEnr
     $enrollmentId = $enrollment->id;
 
     // Update status
-    $statusResponse = KoAkademyServer::actingAs($this->admin)
+    $statusResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageEnrollmentTool::class, [
             'action' => 'update_status',
             'enrollment_id' => $enrollmentId,
@@ -248,7 +248,7 @@ it('manages enrollment lifecycle including soft delete and restore via ManageEnr
         });
 
     // Soft delete enrollment
-    $deleteResponse = KoAkademyServer::actingAs($this->admin)
+    $deleteResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageEnrollmentTool::class, [
             'action' => 'soft_delete',
             'enrollment_id' => $enrollmentId,
@@ -266,7 +266,7 @@ it('manages enrollment lifecycle including soft delete and restore via ManageEnr
     expect($enrollmentModel->trashed())->toBeTrue();
 
     // Restore enrollment
-    $restoreResponse = KoAkademyServer::actingAs($this->admin)
+    $restoreResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageEnrollmentTool::class, [
             'action' => 'restore',
             'enrollment_id' => $enrollmentId,
@@ -301,7 +301,7 @@ it('manages subject enrollments including grades and details via ManageSubjectEn
     $subject = Subject::factory()->create(['course_id' => $course->id, 'code' => 'CS101']);
 
     // Enroll in subject
-    $enrollResponse = KoAkademyServer::actingAs($this->admin)
+    $enrollResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageSubjectEnrollmentTool::class, [
             'action' => 'enroll',
             'student_id' => (string) $student->id,
@@ -324,7 +324,7 @@ it('manages subject enrollments including grades and details via ManageSubjectEn
     $subjectEnrollmentId = $subjectEnrollment->id;
 
     // Update grade
-    $gradeResponse = KoAkademyServer::actingAs($this->admin)
+    $gradeResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageSubjectEnrollmentTool::class, [
             'action' => 'update_grade',
             'subject_enrollment_id' => $subjectEnrollmentId,
@@ -342,7 +342,7 @@ it('manages subject enrollments including grades and details via ManageSubjectEn
         });
 
     // Drop subject
-    $dropResponse = KoAkademyServer::actingAs($this->admin)
+    $dropResponse = BDUHubServer::actingAs($this->admin)
         ->tool(ManageSubjectEnrollmentTool::class, [
             'action' => 'drop',
             'subject_enrollment_id' => $subjectEnrollmentId,
@@ -398,7 +398,7 @@ it('investigates enrollment records detecting prerequisite violations and duplic
         'school_id' => $this->school->id,
     ]);
 
-    $investigationResponse = KoAkademyServer::actingAs($this->admin)
+    $investigationResponse = BDUHubServer::actingAs($this->admin)
         ->tool(InvestigateStudentEnrollmentTool::class, [
             'student_id' => (string) $student->id,
         ]);
@@ -441,7 +441,7 @@ it('investigates finances detecting balance desynchronization and status mismatc
         'academic_year' => 1,
     ]);
 
-    $investigationResponse = KoAkademyServer::actingAs($this->admin)
+    $investigationResponse = BDUHubServer::actingAs($this->admin)
         ->tool(InvestigateStudentFinancesTool::class, [
             'student_id' => (string) $student->id,
         ]);

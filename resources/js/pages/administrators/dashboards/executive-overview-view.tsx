@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { Area, AreaChart, chartCssVars, ChartTooltip, Gauge, Grid, XAxis } from "@/components/charts";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/reui/alert";
 import { Badge } from "@/components/reui/badge";
@@ -39,8 +40,8 @@ function formatPercent(value: number): string {
     return `${new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(value)}%`;
 }
 
-function formatCurrency(amount: number, currency = "PHP"): string {
-    return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+function formatCurrency(amount: number, currency = campusCurrency()): string {
+    return new Intl.NumberFormat("en", {
         style: "currency",
         currency,
         maximumFractionDigits: 0,

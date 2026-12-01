@@ -10,7 +10,7 @@ export interface AiCircleLogoProps extends React.SVGProps<SVGSVGElement> {
 }
 
 /**
- * Universal KoAkademy AI Identity:
+ * Universal BDUHub AI Identity:
  * Mirrors the SHDR-14 dithered plasma dome orb from the AI chat welcome screen.
  *
  * - When useOrb={true}: renders the live interactive WebGL ShaderOrb (FAB, header).

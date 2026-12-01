@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 final class SubjectSeeder extends Seeder
 {
     /**
-     * Seed a complete 4-year × 2-semester CHED-aligned curriculum for all 12 college programs.
+     * Seed an illustrative four-year, two-semester curriculum for all 12 college programs.
      */
     public function run(): void
     {
@@ -155,7 +155,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('IT211', 'Data Structures and Algorithms', 2, 1, 2, 1, ['IT121']),
                 $this->sub('IT212', 'Database Management Systems', 2, 1, 2, 1, ['IT121']),
                 $this->sub('IT213', 'Object-Oriented Programming', 2, 1, 2, 1, ['IT121']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('IT221', 'Web Development 2', 2, 2, 2, 1, ['IT122', 'IT212']),
@@ -168,7 +168,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('IT312', 'Network Administration', 3, 1, 2, 1, ['IT223']),
                 $this->sub('IT313', 'Mobile Application Development', 3, 1, 2, 1, ['IT213']),
                 $this->sub('IT314', 'Information Assurance and Security 1', 3, 1, 2, 1, ['IT212']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('IT321', 'Systems Integration and Architecture', 3, 2, 2, 1, ['IT311']),
                 $this->sub('IT322', 'Information Assurance and Security 2', 3, 2, 2, 1, ['IT314']),
@@ -206,7 +206,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('CS211', 'Data Structures and Algorithms', 2, 1, 2, 1, ['CS121']),
                 $this->sub('CS212', 'Object-Oriented Programming', 2, 1, 2, 1, ['CS121']),
                 $this->sub('CS213', 'Discrete Structures 2', 2, 1, 3, 0, ['CS122']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('CS221', 'Algorithms and Complexity', 2, 2, 2, 1, ['CS211']),
@@ -219,7 +219,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('CS312', 'Operating Systems', 3, 1, 2, 1, ['CS222']),
                 $this->sub('CS313', 'Software Engineering 1', 3, 1, 2, 1, ['CS212']),
                 $this->sub('CS314', 'Programming Languages', 3, 1, 2, 1, ['CS212']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('CS321', 'Artificial Intelligence', 3, 2, 2, 1, ['CS221']),
                 $this->sub('CS322', 'Software Engineering 2', 3, 2, 2, 1, ['CS313']),
@@ -257,7 +257,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('IS211', 'Data Structures and Algorithms', 2, 1, 2, 1, ['IS121']),
                 $this->sub('IS212', 'Business Process Management', 2, 1, 2, 1, ['IS122']),
                 $this->sub('IS213', 'Financial Accounting for Information Systems', 2, 1, 2, 1, ['IS123']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('IS221', 'Information Management and Databases', 2, 2, 2, 1, ['IS211']),
@@ -270,7 +270,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('IS312', 'Application Development and Emerging Technologies', 3, 1, 2, 1, ['IS221']),
                 $this->sub('IS313', 'Quantitative Methods and Business Analytics', 3, 1, 2, 1, ['MATH111']),
                 $this->sub('IS314', 'IS Project Management 1', 3, 1, 3, 0, ['IS222']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('IS321', 'Enterprise Resource Planning Systems', 3, 2, 2, 1, ['IS311']),
                 $this->sub('IS322', 'Information Security and IS Audit', 3, 2, 2, 1, ['IS223']),
@@ -308,7 +308,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('EMC211', 'Data Structures and Algorithms', 2, 1, 2, 1, ['EMC121']),
                 $this->sub('EMC212', '2D Animation and Principles of Design', 2, 1, 1, 2, ['EMC122']),
                 $this->sub('EMC213', 'Computer Graphics Programming', 2, 1, 2, 1, ['EMC121']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('EMC221', '3D Modeling and Rigging', 2, 2, 1, 2, ['EMC212']),
@@ -321,7 +321,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('EMC312', 'Game Programming 2 and Physics', 3, 1, 2, 1, ['EMC222']),
                 $this->sub('EMC313', 'Artificial Intelligence for Games', 3, 1, 2, 1, ['EMC222']),
                 $this->sub('EMC314', 'UI/UX Design for Interactive Media', 3, 1, 2, 1, ['EMC212']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('EMC321', 'Visual Effects and Compositing', 3, 2, 1, 2, ['EMC311']),
                 $this->sub('EMC322', 'Multiplayer and Networked Game Development', 3, 2, 2, 1, ['EMC312']),
@@ -359,7 +359,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('BA211', 'Human Resource Management', 2, 1, 3, 0, ['BA111']),
                 $this->sub('BA212', 'Business Law (Obligations and Contracts)', 2, 1, 3, 0, ['BA111']),
                 $this->sub('MM211', 'Professional Salesmanship', 2, 1, 3, 0, ['MM121']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('BA221', 'Income Taxation', 2, 2, 3, 0, ['ACC111']),
@@ -372,7 +372,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('MM312', 'Retail Management', 3, 1, 3, 0, ['MM211']),
                 $this->sub('MM313', 'Digital and E-Commerce Marketing', 3, 1, 2, 1, ['MM221']),
                 $this->sub('MM314', 'Marketing Research', 3, 1, 3, 0, ['BA222']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('MM321', 'Distribution and Channel Management', 3, 2, 3, 0, ['MM312']),
                 $this->sub('MM322', 'Pricing Strategy and Analytics', 3, 2, 3, 0, ['MM311']),
@@ -410,7 +410,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('BA211', 'Human Resource Management', 2, 1, 3, 0, ['BA111']),
                 $this->sub('BA212', 'Business Law (Obligations and Contracts)', 2, 1, 3, 0, ['BA111']),
                 $this->sub('FM211', 'Banking and Financial Institutions', 2, 1, 3, 0, ['FM111']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('BA221', 'Income Taxation', 2, 2, 3, 0, ['ACC111']),
@@ -423,7 +423,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('FM312', 'Credit and Collection Management', 3, 1, 3, 0, ['FM211']),
                 $this->sub('FM313', 'Capital Markets and Fixed Income', 3, 1, 3, 0, ['FM221']),
                 $this->sub('FM314', 'Financial Research Methods', 3, 1, 3, 0, ['BA222']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('FM321', 'Risk Management and Insurance', 3, 2, 3, 0, ['FM311']),
                 $this->sub('FM322', 'Corporate Finance', 3, 2, 3, 0, ['FM311']),
@@ -461,7 +461,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('HRM211', 'Recruitment and Selection', 2, 1, 3, 0, ['HRM111']),
                 $this->sub('BA212', 'Business Law (Obligations and Contracts)', 2, 1, 3, 0, ['BA111']),
                 $this->sub('HRM212', 'Organizational Behavior', 2, 1, 3, 0, ['HRM111']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('BA221', 'Income Taxation', 2, 2, 3, 0, ['ACC111']),
@@ -474,7 +474,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('HRM312', 'Labor Laws and Legislation', 3, 1, 3, 0, ['BA212']),
                 $this->sub('HRM313', 'Labor Relations and Negotiations', 3, 1, 3, 0, ['HRM212']),
                 $this->sub('HRM314', 'Human Resource Research', 3, 1, 3, 0, ['BA222']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('HRM321', 'Organizational Development and Change', 3, 2, 3, 0, ['HRM212']),
                 $this->sub('HRM322', 'Occupational Safety and Health', 3, 2, 3, 0, ['HRM312']),
@@ -512,7 +512,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('BA211', 'Human Resource Management', 2, 1, 3, 0, ['BA111']),
                 $this->sub('BA212', 'Business Law (Obligations and Contracts)', 2, 1, 3, 0, ['BA111']),
                 $this->sub('OM211', 'Inventory Management and Control', 2, 1, 3, 0, ['OM111']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('BA221', 'Income Taxation', 2, 2, 3, 0, ['ACC111']),
@@ -525,7 +525,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('OM312', 'Facilities Planning and Layout', 3, 1, 2, 1, ['OM221']),
                 $this->sub('OM313', 'Costing and Pricing in Operations', 3, 1, 3, 0, ['ACC111']),
                 $this->sub('OM314', 'Operations Research', 3, 1, 3, 0, ['BA222']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('OM321', 'Project Management', 3, 2, 3, 0, ['OM314']),
                 $this->sub('OM322', 'Warehouse and Distribution Management', 3, 2, 3, 0, ['OM221']),
@@ -561,9 +561,9 @@ final class SubjectSeeder extends Seeder
                 $this->sub('PATHFIT2', 'Physical Activities Towards Health and Fitness 2', 1, 2, 1, 1, ['PATHFIT1']),
                 // 2nd Year - 1st Semester
                 $this->sub('HM211', 'Kitchen Essentials and Basic Food Preparation', 2, 1, 1, 2, ['HM121']),
-                $this->sub('HM212', 'Philippine Culture and Tourism Geography', 2, 1, 3, 0, ['HM111']),
+                $this->sub('HM212', 'Ethiopian Culture and Tourism Geography', 2, 1, 3, 0, ['HM111']),
                 $this->sub('HM213', 'Micro Perspective of Tourism and Hospitality', 2, 1, 3, 0, ['HM111']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('HM221', 'Supply Chain Management in Hospitality', 2, 2, 3, 0, ['HM211']),
@@ -576,7 +576,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('HM312', 'Legal Aspects in Tourism and Hospitality', 3, 1, 3, 0, ['HM213']),
                 $this->sub('HM313', 'MICE and Events Management', 3, 1, 2, 1, ['HM223']),
                 $this->sub('HM314', 'Research in Hospitality Management', 3, 1, 3, 0, ['MATH111']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('HM321', 'Hospitality Accounting and Finance', 3, 2, 3, 0, ['MATH111']),
                 $this->sub('HM322', 'Multicultural Diversity in Workplace for Hospitality', 3, 2, 3, 0, ['HM223']),
@@ -601,7 +601,7 @@ final class SubjectSeeder extends Seeder
                 // 1st Year - 1st Semester
                 $this->sub('HM111', 'Macro Perspective of Tourism and Hospitality', 1, 1, 3, 0),
                 $this->sub('TM112', 'Risk Management as Applied to Safety, Security, and Sanitation', 1, 1, 3, 0),
-                $this->sub('TM113', 'Philippine Culture and Tourism Geography', 1, 1, 3, 0),
+                $this->sub('TM113', 'Ethiopian Culture and Tourism Geography', 1, 1, 3, 0),
                 $this->sub('MATH111', 'College Algebra', 1, 1, 3, 0),
                 $this->sub('PATHFIT1', 'Physical Activities Towards Health and Fitness 1', 1, 1, 1, 1),
                 // 1st Year - 2nd Semester
@@ -614,7 +614,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('TM211', 'Tour and Travel Management', 2, 1, 2, 1, ['TM121']),
                 $this->sub('TM212', 'Quality Service Management in Tourism', 2, 1, 3, 0, ['TM121']),
                 $this->sub('TM213', 'Sustainable Tourism', 2, 1, 3, 0, ['TM122']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('TM221', 'Tour Guiding and Escorting', 2, 2, 2, 1, ['TM211']),
@@ -627,7 +627,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('TM312', 'Legal Aspects in Tourism and Hospitality', 3, 1, 3, 0, ['TM212']),
                 $this->sub('TM313', 'MICE and Destination Events Management', 3, 1, 2, 1, ['TM211']),
                 $this->sub('TM314', 'Research in Tourism Management', 3, 1, 3, 0, ['MATH111']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('TM321', 'Destination Marketing and Branding', 3, 2, 3, 0, ['TM311']),
                 $this->sub('TM322', 'Multicultural Diversity in Tourism Workplace', 3, 2, 3, 0, ['TM212']),
@@ -665,7 +665,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('HR211', 'Commercial Cooking and Menu Planning', 2, 1, 1, 2, ['HR113']),
                 $this->sub('HR212', 'Bar and Beverage Operations', 2, 1, 2, 1, ['HR112']),
                 $this->sub('HR213', 'Baking and Pastry Production', 2, 1, 1, 2, ['HR113']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('HR221', 'Banquet, Catering, and Function Management', 2, 2, 2, 1, ['HR211']),
@@ -678,7 +678,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('HR312', 'Hospitality Law and Labor Relations', 3, 1, 3, 0, ['HR223']),
                 $this->sub('HR313', 'Property Management and Reservation Systems', 3, 1, 2, 1, ['HR121']),
                 $this->sub('HR314', 'Hospitality Research Methods', 3, 1, 3, 0, ['MATH111']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('HR321', 'Hotel and Restaurant Accounting', 3, 2, 3, 0, ['HR222']),
                 $this->sub('HR322', 'Conventions and Events Management', 3, 2, 2, 1, ['HR221']),
@@ -715,8 +715,8 @@ final class SubjectSeeder extends Seeder
                 // 2nd Year - 1st Semester
                 $this->sub('CA211', 'Meat, Poultry, and Seafood Fabrication', 2, 1, 1, 2, ['CA121']),
                 $this->sub('CA212', 'Garde Manger and Cold Kitchen', 2, 1, 1, 2, ['CA121']),
-                $this->sub('CA213', 'Philippine Regional Gastronomy', 2, 1, 1, 2, ['CA121']),
-                $this->sub('GE102', 'Readings in Philippine History', 2, 1, 3, 0),
+                $this->sub('CA213', 'Ethiopian Regional Gastronomy', 2, 1, 1, 2, ['CA121']),
+                $this->sub('GE102', 'Readings in Ethiopian History', 2, 1, 3, 0),
                 $this->sub('PATHFIT3', 'Physical Activities Towards Health and Fitness 3', 2, 1, 1, 1, ['PATHFIT2']),
                 // 2nd Year - 2nd Semester
                 $this->sub('CA221', 'Asian and Oriental Cuisine', 2, 2, 1, 2, ['CA211']),
@@ -729,7 +729,7 @@ final class SubjectSeeder extends Seeder
                 $this->sub('CA312', 'Menu Engineering, Purchasing, and Cost Control', 3, 1, 3, 0, ['MATH111']),
                 $this->sub('CA313', 'Beverage Studies and Wine Pairing', 3, 1, 2, 1, ['CA222']),
                 $this->sub('CA314', 'Culinary Research and Food Product Development', 3, 1, 2, 1, ['CA113']),
-                $this->sub('RIZAL', 'Life and Works of Rizal', 3, 1, 3, 0),
+                $this->sub('CIV301', 'Citizenship and Community Engagement', 3, 1, 3, 0),
                 // 3rd Year - 2nd Semester
                 $this->sub('CA321', 'Banquet and Volume Catering Production', 3, 2, 1, 2, ['CA222']),
                 $this->sub('CA322', 'Kitchen Organization and Dining Room Service', 3, 2, 2, 1, ['CA312']),

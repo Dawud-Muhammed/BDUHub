@@ -79,17 +79,17 @@ beforeEach(function (): void {
 });
 
 it('advertises oauth registration when an mcp request is unauthenticated', function (): void {
-    $response = $this->postJson('/mcp/koakademy', [
+    $response = $this->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/list',
     ]);
 
     $response->assertUnauthorized();
     expect($response->headers->get('WWW-Authenticate'))
-        ->toContain('/.well-known/oauth-protected-resource/mcp/koakademy');
+        ->toContain('/.well-known/oauth-protected-resource/mcp/bduhub');
 
-    $this->getJson('/.well-known/oauth-protected-resource/mcp/koakademy')
+    $this->getJson('/.well-known/oauth-protected-resource/mcp/bduhub')
         ->assertOk()
-        ->assertJsonPath('resource', 'http://localhost/mcp/koakademy')
+        ->assertJsonPath('resource', 'http://localhost/mcp/bduhub')
         ->assertJsonPath('authorization_servers.0', 'http://localhost');
 
     $this->getJson('/.well-known/oauth-authorization-server')
@@ -307,21 +307,21 @@ it('grants write access only when approved and keeps it through token refresh', 
     $tokens = authorizeMcpClientForTest($this, $user, true);
     $token = $tokens['access_token'];
 
-    $this->withToken($token)->postJson('/mcp/koakademy', [
+    $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call',
         'params' => ['name' => 'get-my-context-tool', 'arguments' => []],
     ])->assertOk()
         ->assertJsonPath('result.structuredContent.mcp.abilities', ['mcp:read', 'mcp:write'])
         ->assertJsonPath('result.structuredContent.mcp.can_write', true);
 
-    $mutation = $this->withToken($token)->postJson('/mcp/koakademy', [
+    $mutation = $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/call',
         'params' => ['name' => 'update-enrollment-remarks-tool', 'arguments' => ['enrollment_id' => $enrollment->id, 'remarks' => 'Approved']],
     ]);
     $mutation->assertOk()->assertJsonPath('result.isError', false)->assertJsonPath('result.structuredContent.remarks', 'Approved');
     expect($enrollment->refresh()->remarks)->toBe('Approved');
 
-    $this->withToken($token)->postJson('/mcp/koakademy', [
+    $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 3, 'method' => 'tools/call',
         'params' => ['name' => 'manage-room-tool', 'arguments' => ['action' => 'create', 'name' => 'OAuth Room']],
     ])->assertOk()->assertJsonPath('result.isError', false);
@@ -334,7 +334,7 @@ it('grants write access only when approved and keeps it through token refresh', 
     ])->assertOk()->json();
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $this->withToken($rotated['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($rotated['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 4, 'method' => 'tools/call',
         'params' => ['name' => 'get-my-context-tool', 'arguments' => []],
     ])->assertOk()->assertJsonPath('result.structuredContent.mcp.can_write', true);
@@ -342,7 +342,7 @@ it('grants write access only when approved and keeps it through token refresh', 
     app(App\Services\UserSystemRoleService::class)->assign($user, UserRole::Student);
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $this->withToken($rotated['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($rotated['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 5, 'method' => 'tools/call',
         'params' => ['name' => 'get-my-context-tool', 'arguments' => []],
     ])->assertOk()->assertJsonPath('result.structuredContent.mcp.can_write', false);
@@ -353,7 +353,7 @@ it('does not grant writes merely because the client requested the write scope', 
     $user = User::factory()->create(['role' => UserRole::AdministrativeAssistant, 'school_id' => $school->id]);
     $tokens = authorizeMcpClientForTest($this, $user, false, 'mcp:use mcp:write');
 
-    $this->withToken($tokens['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($tokens['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call',
         'params' => ['name' => 'get-my-context-tool', 'arguments' => []],
     ])->assertOk()->assertJsonPath('result.structuredContent.mcp.can_write', false);
@@ -410,7 +410,7 @@ it('does not grant write access to students even if the consent request is forge
     $user = User::factory()->create(['role' => $role, 'school_id' => $school->id]);
     $tokens = authorizeMcpClientForTest($this, $user, true);
 
-    $this->withToken($tokens['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($tokens['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call',
         'params' => ['name' => 'get-my-context-tool', 'arguments' => []],
     ])->assertOk()->assertJsonPath('result.structuredContent.mcp.can_write', false);
@@ -467,7 +467,7 @@ it('keeps the global write switch and per-tool permissions in force for oauth', 
     $user = User::factory()->create(['role' => UserRole::Instructor, 'school_id' => $school->id]);
     $tokens = authorizeMcpClientForTest($this, $user, true);
 
-    $this->withToken($tokens['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($tokens['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call',
         'params' => ['name' => 'manage-room-tool', 'arguments' => ['action' => 'create', 'name' => 'Not permitted']],
     ])->assertOk()->assertJsonPath('result.isError', true)->assertSee('not permitted to modify rooms');
@@ -479,7 +479,7 @@ it('keeps the global write switch and per-tool permissions in force for oauth', 
     $user->givePermissionTo('Update:Room');
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $this->withToken($tokens['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($tokens['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 10, 'method' => 'tools/call',
         'params' => ['name' => 'manage-room-tool', 'arguments' => ['action' => 'create', 'name' => 'Permitted']],
     ])->assertOk()->assertJsonPath('result.isError', false);
@@ -488,7 +488,7 @@ it('keeps the global write switch and per-tool permissions in force for oauth', 
     app(GeneralSettingsService::class)->updateApiManagementConfig(['mcp_enabled' => true, 'mcp_write_enabled' => false]);
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $this->withToken($tokens['access_token'])->postJson('/mcp/koakademy', [
+    $this->withToken($tokens['access_token'])->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/call',
         'params' => ['name' => 'manage-room-tool', 'arguments' => ['action' => 'create', 'name' => 'Disabled']],
     ])->assertOk()->assertJsonPath('result.isError', true)->assertSee('disabled in system settings');
@@ -577,7 +577,7 @@ it('authenticates through pkce and keeps oauth tokens read only', function (): v
 
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $context = $this->withToken($token)->postJson('/mcp/koakademy', [
+    $context = $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 1, 'method' => 'tools/call',
         'params' => ['name' => 'get-my-context-tool', 'arguments' => []],
     ]);
@@ -588,24 +588,24 @@ it('authenticates through pkce and keeps oauth tokens read only', function (): v
 
     $otherSchool = School::factory()->create();
     $this->withToken($token)
-        ->withHeader('X-KoAkademy-School', (string) $otherSchool->id)
-        ->postJson('/mcp/koakademy', [
+        ->withHeader('X-BDUHub-School', (string) $otherSchool->id)
+        ->postJson('/mcp/bduhub', [
             'jsonrpc' => '2.0', 'id' => 10, 'method' => 'tools/list',
         ])->assertForbidden();
-    $this->withoutHeader('X-KoAkademy-School');
+    $this->withoutHeader('X-BDUHub-School');
 
-    $this->withToken($token)->postJson('/mcp/koakademy', [
+    $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 11, 'method' => 'tools/call',
         'params' => ['name' => 'get-school-metrics-tool', 'arguments' => []],
     ])->assertOk()->assertJsonPath('result.isError', true)->assertSee('restricted to administrators');
 
     Feature::for($user)->deactivate(McpServerAccess::class);
-    $this->withToken($token)->postJson('/mcp/koakademy', [
+    $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 12, 'method' => 'tools/list',
     ])->assertNotFound();
     Feature::for($user)->activate(McpServerAccess::class);
 
-    $write = $this->withToken($token)->postJson('/mcp/koakademy', [
+    $write = $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 2, 'method' => 'tools/call',
         'params' => ['name' => 'update-enrollment-remarks-tool', 'arguments' => ['enrollment_id' => 1, 'remarks' => 'No']],
     ]);
@@ -614,7 +614,7 @@ it('authenticates through pkce and keeps oauth tokens read only', function (): v
     $user->forceFill(['suspended_at' => now()])->save();
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $this->withToken($token)->postJson('/mcp/koakademy', [
+    $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 20, 'method' => 'tools/list',
     ])->assertForbidden();
     $user->forceFill(['suspended_at' => null])->save();
@@ -622,7 +622,7 @@ it('authenticates through pkce and keeps oauth tokens read only', function (): v
     app(AdministratorUserAccessService::class)->revokeAll($user);
     Auth::forgetGuards();
     Auth::shouldUse('web');
-    $this->withToken($token)->postJson('/mcp/koakademy', [
+    $this->withToken($token)->postJson('/mcp/bduhub', [
         'jsonrpc' => '2.0', 'id' => 3, 'method' => 'tools/list',
     ])->assertUnauthorized();
 
@@ -663,7 +663,7 @@ it('returns json 401 with oauth discovery header on mcp endpoint even without js
     $response = $this->withHeaders([
         'Accept' => 'text/event-stream',
         'Content-Type' => 'application/json',
-    ])->post('/mcp/koakademy', [
+    ])->post('/mcp/bduhub', [
         'jsonrpc' => '2.0',
         'id' => 1,
         'method' => 'tools/list',
@@ -674,5 +674,5 @@ it('returns json 401 with oauth discovery header on mcp endpoint even without js
         ->assertJsonPath('code', 'UNAUTHENTICATED');
 
     expect($response->headers->get('WWW-Authenticate'))
-        ->toContain('/.well-known/oauth-protected-resource/mcp/koakademy');
+        ->toContain('/.well-known/oauth-protected-resource/mcp/bduhub');
 });

@@ -23,7 +23,7 @@ final class ShsStudentFactory extends Factory
             'fullname' => fake()->name(),
             'civil_status' => fake()->randomElement(['Single', 'Married', 'Divorced', 'Widowed']),
             'religion' => fake()->optional()->word(),
-            'nationality' => 'Filipino',
+            'nationality' => 'Ethiopian',
             'birthdate' => fake()->dateTimeBetween('-18 years', '-14 years'),
             'guardian_name' => fake()->name(),
             'guardian_contact' => fake()->phoneNumber(),

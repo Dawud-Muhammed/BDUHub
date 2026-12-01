@@ -98,7 +98,7 @@ final class DepartmentForm
                             ->label('Phone Number')
                             ->tel()
                             ->maxLength(255)
-                            ->placeholder('+63 2 123-4567')
+                            ->placeholder('+251 58 XXX XXXX')
                             ->helperText('Department contact phone number'),
 
                         TextInput::make('email')

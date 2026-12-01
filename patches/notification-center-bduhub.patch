@@ -1,0 +1,20 @@
+--- a/resources/views/emails/templates/payment-notice.blade.php
++++ b/resources/views/emails/templates/payment-notice.blade.php
+@@ -61,7 +61,7 @@
+                                                     <div style="font-size: 13px; color: #7c3aed; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">Amount Due</div>
+                                                 </td>
+                                                 <td align="right" style="padding-bottom: 16px; border-bottom: 1px dashed #d8b4fe;">
+-                                                    <div style="font-family: 'Roboto Mono', monospace; font-size: 32px; font-weight: 700; color: #7c3aed;">{{ $currency ?? '₱' }}{{ number_format($amount, 2) }}</div>
++                                                    <div style="font-family: 'Roboto Mono', monospace; font-size: 32px; font-weight: 700; color: #7c3aed;">{{ $currency ?? app(\App\Settings\SiteSettings::class)->getCurrencySymbol() }} {{ number_format($amount, 2) }}</div>
+                                                 </td>
+                                             </tr>
+                                             @if(!empty($balance_breakdown))
+@@ -71,7 +71,7 @@
+                                                     <div style="font-size: 14px; color: #6b7280;">{{ $item['label'] }}</div>
+                                                 </td>
+                                                 <td align="right" style="padding-top: 12px;">
+-                                                    <div style="font-family: 'Roboto Mono', monospace; font-size: 14px; color: #374151; font-weight: 600;">{{ $currency ?? '₱' }}{{ number_format($item['amount'], 2) }}</div>
++                                                    <div style="font-family: 'Roboto Mono', monospace; font-size: 14px; color: #374151; font-weight: 600;">{{ $currency ?? app(\App\Settings\SiteSettings::class)->getCurrencySymbol() }} {{ number_format($item['amount'], 2) }}</div>
+                                                 </td>
+                                             </tr>
+                                             @endforeach

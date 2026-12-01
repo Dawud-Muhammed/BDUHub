@@ -126,7 +126,7 @@ final class SentrySettingsService
     public function save(array $attributes): array
     {
         $settings = GeneralSetting::firstOrCreateGlobal([
-            'site_name' => (string) config('app.name', 'KoAkademy'),
+            'site_name' => (string) config('app.name', 'BDUHub'),
         ]);
 
         $sanitized = $this->sanitize($attributes);

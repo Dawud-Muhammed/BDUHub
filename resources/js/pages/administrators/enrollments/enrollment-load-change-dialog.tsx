@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import {
     approve as approveLoadChangeRoute,
     index as loadChangesIndexRoute,
@@ -114,7 +115,7 @@ export function EnrollmentLoadChangeDialog({
     enrollmentId,
     courseId,
     studentName,
-    currency = "PHP",
+    currency = campusCurrency(),
     onChanged,
 }: EnrollmentLoadChangeDialogProps) {
     const [loading, setLoading] = useState(false);

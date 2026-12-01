@@ -154,7 +154,7 @@ export function StudentFormStudio({
         if (adminUserId === null || adminUserId === undefined || String(adminUserId).trim() === "") {
             return null;
         }
-        return `koakademy:student-form-draft:v2:admin:${String(adminUserId)}:${options.configuration_scope || "default"}`;
+        return `bduhub:student-form-draft:v2:admin:${String(adminUserId)}:${options.configuration_scope || "default"}`;
     }, [adminUserId, options.configuration_scope]);
 
     const defaultType = isEdit
@@ -1055,7 +1055,7 @@ export function StudentFormStudio({
                                                     type="email"
                                                     value={data.email}
                                                     onChange={(e) => setData("email", e.target.value)}
-                                                    placeholder="student@school.edu"
+                                                    placeholder="student@bduhub.test"
                                                     className="h-9 text-xs"
                                                 />
                                                 {errors.email && <p className="text-destructive text-xs">{errors.email}</p>}
@@ -1071,7 +1071,7 @@ export function StudentFormStudio({
                                                     id="sf-phone"
                                                     value={data.phone}
                                                     onChange={(e) => setData("phone", e.target.value)}
-                                                    placeholder="+63 9XX XXX XXXX"
+                                                    placeholder="+251 9XX XXX XXX"
                                                     className="h-9 text-xs"
                                                 />
                                                 {errors.phone && <p className="text-destructive text-xs">{errors.phone}</p>}

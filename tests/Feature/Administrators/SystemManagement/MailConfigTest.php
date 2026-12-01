@@ -36,7 +36,7 @@ it('shows deployment-managed runtime mail status without legacy credentials', fu
     config([
         'mail.default' => 'smtp',
         'mail.from.address' => 'no-reply@school.example',
-        'mail.from.name' => 'KoAkademy',
+        'mail.from.name' => 'BDUHub',
     ]);
 
     actingAs($user)
@@ -46,7 +46,7 @@ it('shows deployment-managed runtime mail status without legacy credentials', fu
             ->component('administrators/system-management/mail', false)
             ->where('mail_config.driver', 'smtp')
             ->where('mail_config.email_from_address', 'no-reply@school.example')
-            ->where('mail_config.email_from_name', 'KoAkademy')
+            ->where('mail_config.email_from_name', 'BDUHub')
             ->where('mail_config.managed_by', 'deployment')
             ->missing('mail_config.host')
             ->missing('mail_config.username')

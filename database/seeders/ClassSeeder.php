@@ -58,9 +58,9 @@ final class ClassSeeder extends Seeder
         ['subject' => 'IT412', 'courses' => ['BSIT'], 'section' => 'A', 'room' => 'Room 201', 'faculty' => ['department' => 'Information Technology', 'offset' => 1], 'slots' => 20],
 
         // Business Administration Core
-        ['subject' => 'BA111', 'courses' => ['BSBA-MM', 'BSBA-FM', 'BSBA-HRM', 'BSBA-OM'], 'section' => 'A', 'room' => 'Business Lab', 'faculty' => ['department' => 'Business Administration', 'offset' => 0], 'slots' => 50],
-        ['subject' => 'BA112', 'courses' => ['BSBA-MM'], 'section' => 'A', 'room' => 'Marketing Lab', 'faculty' => ['department' => 'Business Administration', 'offset' => 0], 'slots' => 35],
-        ['subject' => 'ACC111', 'courses' => ['BSBA-MM', 'BSBA-FM', 'BSBA-HRM', 'BSBA-OM'], 'section' => 'A', 'room' => 'Accounting Lab', 'faculty' => ['department' => 'Business Administration', 'offset' => 1], 'slots' => 50],
+        ['subject' => 'BA111', 'courses' => ['BSBA-MM', 'BSBA-FM', 'BSBA-HRM', 'BSBA-OM'], 'section' => 'A', 'room' => 'Business Lab', 'faculty' => ['department' => 'Management', 'offset' => 0], 'slots' => 50],
+        ['subject' => 'BA112', 'courses' => ['BSBA-MM'], 'section' => 'A', 'room' => 'Marketing Lab', 'faculty' => ['department' => 'Management', 'offset' => 0], 'slots' => 35],
+        ['subject' => 'ACC111', 'courses' => ['BSBA-MM', 'BSBA-FM', 'BSBA-HRM', 'BSBA-OM'], 'section' => 'A', 'room' => 'Accounting Lab', 'faculty' => ['department' => 'Management', 'offset' => 1], 'slots' => 50],
 
         // Hotel Management Core
         ['subject' => 'HM111', 'courses' => ['BSHM', 'BSTM'], 'section' => 'A', 'room' => 'Room 301', 'faculty' => ['department' => 'Hotel Management', 'offset' => 0], 'slots' => 45],
@@ -85,7 +85,7 @@ final class ClassSeeder extends Seeder
         ['subject' => 'HM111', 'courses' => ['BSHM', 'BSTM'], 'section' => 'DEMO-C', 'room' => 'Room 301', 'slots' => 30],
     ];
 
-    private const string DEMO_FACULTY_EMAIL = 'j.adams@koakademy.edu';
+    private const string DEMO_FACULTY_EMAIL = 'h.gebre@bduhub.test';
 
     /**
      * Run the database seeds.
@@ -355,12 +355,12 @@ final class ClassSeeder extends Seeder
 
     private function departmentForSubject(string $subjectCode, string $courseCode): string
     {
-        if (str_starts_with($subjectCode, 'GE') || str_starts_with($subjectCode, 'MATH') || str_starts_with($subjectCode, 'ENG') || str_starts_with($subjectCode, 'PATHFIT') || in_array($subjectCode, ['ETHICS', 'RIZAL'], true)) {
+        if (str_starts_with($subjectCode, 'GE') || str_starts_with($subjectCode, 'MATH') || str_starts_with($subjectCode, 'ENG') || str_starts_with($subjectCode, 'PATHFIT') || in_array($subjectCode, ['ETHICS', 'CIV301'], true)) {
             return 'General Education';
         }
 
         if (str_starts_with($courseCode, 'BSBA')) {
-            return 'Business Administration';
+            return 'Management';
         }
 
         if (in_array($courseCode, ['BSHM', 'BSTM', 'BSHRM', 'BSCA'], true)) {

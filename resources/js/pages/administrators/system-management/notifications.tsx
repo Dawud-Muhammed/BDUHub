@@ -304,7 +304,7 @@ export default function SystemManagementNotificationsPage({ user, notification_c
                                                     id="sms_sender_id"
                                                     value={form.data.sms.sender_id}
                                                     onChange={(e) => form.setData("sms", { ...form.data.sms, sender_id: e.target.value })}
-                                                    placeholder="KOA"
+                                                    placeholder="BDU"
                                                 />
                                             </div>
                                             <div className="space-y-2 sm:col-span-2">

@@ -28,7 +28,7 @@ final class SetupCommand extends Command
         {--admin-password= : Password of the initial super administrator}
         {--school-name= : Institution display name}
         {--school-code= : Unique institution code}
-        {--country-code= : Two-letter ISO country code (e.g. US, PH)}
+        {--country-code= : Two-letter ISO country code (e.g. ET, US)}
         {--school-level= : Institution level (higher_education, senior_high, junior_high, elementary, technical_vocational)}
         {--school-description= : Short description of the institution}
         {--school-email= : Contact email for the institution}
@@ -46,7 +46,7 @@ final class SetupCommand extends Command
         {--site-name= : System branding site name}
         {--site-description= : System branding description}
         {--theme-color= : Primary accent color}
-        {--currency= : Three-letter ISO currency code (USD, PHP, etc.)}
+        {--currency= : Three-letter ISO currency code (ETB, USD, etc.)}
         {--unattended : Run non-interactively using defaults for missing options}
         {--force : Force execution even if already set up}';
 
@@ -67,34 +67,45 @@ final class SetupCommand extends Command
             || User::where('role', UserRole::SuperAdmin)->exists();
 
         if ($isSetup && ! $this->option('force')) {
-            $this->components->warn('KoAkademy is already set up. Pass --force to proceed anyway.');
+            $this->components->warn('BDUHub is already set up. Pass --force to proceed anyway.');
 
             return self::SUCCESS;
         }
 
         $unattended = (bool) $this->option('unattended') || ! $this->input->isInteractive();
 
-        $adminEmail = (string) ($this->option('admin-email') ?: ($unattended ? 'admin@example.com' : ''));
+        $adminEmail = (string) ($this->option('admin-email') ?: ($unattended ? 'admin@bduhub.test' : ''));
         if ($adminEmail === '') {
-            $adminEmail = (string) $this->ask('Super Administrator Email', 'admin@example.com');
+            $adminEmail = (string) $this->ask('Super Administrator Email', 'admin@bduhub.test');
         }
 
         $adminPasswordOption = (string) ($this->option('admin-password') ?: '');
         if ($adminPasswordOption === '') {
-            $envPassword = $_SERVER['KOAKADEMY_ADMIN_PASSWORD'] ?? $_ENV['KOAKADEMY_ADMIN_PASSWORD'] ?? getenv('KOAKADEMY_ADMIN_PASSWORD');
-            if (is_string($envPassword) && $envPassword !== '') {
-                $adminPasswordOption = $envPassword;
+            foreach (['BDUHUB_ADMIN_PASSWORD', 'KOAKADEMY_ADMIN_PASSWORD'] as $key) {
+                $envPassword = $_SERVER[$key] ?? $_ENV[$key] ?? getenv($key);
+                if (is_string($envPassword) && $envPassword !== '') {
+                    $adminPasswordOption = $envPassword;
+                    break;
+                }
             }
         }
-        if ($adminPasswordOption === '' && is_readable('/run/secrets/koakademy-setup-admin-password')) {
-            $secretPassword = mb_trim((string) @file_get_contents('/run/secrets/koakademy-setup-admin-password'));
-            if ($secretPassword !== '' && $secretPassword !== '__KOAKADEMY_NOT_CONFIGURED__') {
-                $adminPasswordOption = $secretPassword;
+
+        if ($adminPasswordOption === '') {
+            foreach (['/run/secrets/bduhub-setup-admin-password', '/run/secrets/koakademy-setup-admin-password'] as $path) {
+                if (! is_readable($path)) {
+                    continue;
+                }
+
+                $secretPassword = mb_trim((string) file_get_contents($path));
+                if ($secretPassword !== '' && ! in_array($secretPassword, ['__BDUHUB_NOT_CONFIGURED__', '__KOAKADEMY_NOT_CONFIGURED__'], true)) {
+                    $adminPasswordOption = $secretPassword;
+                    break;
+                }
             }
         }
 
         if ($unattended && $adminPasswordOption === '' && app()->isProduction()) {
-            $this->components->error('Admin password (--admin-password or KOAKADEMY_ADMIN_PASSWORD) is required for unattended setup in production.');
+            $this->components->error('Admin password (--admin-password or BDUHUB_ADMIN_PASSWORD) is required for unattended setup in production.');
 
             return self::FAILURE;
         }
@@ -113,9 +124,9 @@ final class SetupCommand extends Command
         }
 
         $adminName = (string) ($this->option('admin-name') ?: 'System Administrator');
-        $schoolName = (string) ($this->option('school-name') ?: 'KoAkademy Institution');
-        $schoolCode = (string) ($this->option('school-code') ?: 'KOA');
-        $countryCode = mb_strtoupper(mb_trim((string) ($this->option('country-code') ?: 'US')));
+        $schoolName = (string) ($this->option('school-name') ?: 'Bahir Dar University');
+        $schoolCode = (string) ($this->option('school-code') ?: 'BDU');
+        $countryCode = mb_strtoupper(mb_trim((string) ($this->option('country-code') ?: 'ET')));
         $schoolLevel = (string) ($this->option('school-level') ?: SchoolLevel::HigherEducation->value);
 
         $now = Carbon::now();
@@ -123,7 +134,11 @@ final class SetupCommand extends Command
         $endDate = (string) ($this->option('school-ending-date') ?: $now->copy()->startOfYear()->addYears(1)->addMonths(4)->format('Y-m-d'));
         $semester = (int) ($this->option('semester') ?: 1);
 
-        $currency = (string) ($this->option('currency') ?: ($countryCode === 'PH' ? 'PHP' : 'USD'));
+        $currency = (string) ($this->option('currency') ?: match ($countryCode) {
+            'ET' => 'ETB',
+            'PH' => 'PHP',
+            default => 'USD',
+        });
 
         $payload = [
             'admin_name' => $adminName,
@@ -146,15 +161,15 @@ final class SetupCommand extends Command
             'curriculum_framework' => $this->option('curriculum-framework'),
             'programs' => (array) ($this->option('programs') ?: []),
             'seed_strand_subjects' => (bool) $this->option('seed-strand-subjects'),
-            'site_name' => $this->option('site-name') ?: $schoolName,
+            'site_name' => $this->option('site-name') ?: config('app.name'),
             'site_description' => $this->option('site-description'),
-            'theme_color' => $this->option('theme-color') ?: '#0f172a',
+            'theme_color' => $this->option('theme-color') ?: '#164B80',
             'currency' => $currency,
         ];
 
         try {
             $result = $setupService->execute($payload);
-            $this->components->info("KoAkademy successfully set up for {$result['school']->name}.");
+            $this->components->info("BDUHub successfully set up for {$result['school']->name}.");
             $this->components->twoColumnDetail('Admin Email', $result['user']->email);
             $this->components->twoColumnDetail('School Code', $result['school']->code);
             $this->components->twoColumnDetail('Country Code', $result['school']->country_code);

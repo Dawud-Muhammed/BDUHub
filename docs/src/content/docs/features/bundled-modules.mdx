@@ -5,7 +5,7 @@ description: Community domain modules and the licensed consolidated school repor
 
 # Specialized Extensions
 
-Koakademy installs its six established community domain extensions from their
+BDUHub installs its six established community domain extensions from their
 dedicated Composer repositories into `vendor/`. Forms is also a Composer package.
 The licensed reporting prototype remains in `Modules/EnterpriseReporting` until
 it is extracted and released. The `Modules\\...` PHP namespaces stay unchanged.
@@ -51,8 +51,6 @@ The Inventory module tracks physical equipment, campus facilities, classroom fur
 
 The Library System handles physical book cataloging, circulation desk operations, and student research archives:
 
-![Digital Library and Academic Repository](../../../assets/screenshots/library.png)
-
 - **Book Catalog & Classification:** Catalogs volumes with ISBN, Dewey Decimal classification, author profiles, and barcode tracking.
 - **Circulation Desk:** Fast barcode scanning for checkout and return transactions, enforcing borrowing periods based on user role (e.g. 3 days for students, 14 days for faculty).
 - **Overdue Fines Engine:** Automated daily fine calculations for late returns, with automatic clearance hold integration.
@@ -89,11 +87,11 @@ counts across selected licensed schools for a common school year and semester.
 It includes a CSV export. Each participating school needs a signed license and
 explicit activation, and the user needs enrollment viewing permission and
 access to every selected school. See
-[Enterprise Extensions](/koakademy/development/enterprise-extensions/) for setup.
+[Enterprise Extensions](/BDUHub/development/enterprise-extensions/) for setup.
 
 ## Extensions & Licenses and Standalone Packages
 
-These extensions and the [Forms Module](https://github.com/yukazakiri/koakademy-module-forms) are maintained in their dedicated repositories and distributed through the [Koakademy Module Registry](https://github.com/yukazakiri/koakademy-modules). See [Module ownership and migration](/koakademy/maintainers/module-ownership/) for contribution and release order. `extensions/starter/` is the development template, not the installation directory for production packages.
+These extensions and the [Forms Module](https://github.com/yukazakiri/koakademy-module-forms) are maintained in their dedicated repositories and distributed through the [upstream module registry](https://github.com/yukazakiri/koakademy-modules). See [Module ownership and migration](/BDUHub/maintainers/module-ownership/) for contribution and release order. `extensions/starter/` is the development template, not the installation directory for production packages.
 
 Administrators manage installed modules and school capabilities from
 **Administrators → Extensions & licenses**. Changing an installation-wide module

@@ -50,10 +50,10 @@ final class SetDatabaseTimezone extends Command
             }
         }
 
-        $targetTimezone = $this->argument('timezone') ?? config('app.timezone', 'Asia/Manila');
+        $targetTimezone = $this->argument('timezone') ?? config('app.timezone', 'Africa/Addis_Ababa');
 
         if (! is_string($targetTimezone)) {
-            $targetTimezone = 'Asia/Manila';
+            $targetTimezone = 'Africa/Addis_Ababa';
         }
 
         $databaseName = config('database.connections.pgsql.database');

@@ -34,7 +34,6 @@ use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Support\Enums\Platform;
 use Filament\Support\Enums\Width;
 use Filament\Support\Icons\Heroicon;
@@ -65,16 +64,6 @@ use Stephenjude\FilamentDebugger\DebuggerPlugin;
 
 final class AdminPanelProvider extends PanelProvider
 {
-    // private readonly Settings $settings;
-
-    // public function __construct($app)
-    // {
-    //     parent::__construct($app);
-
-    //     $this->settings = app(SiteSettings::class);
-
-    // }
-
     /**
      * Configure the administrative Filament panel.
      *
@@ -195,10 +184,10 @@ final class AdminPanelProvider extends PanelProvider
             ->path('admin')
             ->domain($domain)
             ->brandName(fn (): string => $settings->getAppName())
-            ->brandLogo(fn (): ?string => $settings->logo ? '/'.$settings->logo : null)
+            ->brandLogo(fn (): ?string => $settings->logo ? $settings->getLogo() : asset('images/bduhub-wordmark.svg'))
             ->brandLogoHeight('3rem')
             ->passwordReset()
-            ->favicon(fn (): ?string => $settings->favicon ? '/'.$settings->favicon : null)
+            ->favicon(fn (): ?string => $settings->getFavicon())
             ->login()
 
             ->navigationGroups([
@@ -362,9 +351,8 @@ final class AdminPanelProvider extends PanelProvider
                     ->codeExpiryMinutes(30),
 
             ])
-            // ->routes(fn () => FilamentMails::routes())
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => '#164B80',
             ])
             ->databaseNotifications()
             ->unsavedChangesAlerts()

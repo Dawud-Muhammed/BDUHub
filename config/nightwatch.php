@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return [
-    // Opt-in. Koakademy is self-hosted software, so monitoring must never
+    // Opt-in. BDUHub is self-hosted software, so monitoring must never
     // forward data to a third-party ingest on an install that did not ask for
     // it. Set NIGHTWATCH_ENABLED=true only alongside a NIGHTWATCH_TOKEN.
     'enabled' => env('NIGHTWATCH_ENABLED', false),

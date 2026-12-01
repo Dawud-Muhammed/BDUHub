@@ -486,7 +486,7 @@ export default function SystemManagementSchoolPage({
                                                     id="school_name"
                                                     value={schoolDetailsForm.data.name}
                                                     onChange={(e) => schoolDetailsForm.setData("name", e.target.value)}
-                                                    placeholder="e.g. KoAkademy University - Main Campus"
+                                                    placeholder="e.g. Bahir Dar University – Main Campus"
                                                     className="text-sm font-medium"
                                                 />
                                             </div>
@@ -578,7 +578,7 @@ export default function SystemManagementSchoolPage({
                                                         id="school_phone"
                                                         value={schoolDetailsForm.data.phone}
                                                         onChange={(e) => schoolDetailsForm.setData("phone", e.target.value)}
-                                                        placeholder="+63 2 8000 0000"
+                                                        placeholder="+251 58 XXX XXXX"
                                                         className="pl-8 text-xs font-mono"
                                                     />
                                                 </div>
@@ -595,7 +595,7 @@ export default function SystemManagementSchoolPage({
                                                         type="email"
                                                         value={schoolDetailsForm.data.email}
                                                         onChange={(e) => schoolDetailsForm.setData("email", e.target.value)}
-                                                        placeholder="registrar@school.edu.ph"
+                                                        placeholder="registrar@bduhub.test"
                                                         className="pl-8 text-xs font-mono"
                                                     />
                                                 </div>
@@ -611,7 +611,7 @@ export default function SystemManagementSchoolPage({
                                                         id="school_location"
                                                         value={schoolDetailsForm.data.location}
                                                         onChange={(e) => schoolDetailsForm.setData("location", e.target.value)}
-                                                        placeholder="University Avenue, Metro Manila, Philippines"
+                                                        placeholder="Bahir Dar, Amhara, Ethiopia"
                                                         className="pl-8 text-xs"
                                                     />
                                                 </div>
@@ -1174,7 +1174,7 @@ export default function SystemManagementSchoolPage({
                                         id="new_school_name"
                                         value={createSchoolForm.data.name}
                                         onChange={(e) => createSchoolForm.setData("name", e.target.value)}
-                                        placeholder="KoAkademy - South Campus"
+                                        placeholder="Bahir Dar University – Technology Campus"
                                         required
                                         className="text-xs"
                                     />
@@ -1256,7 +1256,7 @@ export default function SystemManagementSchoolPage({
                                         id="new_school_phone"
                                         value={createSchoolForm.data.phone}
                                         onChange={(e) => createSchoolForm.setData("phone", e.target.value)}
-                                        placeholder="+63 2 8000 0000"
+                                        placeholder="+251 58 XXX XXXX"
                                         className="text-xs font-mono"
                                     />
                                 </div>
@@ -1269,7 +1269,7 @@ export default function SystemManagementSchoolPage({
                                         type="email"
                                         value={createSchoolForm.data.email}
                                         onChange={(e) => createSchoolForm.setData("email", e.target.value)}
-                                        placeholder="campus@school.edu.ph"
+                                        placeholder="campus@bduhub.test"
                                         className="text-xs font-mono"
                                     />
                                 </div>
@@ -1310,7 +1310,7 @@ export default function SystemManagementSchoolPage({
                                         type="email"
                                         value={createSchoolForm.data.dean_email}
                                         onChange={(e) => createSchoolForm.setData("dean_email", e.target.value)}
-                                        placeholder="dean@school.edu.ph"
+                                        placeholder="dean@bduhub.test"
                                         className="text-xs font-mono"
                                     />
                                 </div>

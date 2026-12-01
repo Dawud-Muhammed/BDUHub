@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -57,13 +58,13 @@ interface Branding {
 
 export default function PaymentsPage({ user, payments, summary, filters }: PaymentsProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
     const [search, setSearch] = useState(filters.search || "");
     const [method, setMethod] = useState(filters.method || "all");
     const [status, setStatus] = useState(filters.status || "all");
 
     const formatCurrency = (amount: number) =>
-        new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+        new Intl.NumberFormat("en", {
             style: "currency",
             currency,
         }).format(amount || 0);

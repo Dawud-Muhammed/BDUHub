@@ -294,7 +294,7 @@ it('sends submission receipt, syncs uploaded applicant documents, and powers the
     Storage::fake('private');
 
     app(StudentConfigurationService::class)->update(StudentConfigurationService::defaults(legacy: true));
-    $school = School::factory()->create(['name' => 'KoAkademy']);
+    $school = School::factory()->create(['name' => 'BDUHub']);
     app(StudentConfigurationService::class)->update(StudentConfigurationService::defaults(legacy: true), $school->id);
     app(TenantContext::class)->setCurrentSchool($school);
 

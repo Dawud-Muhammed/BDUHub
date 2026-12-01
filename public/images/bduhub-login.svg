@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="800" viewBox="0 0 640 800">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#103550"/><stop offset="1" stop-color="#397e9f"/>
+    </linearGradient>
+    <pattern id="water" width="118" height="30" patternUnits="userSpaceOnUse">
+      <path d="M-59 14q29-12 59 0t59 0t59 0t59 0" fill="none" stroke="#9dd8df" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h640v800H0z"/>
+  <circle cx="410" cy="283" r="89" fill="#edc878"/>
+  <path fill="#214968" d="M0 413l123-52 83 19 126-57 78 28 106-20 124 42v79H0z"/>
+  <path fill="#266483" d="M0 437l156-40 158 18 112-43 94 8 120-28v88H0z"/>
+  <path fill="#1d5879" d="M0 436h640v364H0z"/>
+  <path fill="url(#water)" opacity=".52" d="M0 446h640v354H0z"/>
+</svg>

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Models;
+namespace BDUHub\SchoolNotes\Models;
 
 use App\Models\Concerns\BelongsToSchool;
 use Illuminate\Database\Eloquent\Model;

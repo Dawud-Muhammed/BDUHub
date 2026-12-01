@@ -698,8 +698,8 @@ export function IntegrationsTab({
                     <DialogHeader>
                         <DialogTitle>Unsync Google Calendar Events</DialogTitle>
                         <DialogDescription className="text-xs sm:text-sm">
-                            This will remove all synchronized KoAkademy events and class schedules from your connected Google Calendar.
-                            Your timetable inside KoAkademy will remain intact.
+                            This will remove all synchronized BDUHub events and class schedules from your connected Google Calendar.
+                            Your timetable inside BDUHub will remain intact.
                         </DialogDescription>
                     </DialogHeader>
                     <DialogFooter className="gap-2 sm:gap-0">

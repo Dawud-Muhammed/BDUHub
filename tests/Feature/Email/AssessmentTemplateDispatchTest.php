@@ -93,5 +93,5 @@ it('renders the built-in assessment default when no template was stored', functi
     $mail = (new MigrateToStudent($enrollment->fresh(), requiresAttachment: false))
         ->toMail(new Illuminate\Notifications\AnonymousNotifiable);
 
-    expect($mail->subject)->toBe('Enrollment Confirmed & Assessment Certificate | '.config('app.name'));
+    expect($mail->subject)->toBe('Enrollment Confirmed & Assessment Certificate | Bahir Dar University');
 });

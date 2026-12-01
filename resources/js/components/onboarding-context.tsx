@@ -96,7 +96,7 @@ export function OnboardingProvider({ variant, userId, children, checklist, total
         isDismissed: false,
     });
 
-    const storageKey = useMemo(() => `koakademy.onboarding.${variant}.${userId ?? "guest"}`, [variant, userId]);
+    const storageKey = useMemo(() => `bduhub.onboarding.${variant}.${userId ?? "guest"}`, [variant, userId]);
 
     // Load progress from backend or localStorage
     useEffect(() => {

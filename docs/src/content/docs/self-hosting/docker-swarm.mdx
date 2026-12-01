@@ -3,9 +3,11 @@ title: Self-Hosting with Docker Swarm
 description: Production-grade Docker Swarm deployment with Docker Secrets, overlay networking, and rolling updates.
 ---
 
+The image tags below are examples. Use a BDUHub image you have built and published, or a release tag verified in your registry.
+
 Docker Swarm provides native container orchestration with declarative rolling updates, integrated secrets management, and zero-downtime service rollouts without the overhead of Kubernetes.
 
-This topology powers KoAkademy's official one-line Linux installer.
+This topology powers BDUHub's official one-line Linux installer.
 
 ---
 
@@ -15,18 +17,18 @@ This topology powers KoAkademy's official one-line Linux installer.
 graph TD
     Internet((Public Internet)) -->|80/443| Caddy[Caddy Edge Ingress]
     
-    subgraph Swarm Overlay Network: koakademy_net
-        Caddy -->|Internal 8000| App[KoAkademy FrankenPHP Service]
+    subgraph Swarm Overlay Network: bduhub_net
+        Caddy -->|Internal 8000| App[BDUHub FrankenPHP Service]
         App -->|Internal 5432| Postgres[(PostgreSQL 18)]
         App -->|Internal 6379| Redis[(Redis 8)]
         App -->|Internal 3000| Gotenberg[Gotenberg 8 PDF Service]
     end
     
     subgraph Docker Secrets
-        Sec1[koakademy_app_key] -.-> App
-        Sec2[koakademy_db_password] -.-> App
+        Sec1[bduhub_app_key] -.-> App
+        Sec2[bduhub_db_password] -.-> App
         Sec2 -.-> Postgres
-        Sec3[koakademy_redis_password] -.-> App
+        Sec3[bduhub_redis_password] -.-> App
         Sec3 -.-> Redis
     end
 ```
@@ -49,39 +51,39 @@ graph TD
 Create an attachable overlay network for the services:
 
 ```sh
-docker network create --driver overlay --attachable koakademy_overlay
+docker network create --driver overlay --attachable bduhub_overlay
 ```
 
 Create secure Docker Secrets for sensitive credentials:
 
 ```sh
 # Generate App Key
-APP_KEY=$(docker run --rm ghcr.io/yukazakiri/koakademy:latest-franken php artisan key:generate --show)
-echo "$APP_KEY" | docker secret create koakademy_app_key -
+APP_KEY=$(docker run --rm ghcr.io/dawud-muhammed/bduhub:latest-franken php artisan key:generate --show)
+echo "$APP_KEY" | docker secret create bduhub_app_key -
 
 # Database and Redis Passwords
-openssl rand -base64 32 | docker secret create koakademy_db_password -
-openssl rand -base64 32 | docker secret create koakademy_redis_password -
+openssl rand -base64 32 | docker secret create bduhub_db_password -
+openssl rand -base64 32 | docker secret create bduhub_redis_password -
 ```
 
 ---
 
 ## Step 2: Define `stack.yaml`
 
-Create `/opt/koakademy/app.env`. The application, scheduler, and release migration
-job share this file, and `start-container` automatically loads `/run/secrets/koakademy_*`
+Create `/opt/bduhub/app.env`. The application, scheduler, and release migration
+job share this file, and `start-container` automatically loads `/run/secrets/bduhub_*`
 (or `*_FILE` paths) into the runtime environment:
 
 ```sh
-cat >/opt/koakademy/app.env <<'ENV'
-APP_NAME="KoAkademy"
+cat >/opt/bduhub/app.env <<'ENV'
+APP_NAME="BDUHub"
 APP_ENV="production"
 APP_DEBUG="false"
 APP_URL="https://school.example.com"
 PORTAL_HOST="school.example.com"
 ADMIN_HOST="school.example.com"
 TRUSTED_PROXIES="*"
-APP_KEY_FILE="/run/secrets/koakademy_app_key"
+APP_KEY_FILE="/run/secrets/bduhub_app_key"
 OCTANE_SERVER="frankenphp"
 AUTO_MIGRATE="false"
 RUN_OPTIMIZE="foreground"
@@ -90,9 +92,9 @@ RUN_OPTIMIZE="foreground"
 DB_CONNECTION="pgsql"
 DB_HOST="postgres"
 DB_PORT="5432"
-DB_DATABASE="koakademy"
-DB_USERNAME="koakademy"
-DB_PASSWORD_FILE="/run/secrets/koakademy_db_password"
+DB_DATABASE="bduhub"
+DB_USERNAME="bduhub"
+DB_PASSWORD_FILE="/run/secrets/bduhub_db_password"
 
 # Redis Connection
 CACHE_STORE="redis"
@@ -100,7 +102,7 @@ SESSION_DRIVER="redis"
 QUEUE_CONNECTION="redis"
 REDIS_HOST="redis"
 REDIS_PORT="6379"
-REDIS_PASSWORD_FILE="/run/secrets/koakademy_redis_password"
+REDIS_PASSWORD_FILE="/run/secrets/bduhub_redis_password"
 
 # PDF Engine
 GOTENBERG_URL="http://gotenberg:3000"
@@ -108,7 +110,7 @@ FILESYSTEM_DISK="public"
 ENV
 ```
 
-Create `/opt/koakademy/stack.yaml`:
+Create `/opt/bduhub/stack.yaml`:
 
 ```yaml
 version: "3.8"
@@ -126,9 +128,9 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
-      - /opt/koakademy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - /opt/bduhub/Caddyfile:/etc/caddy/Caddyfile:ro
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: 1
       placement:
@@ -138,19 +140,19 @@ services:
         condition: on-failure
 
   app:
-    image: ghcr.io/yukazakiri/koakademy:latest-franken
+    image: ghcr.io/dawud-muhammed/bduhub:latest-franken
     env_file:
-      - /opt/koakademy/app.env
+      - /opt/bduhub/app.env
     environment:
       HORIZON_IN_HTTP_CONTAINER: "false"
     secrets:
-      - koakademy_app_key
-      - koakademy_db_password
-      - koakademy_redis_password
+      - bduhub_app_key
+      - bduhub_db_password
+      - bduhub_redis_password
     volumes:
       - app_storage:/app/storage
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: ${APP_REPLICAS:-2}
       update_config:
@@ -165,44 +167,44 @@ services:
         condition: on-failure
 
   horizon:
-    image: ghcr.io/yukazakiri/koakademy:latest-franken
+    image: ghcr.io/dawud-muhammed/bduhub:latest-franken
     env_file:
-      - /opt/koakademy/app.env
+      - /opt/bduhub/app.env
     environment:
       CONTAINER_MODE: "horizon"
       AUTO_MIGRATE: "false"
       RUN_OPTIMIZE: "false"
       RUN_SCOUT_SETTINGS: "false"
     secrets:
-      - koakademy_app_key
-      - koakademy_db_password
-      - koakademy_redis_password
+      - bduhub_app_key
+      - bduhub_db_password
+      - bduhub_redis_password
     volumes:
       - app_storage:/app/storage
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: ${WORKER_REPLICAS:-1}
       restart_policy:
         condition: on-failure
 
   scheduler:
-    image: ghcr.io/yukazakiri/koakademy:latest-franken
+    image: ghcr.io/dawud-muhammed/bduhub:latest-franken
     env_file:
-      - /opt/koakademy/app.env
+      - /opt/bduhub/app.env
     environment:
       CONTAINER_MODE: "scheduler"
       AUTO_MIGRATE: "false"
       RUN_OPTIMIZE: "false"
       RUN_SCOUT_SETTINGS: "false"
     secrets:
-      - koakademy_app_key
-      - koakademy_db_password
-      - koakademy_redis_password
+      - bduhub_app_key
+      - bduhub_db_password
+      - bduhub_redis_password
     volumes:
       - app_storage:/app/storage
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: ${WORKER_REPLICAS:-1}
       placement:
@@ -214,15 +216,15 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: "koakademy"
-      POSTGRES_USER: "koakademy"
-      POSTGRES_PASSWORD_FILE: "/run/secrets/koakademy_db_password"
+      POSTGRES_DB: "bduhub"
+      POSTGRES_USER: "bduhub"
+      POSTGRES_PASSWORD_FILE: "/run/secrets/bduhub_db_password"
     secrets:
-      - koakademy_db_password
+      - bduhub_db_password
     volumes:
       - postgres_data:/var/lib/postgresql
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: 1
       placement:
@@ -233,13 +235,13 @@ services:
 
   redis:
     image: redis:8-alpine
-    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$(cat /run/secrets/koakademy_redis_password)\""]
+    command: ["sh", "-c", "exec redis-server --appendonly yes --requirepass \"$$(cat /run/secrets/bduhub_redis_password)\""]
     secrets:
-      - koakademy_redis_password
+      - bduhub_redis_password
     volumes:
       - redis_data:/data
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: 1
       restart_policy:
@@ -248,18 +250,18 @@ services:
   gotenberg:
     image: gotenberg/gotenberg:8
     networks:
-      - koakademy_overlay
+      - bduhub_overlay
     deploy:
       replicas: 1
       restart_policy:
         condition: on-failure
 
 secrets:
-  koakademy_app_key:
+  bduhub_app_key:
     external: true
-  koakademy_db_password:
+  bduhub_db_password:
     external: true
-  koakademy_redis_password:
+  bduhub_redis_password:
     external: true
 
 volumes:
@@ -270,7 +272,7 @@ volumes:
   redis_data:
 
 networks:
-  koakademy_overlay:
+  bduhub_overlay:
     external: true
 ```
 
@@ -278,9 +280,9 @@ networks:
 
 ## Step 3: Configure Caddyfile
 
-Create `/opt/koakademy/Caddyfile`:
+Create `/opt/bduhub/Caddyfile`:
 
-```caddy
+```text
 school.example.com {
     reverse_proxy app:8000 {
         header_up Host {host}
@@ -300,39 +302,39 @@ only after the schema is prepared, so the application service is deployed
 without replicas first.
 
 ```sh
-APP_REPLICAS=0 WORKER_REPLICAS=0 docker stack deploy -c /opt/koakademy/stack.yaml koakademy
+APP_REPLICAS=0 WORKER_REPLICAS=0 docker stack deploy -c /opt/bduhub/stack.yaml bduhub
 ```
 
 Run the migration as a one-shot job with the same environment, secrets and
 network as the application:
 
 ```sh
-docker service rm koakademy_migrate >/dev/null 2>&1 || true
+docker service rm bduhub_migrate >/dev/null 2>&1 || true
 
 # The job runs on the image the rollout starts, so the image is pulled
 # first. A cached image would run the migrations of an older release.
-docker pull ghcr.io/yukazakiri/koakademy:latest-franken
+docker pull ghcr.io/dawud-muhammed/bduhub:latest-franken
 
 docker service create \
-  --name koakademy_migrate \
+  --name bduhub_migrate \
   --mode replicated-job \
   --restart-condition on-failure \
   --restart-max-attempts 3 \
-  --network koakademy_overlay \
-  --env-file /opt/koakademy/app.env \
-  --secret koakademy_app_key \
-  --secret koakademy_db_password \
-  --secret koakademy_redis_password \
-  --mount type=volume,source=koakademy_app_storage,target=/app/storage \
-  ghcr.io/yukazakiri/koakademy:latest-franken \
+  --network bduhub_overlay \
+  --env-file /opt/bduhub/app.env \
+  --secret bduhub_app_key \
+  --secret bduhub_db_password \
+  --secret bduhub_redis_password \
+  --mount type=volume,source=bduhub_app_storage,target=/app/storage \
+  ghcr.io/dawud-muhammed/bduhub:latest-franken \
   php artisan migrate --force --no-interaction
 ```
 
 Wait for the job to finish, and check that it completed successfully:
 
 ```sh
-docker service ps koakademy_migrate
-docker service logs koakademy_migrate
+docker service ps bduhub_migrate
+docker service logs bduhub_migrate
 ```
 
 ---
@@ -342,57 +344,57 @@ docker service logs koakademy_migrate
 Deploy the stack to the Swarm with the application and worker replicas:
 
 ```sh
-APP_REPLICAS=2 WORKER_REPLICAS=1 docker stack deploy -c /opt/koakademy/stack.yaml koakademy
+APP_REPLICAS=2 WORKER_REPLICAS=1 docker stack deploy -c /opt/bduhub/stack.yaml bduhub
 ```
 
 Check the status of running tasks:
 
 ```sh
-docker stack ps koakademy
-docker service logs -f koakademy_app
+docker stack ps bduhub
+docker service logs -f bduhub_app
 ```
 
 ---
 
 ## Zero-Downtime Rolling Upgrades
 
-To update KoAkademy to a new release without dropping traffic:
+To update BDUHub to a new release without dropping traffic:
 
 ```sh
 # 1. Pull the target release image and run the release migration job first.
-docker service rm koakademy_migrate >/dev/null 2>&1 || true
-docker pull ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+docker service rm bduhub_migrate >/dev/null 2>&1 || true
+docker pull ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
 
 docker service create \
-  --name koakademy_migrate \
+  --name bduhub_migrate \
   --mode replicated-job \
   --restart-condition on-failure \
   --restart-max-attempts 3 \
-  --network koakademy_overlay \
-  --env-file /opt/koakademy/app.env \
-  --secret koakademy_app_key \
-  --secret koakademy_db_password \
-  --secret koakademy_redis_password \
-  --mount type=volume,source=koakademy_app_storage,target=/app/storage \
-  ghcr.io/yukazakiri/koakademy:v1.30.0-franken \
+  --network bduhub_overlay \
+  --env-file /opt/bduhub/app.env \
+  --secret bduhub_app_key \
+  --secret bduhub_db_password \
+  --secret bduhub_redis_password \
+  --mount type=volume,source=bduhub_app_storage,target=/app/storage \
+  ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken \
   php artisan migrate --force --no-interaction
 
-docker service ps koakademy_migrate
-docker service logs koakademy_migrate
+docker service ps bduhub_migrate
+docker service logs bduhub_migrate
 
 # 2. Roll out the new image with start-first ordering once the migration job completes.
 docker service update \
-  --image ghcr.io/yukazakiri/koakademy:v1.30.0-franken \
+  --image ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken \
   --update-order start-first \
-  koakademy_app
+  bduhub_app
 
 docker service update \
-  --image ghcr.io/yukazakiri/koakademy:v1.30.0-franken \
-  koakademy_horizon
+  --image ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken \
+  bduhub_horizon
 
 docker service update \
-  --image ghcr.io/yukazakiri/koakademy:v1.30.0-franken \
-  koakademy_scheduler
+  --image ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken \
+  bduhub_scheduler
 ```
 
 Swarm will launch new tasks, wait for health check verification at `/up`, and cleanly drain connections from older containers before stopping them.

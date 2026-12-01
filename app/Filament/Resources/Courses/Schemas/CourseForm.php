@@ -8,6 +8,7 @@ use App\Models\Course;
 use App\Models\Department;
 use App\Models\IndustryCourseCode;
 use App\Services\TenantContext;
+use App\Settings\SiteSettings;
 use Closure;
 use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\Select;
@@ -227,13 +228,13 @@ final class CourseForm
                                             ->label('Lecture rate (per unit)')
                                             ->numeric()
                                             ->minValue(0)
-                                            ->prefix('₱')
+                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                             ->helperText('Amount charged per unit for lecture hours.'),
                                         TextInput::make('lab_per_unit')
                                             ->label('Laboratory rate (per unit)')
                                             ->numeric()
                                             ->minValue(0)
-                                            ->prefix('₱')
+                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                             ->helperText('Amount charged per unit for laboratory hours.'),
                                     ]),
                                 Section::make('Cohort defaults')
@@ -285,7 +286,7 @@ final class CourseForm
                                             ->label('Miscellaneous fee')
                                             ->numeric()
                                             ->minValue(0)
-                                            ->prefix('₱')
+                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                             ->helperText('Overrides curriculum-based miscellaneous when set. Stored as the legacy column name used by billing.'),
                                         Textarea::make('remarks')
                                             ->label('Internal remarks')

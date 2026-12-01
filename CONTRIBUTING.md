@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for contributing to KoAkademy! Contributions should be focused, well-tested, and safe for institutions that self-host the platform.
+Thank you for contributing to BDUHub! Contributions should be focused, well-tested, and safe for institutions that self-host the platform.
 
 ## Before Opening Work
 
@@ -8,16 +8,16 @@ Thank you for contributing to KoAkademy! Contributions should be focused, well-t
 - **Open a discussion or feature issue first** for substantial behavior or architectural changes so maintainers can confirm direction.
 - **Do not post vulnerabilities in public issues.** Follow [SECURITY.md](SECURITY.md) to report security concerns privately through GitHub Advisory.
 - **Keep pull requests focused:** avoid mixing feature work with mass formatting, dependency bumps, or generated file changes.
-- Note: KoAkademy is an open-source project maintained by volunteers; no fixed response-time or merge-time SLA is promised.
+- Note: BDUHub is an open-source project maintained by volunteers; no fixed response-time or merge-time SLA is promised.
 
 ## Development Setup
 
-KoAkademy runs on **PHP 8.5.12 or newer**, **Laravel 13**, **Inertia 3**, **React 19**, and **Node.js 22.23.4 or newer** (`.node-version` and `mise.toml` pin **PHP 8.5.12** and **Node.js 26.13.0** to match CI and production Docker builds). The PHP and Node.js floors are security requirements: PHP 8.5.12 fixes CVE-2026-109618 and CVE-2026-109619, and Node.js 22.23.4 fixes CVE-2026-111497. Follow the [Development guide](docs/src/content/docs/start-here/development.mdx) for Docker, Dev Containers, and system package details:
+BDUHub runs on **PHP 8.5.12 or later in the 8.5 series**, **Laravel 13**, **Inertia 3**, **React 19**, and **Node.js 22.23.4 or newer** (`.node-version` and `mise.toml` pin **Node.js 26.13.0** for local development). The PHP and Node.js floors are security requirements: PHP 8.5.12 fixes CVE-2026-109618 and CVE-2026-109619, and Node.js 22.23.4 fixes CVE-2026-111497. Follow the [Development guide](docs/src/content/docs/start-here/development.mdx) for Docker, Dev Containers, and system package details:
 
 ```sh
 # 1. Clone the repository
-git clone https://github.com/yukazakiri/koakademy.git
-cd koakademy
+git clone https://github.com/Dawud-Muhammed/BDUHub.git
+cd BDUHub
 
 # 2. Install dependencies, initialize .env / SQLite / keys / migrations, and build assets
 composer setup
@@ -32,7 +32,7 @@ Or open the repository directly in **VS Code Dev Containers** / **GitHub Codespa
 
 Whether you are fixing a bug or adding a feature, follow this step-by-step workflow:
 
-1. **Create a topic branch** from `master`:
+1. **Create a topic branch** from `main`:
     ```sh
     git checkout -b fix/enrollment-fee-calculation
     ```
@@ -166,7 +166,7 @@ npm run docs:check
 npm --prefix docs run build
 
 # 6. Verify production Docker Compose syntax
-KOAKADEMY_ENV_FILE=.env.production.example \
+BDUHUB_ENV_FILE=.env.production.example \
   docker compose --env-file .env.production.example -f compose.production.yaml config --quiet
 ```
 
@@ -186,7 +186,7 @@ KOAKADEMY_ENV_FILE=.env.production.example \
 
 ## Documentation Ownership
 
-KoAkademy maintains a **single-source documentation system**:
+BDUHub maintains a **single-source documentation system**:
 
 | Location                                                                                                                                                            | Role                  | How to Edit                                        |
 | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------- | -------------------------------------------------- |
@@ -197,11 +197,11 @@ KoAkademy maintains a **single-source documentation system**:
 
 ## Standalone Module Contributions
 
-Announcement, Cashier, Inventory, LibrarySystem, NotificationCenter, StudentMedicalRecords, and Forms are owned by their dedicated repositories in the [KoAkademy module registry](https://github.com/yukazakiri/koakademy-modules). Submit extension source changes there. The core repository owns integration, package requirements, the Composer lockfile, and the shared SDK. See [Module ownership and migration](docs/src/content/docs/maintainers/module-ownership.mdx); do not restore duplicate copies under `Modules/`. Check the [Module Creation Guide](docs/src/content/docs/maintainers/create-module.mdx) and registry guidelines before publishing a new module package.
+Announcement, Cashier, Inventory, LibrarySystem, NotificationCenter, StudentMedicalRecords, and Forms are owned by their dedicated repositories in the [upstream module registry](https://github.com/yukazakiri/koakademy-modules). Submit extension source changes there. The core repository owns integration, package requirements, the Composer lockfile, and the shared SDK. See [Module ownership and migration](docs/src/content/docs/maintainers/module-ownership.mdx); do not restore duplicate copies under `Modules/`. Check the [Module Creation Guide](docs/src/content/docs/maintainers/create-module.mdx) and registry guidelines before publishing a new module package.
 
 ## Regulatory Report Providers
 
-Regulatory exports use a configuration-driven adapter contract so contributors can add compatible providers without coupling the shared registrar controller to one jurisdiction. Read the [Regulatory Report Provider guide](https://github.com/yukazakiri/koakademy/blob/master/docs/src/content/docs/development/regulatory-report-providers.mdx) before changing this area.
+Regulatory exports use a configuration-driven adapter contract so contributors can add compatible providers without coupling the shared registrar controller to one jurisdiction. Read the [Regulatory Report Provider guide](https://github.com/Dawud-Muhammed/BDUHub/blob/main/docs/src/content/docs/development/regulatory-report-providers.mdx) before changing this area.
 
 Only the CHED E-Form B/C provider is built into this repository today. A new provider is an opt-in addition: it must implement `App\Contracts\RegulatoryReportAdapter`, add a definition under `config/regulatory-reports.php` (or an equivalent module configuration), and include authorization, tenant-isolation, preview, and workbook tests. Do not describe an unimplemented provider as supported, and do not add provider-specific assumptions to shared school or enrollment models.
 
@@ -209,7 +209,7 @@ If a provider has a user-facing registrar template, add its frontend template de
 
 ## License & Legal
 
-By contributing, you agree that your code will be licensed under KoAkademy's [GNU AGPL-3.0-or-later](LICENSE.md) license. Ensure you have the rights to submit the code and preserve copyright notices for third-party material.
+By contributing, you agree that your code will be licensed under BDUHub's [GNU AGPL-3.0-or-later](LICENSE.md) license. Ensure you have the rights to submit the code and preserve copyright notices for third-party material.
 
 Public extension packages are published on [Packagist](https://packagist.org/);
 Marketplace listings are separately reviewed and signed. Use your own Composer

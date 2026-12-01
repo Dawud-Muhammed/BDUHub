@@ -1,0 +1,18 @@
+[Unit]
+Description=BDUHub Scheduled Tasks Runner
+Wants=network-online.target
+After=network-online.target postgresql.service redis-server.service
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/bduhub
+EnvironmentFile=/var/www/bduhub/.env
+Environment=APP_ENV=production
+ExecStart=/usr/bin/php /var/www/bduhub/artisan schedule:run --no-interaction
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/bduhub/storage /var/www/bduhub/bootstrap/cache

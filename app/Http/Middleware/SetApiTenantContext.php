@@ -48,7 +48,7 @@ final readonly class SetApiTenantContext
 
         $this->tenantContext->requireTenant();
 
-        $requestedSchoolId = $request->header('X-KoAkademy-School');
+        $requestedSchoolId = $request->header('X-BDUHub-School') ?? $request->header('X-KoAkademy-School');
         $canAccessAll = $this->tenantContext->canAccessAllOrganizations();
 
         if ($requestedSchoolId !== null) {

@@ -1,3 +1,4 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button, buttonVariants } from "@/components/ui/button";
@@ -40,8 +41,8 @@ interface StudentTabsProps {
 
 export function StudentTabs({ student, options, onAdjustTuition, selectedTab, onTabChange }: StudentTabsProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
-    const zeroString = currency === "USD" ? "$ 0.00" : "₱ 0.00";
+    const currency = props.branding?.currency || campusCurrency();
+    const zeroString = currencyLabel(currency) + " 0.00";
     const soaPrintUrl = route("administrators.students.tuition.soa", {
         student: student.id,
         school_year: student.tuition?.school_year ?? student.current_school_year,
@@ -463,7 +464,7 @@ export function StudentTabs({ student, options, onAdjustTuition, selectedTab, on
                                                         </Pie>
                                                         <RechartsTooltip
                                                             formatter={(value) =>
-                                                                new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+                                                                new Intl.NumberFormat("en", {
                                                                     style: "currency",
                                                                     currency: currency,
                                                                 }).format(Number(value ?? 0))

@@ -90,7 +90,7 @@ final class CalendarFeedService
         $lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//KoAkademy//Timetable Schedule Feed//EN',
+            'PRODID:-//BDUHub//Timetable Schedule Feed//EN',
             'CALSCALE:GREGORIAN',
             'METHOD:PUBLISH',
             'X-WR-CALNAME:'.$this->escapeIcsText($calendarName),
@@ -100,6 +100,7 @@ final class CalendarFeedService
         $dtStamp = Carbon::now('UTC')->format('Ymd\THis\Z');
 
         foreach ($schedules as $index => $item) {
+            // Calendar clients use this opaque ID to update previously subscribed events.
             $uid = md5("{$user->id}-{$item['title']}-{$item['start_time']}-{$index}").'@koakademy.edu';
             $dtStart = Carbon::parse($item['start_time'])->setTimezone('UTC')->format('Ymd\THis\Z');
             $dtEnd = Carbon::parse($item['end_time'])->setTimezone('UTC')->format('Ymd\THis\Z');

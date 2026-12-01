@@ -279,7 +279,7 @@ export function QuickCreateStudentDrawer({
                                     onChange={(e) => setFirstName(e.target.value)}
                                     required
                                     className="h-9 text-xs"
-                                    placeholder="Juan"
+                                    placeholder="Dawit"
                                 />
                                 {errors.first_name && <p className="text-destructive text-xs">{errors.first_name}</p>}
                             </div>
@@ -293,7 +293,7 @@ export function QuickCreateStudentDrawer({
                                     onChange={(e) => setLastName(e.target.value)}
                                     required
                                     className="h-9 text-xs"
-                                    placeholder="Dela Cruz"
+                                    placeholder="Tesfaye"
                                 />
                                 {errors.last_name && <p className="text-destructive text-xs">{errors.last_name}</p>}
                             </div>
@@ -354,7 +354,7 @@ export function QuickCreateStudentDrawer({
                                     value={email}
                                     onChange={(e) => setEmail(e.target.value)}
                                     className="h-9 text-xs"
-                                    placeholder="student@school.edu"
+                                    placeholder="student@bduhub.test"
                                 />
                                 {errors.email && <p className="text-destructive text-xs">{errors.email}</p>}
                             </div>
@@ -367,7 +367,7 @@ export function QuickCreateStudentDrawer({
                                     value={phone}
                                     onChange={(e) => setPhone(e.target.value)}
                                     className="h-9 font-mono text-xs tabular-nums"
-                                    placeholder="09171234567"
+                                    placeholder="+251911000101"
                                 />
                             </div>
                         </div>

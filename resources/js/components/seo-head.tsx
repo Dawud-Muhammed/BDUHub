@@ -38,7 +38,7 @@ export function SeoHead({ title, description, keywords, image, type = "website",
     const url = typeof window !== "undefined" ? window.location.href : "";
 
     // Merge page-specific props with global settings
-    const siteName = props.branding?.appName || settings.site_name || "School Portal";
+    const siteName = props.branding?.appName || settings.site_name || "BDUHub";
     const metaTitle = title ? `${title} | ${siteName}` : settings.seo_title || siteName;
 
     const metaDescription = description || settings.site_description || settings.seo_metadata?.og_description || "";

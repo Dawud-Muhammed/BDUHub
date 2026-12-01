@@ -207,10 +207,8 @@
 @endphp
 
 <header class="header">
-    @if (! empty($school['logo']))
-        <img src="{{ $school['logo'] }}" alt="School Logo" class="header-logo">
-    @endif
-    <h1 class="header-name">{{ $school['name'] ?? 'KoAkademy' }}</h1>
+    <x-pdf-logo :src="$school['logo'] ?? null" class="header-logo" />
+    <h1 class="header-name">{{ $school['name'] ?? 'Bahir Dar University' }}</h1>
     <div class="header-meta">
         {{ $school['address'] ?? '' }}
     </div>

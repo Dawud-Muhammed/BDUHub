@@ -214,7 +214,7 @@ final class AdministratorEnrollmentPolicyController extends Controller
 
         return response()->streamDownload(function () use ($policy, $version): void {
             echo json_encode([
-                'format' => 'koakademy.enrollment-policy',
+                'format' => 'bduhub.enrollment-policy',
                 'schema_version' => $version->schema_version,
                 'name' => $policy->name,
                 'configuration' => $version->configuration,

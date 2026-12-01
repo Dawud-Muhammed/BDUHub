@@ -3,7 +3,9 @@ title: Self-Hosting on Kubernetes
 description: Production Kubernetes (K8s / K3s) deployment guide with Helm or declarative manifests, Ingress, and persistent storage.
 ---
 
-This guide provides declarative Kubernetes manifests for running KoAkademy on standard Kubernetes distributions (EKS, GKE, AKS, K3s, RKE2, or kubeadm).
+The image tags below are examples. Use a BDUHub image you have built and published, or a release tag verified in your registry.
+
+This guide provides declarative Kubernetes manifests for running BDUHub on standard Kubernetes distributions (EKS, GKE, AKS, K3s, RKE2, or kubeadm).
 
 ## Architectural Components
 
@@ -17,19 +19,19 @@ This guide provides declarative Kubernetes manifests for running KoAkademy on st
 
 ## Step 1: Create Namespace & Secrets
 
-Create `koakademy-secrets.yaml`:
+Create `bduhub-secrets.yaml`:
 
 ```yaml
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: koakademy
+  name: bduhub
 ---
 apiVersion: v1
 kind: Secret
 metadata:
-  name: koakademy-secrets
-  namespace: koakademy
+  name: bduhub-secrets
+  namespace: bduhub
 type: Opaque
 stringData:
   APP_KEY: "base64:YOUR_GENERATED_32_BYTE_BASE64_KEY"
@@ -45,23 +47,23 @@ stringData:
 Apply secrets:
 
 ```sh
-kubectl apply -f koakademy-secrets.yaml
+kubectl apply -f bduhub-secrets.yaml
 ```
 
 ---
 
 ## Step 2: Create ConfigMap
 
-Create `koakademy-config.yaml`:
+Create `bduhub-config.yaml`:
 
 ```yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: koakademy-config
-  namespace: koakademy
+  name: bduhub-config
+  namespace: bduhub
 data:
-  APP_NAME: "KoAkademy"
+  APP_NAME: "BDUHub"
   APP_ENV: "production"
   APP_DEBUG: "false"
   APP_URL: "https://school.example.com"
@@ -75,27 +77,27 @@ data:
   
   # Database
   DB_CONNECTION: "pgsql"
-  DB_HOST: "postgres.koakademy.svc.cluster.local"
+  DB_HOST: "postgres.bduhub.svc.cluster.local"
   DB_PORT: "5432"
-  DB_DATABASE: "koakademy"
-  DB_USERNAME: "koakademy"
+  DB_DATABASE: "bduhub"
+  DB_USERNAME: "bduhub"
   
   # Redis
   CACHE_STORE: "redis"
   SESSION_DRIVER: "redis"
   QUEUE_CONNECTION: "redis"
-  REDIS_HOST: "redis.koakademy.svc.cluster.local"
+  REDIS_HOST: "redis.bduhub.svc.cluster.local"
   REDIS_PORT: "6379"
   
   # Gotenberg
-  GOTENBERG_URL: "http://gotenberg.koakademy.svc.cluster.local:3000"
+  GOTENBERG_URL: "http://gotenberg.bduhub.svc.cluster.local:3000"
   
   # Object Storage (Cloudflare R2 / S3)
   FILESYSTEM_DISK: "r2"
-  R2_BUCKET: "koakademy-uploads"
+  R2_BUCKET: "bduhub-uploads"
   R2_DEFAULT_REGION: "auto"
   R2_ENDPOINT: "https://<account-id>.r2.cloudflarestorage.com"
-  AWS_BUCKET: "koakademy-uploads"
+  AWS_BUCKET: "bduhub-uploads"
   AWS_DEFAULT_REGION: "auto"
   AWS_ENDPOINT: "https://<account-id>.r2.cloudflarestorage.com"
 
@@ -108,7 +110,7 @@ data:
 Apply config:
 
 ```sh
-kubectl apply -f koakademy-config.yaml
+kubectl apply -f bduhub-config.yaml
 ```
 
 :::note[One image for the job and the deployment]
@@ -129,7 +131,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: gotenberg
-  namespace: koakademy
+  namespace: bduhub
 spec:
   replicas: 1
   selector:
@@ -163,7 +165,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: gotenberg
-  namespace: koakademy
+  namespace: bduhub
 spec:
   selector:
     app: gotenberg
@@ -180,15 +182,15 @@ spec:
 Migrations are a release step, not a container boot. The application is only
 started after the schema is prepared.
 
-Create `koakademy-migrate-job.yaml`. The job reads the same configuration and
+Create `bduhub-migrate-job.yaml`. The job reads the same configuration and
 the same secrets as the application, so it migrates the application database:
 
 ```yaml
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: koakademy-migrate
-  namespace: koakademy
+  name: bduhub-migrate
+  namespace: bduhub
 spec:
   backoffLimit: 3
   template:
@@ -197,28 +199,28 @@ spec:
       containers:
         - name: migrate
           # The same release-specific FrankenPHP tag the application deployment uses.
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
 ```
 
 ---
 
 ## Step 5: Application, Worker & Scheduler Deployments
 
-Create `koakademy-app.yaml`:
+Create `bduhub-app.yaml`:
 
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: koakademy-app
-  namespace: koakademy
+  name: bduhub-app
+  namespace: bduhub
 spec:
   replicas: 2
   strategy:
@@ -228,16 +230,16 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: koakademy
+      app: bduhub
   template:
     metadata:
       labels:
-        app: koakademy
+        app: bduhub
     spec:
       containers:
-        - name: koakademy
+        - name: bduhub
           # The same release-specific FrankenPHP tag the migration job uses.
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -246,9 +248,9 @@ spec:
               name: metrics
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
           resources:
             requests:
               cpu: 500m
@@ -276,21 +278,21 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: koakademy-horizon
-  namespace: koakademy
+  name: bduhub-horizon
+  namespace: bduhub
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: koakademy-horizon
+      app: bduhub-horizon
   template:
     metadata:
       labels:
-        app: koakademy-horizon
+        app: bduhub-horizon
     spec:
       containers:
         - name: horizon
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           env:
             - name: CONTAINER_MODE
@@ -303,9 +305,9 @@ spec:
               value: "false"
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
           resources:
             requests:
               cpu: 250m
@@ -317,21 +319,21 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: koakademy-scheduler
-  namespace: koakademy
+  name: bduhub-scheduler
+  namespace: bduhub
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: koakademy-scheduler
+      app: bduhub-scheduler
   template:
     metadata:
       labels:
-        app: koakademy-scheduler
+        app: bduhub-scheduler
     spec:
       containers:
         - name: scheduler
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           env:
             - name: CONTAINER_MODE
@@ -344,9 +346,9 @@ spec:
               value: "false"
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
           resources:
             requests:
               cpu: 100m
@@ -358,12 +360,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: koakademy-service
-  namespace: koakademy
+  name: bduhub-service
+  namespace: bduhub
 spec:
   type: ClusterIP
   selector:
-    app: koakademy
+    app: bduhub
   ports:
     - name: http
       port: 80
@@ -380,8 +382,8 @@ Create `ingress.yaml`:
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: koakademy-ingress
-  namespace: koakademy
+  name: bduhub-ingress
+  namespace: bduhub
   annotations:
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
     nginx.ingress.kubernetes.io/proxy-body-size: "100m"
@@ -393,7 +395,7 @@ spec:
   tls:
     - hosts:
         - school.example.com
-      secretName: koakademy-tls-cert
+      secretName: bduhub-tls-cert
   rules:
     - host: school.example.com
       http:
@@ -402,7 +404,7 @@ spec:
             pathType: Prefix
             backend:
               service:
-                name: koakademy-service
+                name: bduhub-service
                 port:
                   number: 80
 ```
@@ -415,23 +417,23 @@ Prepare the schema before the application starts:
 
 ```sh
 kubectl apply -f gotenberg.yaml
-kubectl apply -f koakademy-migrate-job.yaml
-kubectl -n koakademy wait --for=condition=complete job/koakademy-migrate --timeout=10m
+kubectl apply -f bduhub-migrate-job.yaml
+kubectl -n bduhub wait --for=condition=complete job/bduhub-migrate --timeout=10m
 ```
 
 The application is only applied once the migration job completed, so no pod
 starts against a schema it does not expect:
 
 ```sh
-kubectl apply -f koakademy-app.yaml
+kubectl apply -f bduhub-app.yaml
 kubectl apply -f ingress.yaml
 ```
 
 Monitor rollout:
 
 ```sh
-kubectl -n koakademy rollout status deployment/koakademy-app
-kubectl -n koakademy get pods -w
+kubectl -n bduhub rollout status deployment/bduhub-app
+kubectl -n bduhub get pods -w
 ```
 
 When pods are in `Running` status, visit `https://school.example.com/setup` to finish installation.
@@ -440,7 +442,7 @@ A later release repeats the same step. Remove the finished job first, because
 a job name can only be used once:
 
 ```sh
-kubectl -n koakademy delete job koakademy-migrate --ignore-not-found
-kubectl apply -f koakademy-migrate-job.yaml
-kubectl -n koakademy wait --for=condition=complete job/koakademy-migrate --timeout=10m
+kubectl -n bduhub delete job bduhub-migrate --ignore-not-found
+kubectl apply -f bduhub-migrate-job.yaml
+kubectl -n bduhub wait --for=condition=complete job/bduhub-migrate --timeout=10m
 ```

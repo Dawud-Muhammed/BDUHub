@@ -121,8 +121,8 @@ test("supports only real enrollment template keys and canonicalizes the legacy a
 
 test("interpolates only the server-supported token spellings, preserving unknown tokens and avoiding recursive expansion", () => {
     assert.equal(
-        interpolateEmailCopy("{{ student_name }} / {{student_name}} / {{ student_name}} / {{ missing }}", { student_name: "Santos, Maria" }),
-        "Santos, Maria / Santos, Maria / {{ student_name}} / {{ missing }}",
+        interpolateEmailCopy("{{ student_name }} / {{student_name}} / {{ student_name}} / {{ missing }}", { student_name: "Tesfaye, Selam" }),
+        "Tesfaye, Selam / Tesfaye, Selam / {{ student_name}} / {{ missing }}",
     );
     assert.equal(interpolateEmailCopy("{{ student_name }}", { student_name: "{{ status }}", status: "Verified" }), "{{ status }}");
 });

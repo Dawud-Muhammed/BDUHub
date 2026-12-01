@@ -66,7 +66,7 @@
   "packages": {
     ".": {
       "release-type": "php",
-      "package-name": "KoAkademy",
+      "package-name": "BDUHub",
       "extra-files": [
         {
           "type": "json",

@@ -1,6 +1,6 @@
 # Database Seeders
 
-The seeders in this directory populate KoAkademy with realistic local development and test data.
+The seeders in this directory populate BDUHub with fictitious students, employees, academic programs, fees and dates for local development. The university and campus names identify the setting. The sample schedules and curricula are illustrative.
 
 ## What Gets Seeded
 
@@ -11,46 +11,47 @@ The seeders in this directory populate KoAkademy with realistic local developmen
 - tuition, payments, and related transactions
 - clearance and related administrative records
 
-The exact volume changes over time. Check the seeder classes if you need the current source of truth.
+The demo creates one university with departments across its campuses. You can rerun the full seed command on this database. If a database already contains institutional records, run `php artisan migrate` to upgrade it. The demo uses fixed sample IDs and belongs in a separate, empty database. Individual seeders have dependencies and some create new records on each invocation. The senior-high-school curriculum examples remain available separately.
 
 ## Run the Seeders
 
-Fresh database with seed data:
+On an empty local database, run
 
 ```bash
-vendor/bin/sail artisan migrate:fresh --seed
+php artisan migrate --seed
 ```
 
-Seed an existing schema:
+On a migrated database with empty application tables, run
 
 ```bash
-vendor/bin/sail artisan db:seed
+php artisan db:seed
 ```
 
-Run a specific seeder:
+To run a specific seeder, use
 
 ```bash
-vendor/bin/sail artisan db:seed --class=UserSeeder
-vendor/bin/sail artisan db:seed --class=StudentSeeder
+php artisan db:seed --class=UserSeeder
+php artisan db:seed --class=StudentSeeder
 ```
 
 ## Default Accounts
 
-These accounts are defined directly in the current seeders and are safe to rely on for local development:
+The local demo accounts share the password shown below.
 
-- `developer@koakademy.edu` / `password`
-- `admin@koakademy.edu` / `password`
-- `president@koakademy.edu` / `password`
-- `registrar@koakademy.edu` / `password`
-- `cashier@koakademy.edu` / `password`
-- `john.student@student.koakademy.edu` / `password`
+- `developer@bduhub.test` / `password`
+- `admin@bduhub.test` / `password`
+- `h.gebre@bduhub.test` / `password`
+- `president@bduhub.test` / `password`
+- `registrar@bduhub.test` / `password`
+- `cashier@bduhub.test` / `password`
+- `dawit.tesfaye@student.bduhub.test` / `password`
 
 Additional staff, faculty, and student accounts are also seeded. The latest list is in [UserSeeder.php](./UserSeeder.php), [FacultySeeder.php](./FacultySeeder.php), and [StudentSeeder.php](./StudentSeeder.php).
 
 ## Email Patterns
 
-- staff and faculty accounts use `@koakademy.edu`
-- student accounts use `@student.koakademy.edu`
+- staff and faculty accounts use `@bduhub.test`
+- student accounts use `@student.bduhub.test`
 
 ## Typical Use Cases
 

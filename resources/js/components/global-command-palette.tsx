@@ -45,8 +45,8 @@ import {
 import { highlightSearchTerms } from "@/lib/highlight-search-terms";
 import { isAdministratorPortalRole, isFacultyPortalRole, normalizePortalRole } from "@/lib/portal-role";
 
-const OPEN_EVENT_NAME = "koakademy:commandPalette:open";
-const RECENT_SEARCHES_KEY = "koakademy:commandPalette:recentSearches";
+const OPEN_EVENT_NAME = "bduhub:commandPalette:open";
+const RECENT_SEARCHES_KEY = "bduhub:commandPalette:recentSearches";
 const MAX_RECENT_SEARCHES = 5;
 
 /** Group headings, in the order the palette renders them. */
@@ -455,7 +455,7 @@ export function GlobalCommandContent({
             return { navigation, productivity: [] };
         }
 
-        const scheduleViewKey = `koakademy:scheduleView:v1:${user.email}`;
+        const scheduleViewKey = `bduhub:scheduleView:v1:${user.email}`;
 
         const navigation: ActionItem[] = isInstructor
             ? [
@@ -578,7 +578,7 @@ export function GlobalCommandContent({
                 shortcut: "C B",
                 icon: <IconGridDots className="h-4 w-4" />,
                 onSelect: () => {
-                    setLocalStorageSafe("koakademy.classes.viewMode", "board");
+                    setLocalStorageSafe("bduhub.classes.viewMode", "board");
                     router.visit("/faculty/classes");
                 },
             },
@@ -596,12 +596,12 @@ export function GlobalCommandContent({
                 keywords: "clear filters",
                 icon: <IconSettings className="h-4 w-4" />,
                 onSelect: () => {
-                    setLocalStorageSafe("koakademy.classes.search", "");
-                    setLocalStorageSafe("koakademy.classes.filter.classification", "all");
-                    setLocalStorageSafe("koakademy.classes.filter.day", "all");
-                    setLocalStorageSafe("koakademy.classes.filter.room", "all");
-                    setLocalStorageSafe("koakademy.classes.filter.onlyConflicts", "false");
-                    setLocalStorageSafe("koakademy.classes.filter.onlyUnscheduled", "false");
+                    setLocalStorageSafe("bduhub.classes.search", "");
+                    setLocalStorageSafe("bduhub.classes.filter.classification", "all");
+                    setLocalStorageSafe("bduhub.classes.filter.day", "all");
+                    setLocalStorageSafe("bduhub.classes.filter.room", "all");
+                    setLocalStorageSafe("bduhub.classes.filter.onlyConflicts", "false");
+                    setLocalStorageSafe("bduhub.classes.filter.onlyUnscheduled", "false");
                     router.visit("/faculty/classes");
                 },
             },

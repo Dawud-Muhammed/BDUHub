@@ -132,8 +132,12 @@ final class SetupExecutionService
             $generalSetting = GeneralSetting::first() ?? new GeneralSetting();
             $generalSetting->site_name = ! empty($input['site_name']) ? (string) $input['site_name'] : (string) $input['school_name'];
             $generalSetting->site_description = $input['site_description'] ?? null;
-            $generalSetting->theme_color = $input['theme_color'] ?? '#0f172a';
-            $generalSetting->currency = $input['currency'] ?? ($countryCode === 'PH' ? 'PHP' : 'USD');
+            $generalSetting->theme_color = $input['theme_color'] ?? '#164B80';
+            $generalSetting->currency = $input['currency'] ?? match ($countryCode) {
+                'ET' => 'ETB',
+                'PH' => 'PHP',
+                default => 'USD',
+            };
             $generalSetting->support_email = $input['support_email'] ?? null;
             $generalSetting->support_phone = $input['support_phone'] ?? null;
             $generalSetting->school_starting_date = $input['school_starting_date'];
@@ -164,15 +168,21 @@ final class SetupExecutionService
                 );
             }
 
+            $siteSettings = app(SiteSettings::class);
+            $siteSettings->app_name = $generalSetting->site_name;
+            $siteSettings->description = $generalSetting->site_description;
+            $siteSettings->organization_name = $school->name;
+            $siteSettings->organization_short_name = $school->code;
+            $siteSettings->organization_address = $school->location;
+            $siteSettings->currency = $generalSetting->currency;
+            $siteSettings->theme_color = $generalSetting->theme_color;
             if ($logoFile !== null) {
                 $paths = $this->logoConversionService->process($logoFile);
-
-                $siteSettings = app(SiteSettings::class);
                 $siteSettings->logo = $paths['logo'];
                 $siteSettings->favicon = $paths['favicon'];
                 $siteSettings->og_image = $paths['og_image'];
-                $siteSettings->save();
             }
+            $siteSettings->save();
 
             $user = User::create([
                 'name' => $input['admin_name'],

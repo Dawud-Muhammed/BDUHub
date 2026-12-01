@@ -82,7 +82,7 @@ export function DigitalIdCard({
 function CompactSmartCard({ cardData, photoUrl, qrCode, isValid, onRefresh, isRefreshing, className, setIsOpen, isOpen, isFullSize = false }: any) {
     const isStudent = cardData.type === "student";
     const { props } = usePage<{ branding?: Branding }>();
-    const orgShortName = props.branding?.organizationShortName || "UNI";
+    const orgShortName = props.branding?.organizationShortName || "BDU";
 
     return (
         <>

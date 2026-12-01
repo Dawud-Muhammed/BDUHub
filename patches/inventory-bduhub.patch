@@ -1,0 +1,121 @@
+--- a/app/Filament/Resources/InventoryBorrowings/Schemas/InventoryBorrowingForm.php
++++ b/app/Filament/Resources/InventoryBorrowings/Schemas/InventoryBorrowingForm.php
+@@ -65,7 +65,7 @@
+                             ->label('Borrower Phone')
+                             ->tel()
+                             ->maxLength(255)
+-                            ->placeholder('e.g., +63 912 345 6789')
++                            ->placeholder('e.g., +251 91 234 5678')
+                             ->helperText('Phone number of borrower'),
+
+                         TextInput::make('department')
+--- a/app/Filament/Resources/InventoryProducts/Schemas/InventoryProductForm.php
++++ b/app/Filament/Resources/InventoryProducts/Schemas/InventoryProductForm.php
+@@ -4,6 +4,7 @@
+
+ namespace Modules\Inventory\Filament\Resources\InventoryProducts\Schemas;
+
++use App\Settings\SiteSettings;
+ use Exception;
+ use Filament\Forms\Components\Checkbox;
+ use Filament\Forms\Components\FileUpload;
+@@ -154,7 +155,7 @@
+                             ->required()
+                             ->default(0)
+                             ->minValue(0)
+-                            ->prefix('₱')
++                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
+                             ->helperText('Unit cost of the product'),
+
+                         TextInput::make('price')
+@@ -163,7 +164,7 @@
+                             ->required()
+                             ->default(0)
+                             ->minValue(0)
+-                            ->prefix('₱')
++                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
+                             ->helperText('Unit selling price'),
+                     ]),
+
+--- a/app/Filament/Resources/InventoryProducts/Schemas/InventoryProductInfolist.php
++++ b/app/Filament/Resources/InventoryProducts/Schemas/InventoryProductInfolist.php
+@@ -4,6 +4,7 @@
+
+ namespace Modules\Inventory\Filament\Resources\InventoryProducts\Schemas;
+
++use App\Settings\SiteSettings;
+ use Exception;
+ use Filament\Infolists\Components\ImageEntry;
+ use Filament\Infolists\Components\TextEntry;
+@@ -71,12 +72,12 @@
+                     ->schema([
+                         TextEntry::make('cost')
+                             ->label('Cost Price')
+-                            ->money('PHP')
++                            ->money(app(SiteSettings::class)->getCurrency())
+                             ->icon('heroicon-o-banknotes'),
+
+                         TextEntry::make('price')
+                             ->label('Selling Price')
+-                            ->money('PHP')
++                            ->money(app(SiteSettings::class)->getCurrency())
+                             ->icon('heroicon-o-currency-dollar'),
+                     ]),
+
+--- a/app/Filament/Resources/InventoryProducts/Tables/InventoryProductsTable.php
++++ b/app/Filament/Resources/InventoryProducts/Tables/InventoryProductsTable.php
+@@ -4,6 +4,7 @@
+
+ namespace Modules\Inventory\Filament\Resources\InventoryProducts\Tables;
+
++use App\Settings\SiteSettings;
+ use Exception;
+ use Filament\Actions\BulkActionGroup;
+ use Filament\Actions\DeleteAction;
+@@ -82,13 +83,13 @@
+
+                 TextColumn::make('cost')
+                     ->label('Cost')
+-                    ->money('PHP')
++                    ->money(app(SiteSettings::class)->getCurrency())
+                     ->sortable()
+                     ->toggleable(isToggledHiddenByDefault: true),
+
+                 TextColumn::make('price')
+                     ->label('Price')
+-                    ->money('PHP')
++                    ->money(app(SiteSettings::class)->getCurrency())
+                     ->sortable(),
+
+                 TextColumn::make('barcode')
+--- a/app/Filament/Resources/InventorySuppliers/Schemas/InventorySupplierForm.php
++++ b/app/Filament/Resources/InventorySuppliers/Schemas/InventorySupplierForm.php
+@@ -47,7 +47,7 @@
+                             ->label('Phone Number')
+                             ->tel()
+                             ->maxLength(255)
+-                            ->placeholder('e.g., +63 2 123-4567')
++                            ->placeholder('e.g., +251 58 000 0000')
+                             ->helperText('Primary contact phone number'),
+                     ]),
+
+@@ -79,7 +79,7 @@
+                             ->label('Country')
+                             ->maxLength(255)
+                             ->placeholder('e.g., Sample Country')
+-                            ->default('Philippines'),
++                            ->default('Ethiopia'),
+                     ]),
+
+                 Section::make('Business Information')
+--- a/resources/assets/js/Pages/administrators/inventory/borrowings/edit.tsx
++++ b/resources/assets/js/Pages/administrators/inventory/borrowings/edit.tsx
+@@ -250,7 +250,7 @@
+                                     <Input
+                                         id="borrower_phone"
+                                         type="tel"
+-                                        placeholder="+63 900 000 0000"
++                                        placeholder="+251 91 234 5678"
+                                         value={form.data.borrower_phone}
+                                         onChange={(event) => form.setData("borrower_phone", event.target.value)}
+                                         autoComplete="tel"

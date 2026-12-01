@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 declare global {
     interface Window {
-        __koakademyAnalyticsState?: {
+        __bduhubAnalyticsState?: {
             signature?: string;
             cleanup?: () => void;
         };
@@ -41,10 +41,10 @@ export function AnalyticsScripts() {
         }
 
         const signature = JSON.stringify(analytics ?? null);
-        const state = window.__koakademyAnalyticsState ?? {};
+        const state = window.__bduhubAnalyticsState ?? {};
 
         if (state.signature === signature) {
-            window.__koakademyAnalyticsState = state;
+            window.__bduhubAnalyticsState = state;
 
             return;
         }
@@ -54,7 +54,7 @@ export function AnalyticsScripts() {
 
         if (!analytics?.enabled) {
             state.cleanup = undefined;
-            window.__koakademyAnalyticsState = state;
+            window.__bduhubAnalyticsState = state;
 
             return;
         }
@@ -67,7 +67,7 @@ export function AnalyticsScripts() {
             cleanups.forEach((cleanup) => cleanup());
         };
 
-        window.__koakademyAnalyticsState = state;
+        window.__bduhubAnalyticsState = state;
     }, [analytics]);
 
     useEffect(() => {

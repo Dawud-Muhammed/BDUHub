@@ -175,7 +175,7 @@ export default function Changelog({
                             </div>
                             <h1 className="text-foreground text-4xl font-semibold tracking-tight sm:text-5xl">What&apos;s new</h1>
                             <p className="text-muted-foreground max-w-xl text-base leading-7">
-                                A clear, chronological record of what has changed in KoAkademy.
+                                A clear, chronological record of what has changed in BDUHub.
                             </p>
                         </div>
 

@@ -27,10 +27,7 @@ final class ChangelogController extends Controller
 
         $canAccessAdminPortal = $user?->canAccessAdminPortal() ?? false;
 
-        // Resolve the configured GitHub source for the release history. This
-        // application ships from yukazakiri/koakademy; the value is overridable
-        // through the `services.github.repo` configuration key.
-        $githubRepo = config('services.github.repo', 'yukazakiri/koakademy');
+        $githubRepo = config('services.github.repo', 'Dawud-Muhammed/BDUHub');
 
         // The deployment workflow publishes every application update as a
         // pre-release, so these entries are part of the public product history.

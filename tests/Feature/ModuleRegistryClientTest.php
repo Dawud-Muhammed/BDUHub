@@ -19,7 +19,7 @@ function unsignedModuleRegistryPayload(): array
             'name' => 'LibrarySystem',
             'alias' => 'library-system',
             'description' => 'Library operations.',
-            'author' => 'KoAkademy contributors',
+            'author' => 'BDUHub contributors',
             'license' => 'AGPL-3.0-or-later',
             'compatibility' => [
                 'laravel' => '^13.0',

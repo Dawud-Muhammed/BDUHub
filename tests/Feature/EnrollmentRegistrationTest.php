@@ -25,7 +25,7 @@ use Laravel\Pennant\Feature;
 
 beforeEach(function () {
     app(App\Services\StudentConfigurationService::class)->update(App\Services\StudentConfigurationService::defaults(legacy: true));
-    $school = School::factory()->create(['name' => 'KoAkademy']);
+    $school = School::factory()->create(['name' => 'BDUHub']);
     app(App\Services\StudentConfigurationService::class)->update(App\Services\StudentConfigurationService::defaults(legacy: true), $school->id);
     app(App\Services\TenantContext::class)->setCurrentSchool($school);
 });
@@ -33,7 +33,7 @@ beforeEach(function () {
 it('can view enrollment page', function () {
     $response = $this->get(route('enrollment.create'));
     $response->assertStatus(200)
-        ->assertInertia(fn (Assert $page) => $page->where('school_name', 'KoAkademy'));
+        ->assertInertia(fn (Assert $page) => $page->where('school_name', 'BDUHub'));
 });
 
 it('lists metadata-based TESDA qualifications without a TESDA department', function (): void {
@@ -85,13 +85,13 @@ it('exposes TESDA diploma metadata to public enrollment choices', function (): v
 
 it('uses the configured school name on the enrollment privacy notice', function () {
     School::factory()->inactive()->create(['name' => 'Archived School']);
-    $school = School::factory()->create(['name' => 'KoAkademy Main Campus', 'is_active' => true]);
+    $school = School::factory()->create(['name' => 'BDUHub Main Campus', 'is_active' => true]);
     app(App\Services\TenantContext::class)->setCurrentSchool(null);
     app(App\Services\TenantContext::class)->setCurrentSchool($school);
 
     $this->get(route('enrollment.create'))
         ->assertOk()
-        ->assertInertia(fn (Assert $page) => $page->where('school_name', 'KoAkademy Main Campus'));
+        ->assertInertia(fn (Assert $page) => $page->where('school_name', 'BDUHub Main Campus'));
 });
 
 it('allows tesda student registration', function () {
@@ -291,7 +291,7 @@ it('auto creates student enrollment for new applicants when pipeline automation 
     ]);
 
     GeneralSetting::query()->updateOrCreate(
-        ['site_name' => 'KoAkademy'],
+        ['site_name' => 'BDUHub'],
         [
             'semester' => 1,
             'more_configs' => [
@@ -377,7 +377,7 @@ it('lets the resolved policy strategy control public curriculum assignment', fun
         'maximum_slots' => 40,
     ]);
     GeneralSetting::query()->updateOrCreate(
-        ['site_name' => 'KoAkademy'],
+        ['site_name' => 'BDUHub'],
         [
             'semester' => 1,
             'school_starting_date' => '2035-08-01',
@@ -466,7 +466,7 @@ it('auto assigns first year subjects and open classes when enabled', function ()
     ]);
 
     $settings = GeneralSetting::query()->updateOrCreate(
-        ['site_name' => 'KoAkademy'],
+        ['site_name' => 'BDUHub'],
         [
             'semester' => 1,
             'school_starting_date' => now()->startOfYear()->toDateString(),
@@ -551,7 +551,7 @@ it('auto assigns first year subjects and open classes when enabled', function ()
 
 it('saves continuing enrollment using first school when no active school exists', function () {
     GeneralSetting::query()->create([
-        'site_name' => 'KoAkademy',
+        'site_name' => 'BDUHub',
         'school_starting_date' => now()->startOfYear()->toDateString(),
         'school_ending_date' => now()->endOfYear()->toDateString(),
         'semester' => 1,

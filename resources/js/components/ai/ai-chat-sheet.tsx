@@ -118,7 +118,7 @@ const AGENT_METAS: Record<
     },
 };
 
-const PREFERRED_MODEL_KEY = "koakademy_ai_preferred_model";
+const PREFERRED_MODEL_KEY = "bduhub_ai_preferred_model";
 
 export function AiChatSheet({
     defaultAgent = "campus_support",

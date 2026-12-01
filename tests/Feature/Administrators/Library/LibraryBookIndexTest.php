@@ -245,7 +245,7 @@ it('filters books by hosted digital edition status and reports eBook stats', fun
         'sha256' => hash('sha256', 'readonly'),
         'status' => Modules\LibrarySystem\Enums\DigitalEditionStatus::Published,
         'downloads_allowed' => false,
-        'rights_basis' => Modules\LibrarySystem\Enums\DigitalRightsBasis::KoakademyOwned,
+        'rights_basis' => Modules\LibrarySystem\Enums\DigitalRightsBasis::InstitutionOwned,
         'rights_confirmed_at' => now(),
         'published_at' => now(),
     ]);

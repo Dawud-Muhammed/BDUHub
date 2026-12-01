@@ -4,7 +4,7 @@ description: Runtime services, application boundaries, and data flows.
 ---
 
 
-KoAkademy is a modular Laravel monolith packaged as a FrankenPHP image. Inertia React portals, Filament administration, jobs, and scheduled work share the same application and authorization model.
+BDUHub is a modular Laravel monolith packaged as a FrankenPHP image. Inertia React portals, Filament administration, jobs, and scheduled work share the same application and authorization model.
 
 ## Supported production runtime
 
@@ -35,16 +35,12 @@ Docker Secrets are the infrastructure credential boundary. The app loads secrets
 
 The core repository ships the application and the local module contract. Each
 module manifest declares its semantic version, license, providers, core/PHP
-requirements, and Laravel/Filament compatibility. The six bundled modules
-remain in Modules/ for the core application's backward-compatible defaults;
-matching standalone Composer repositories are published for independent use.
-Additional packages, such as the Forms module, can be added to the application
-image through Composer without copying their source into the core repository.
+requirements, and Laravel/Filament compatibility. The root Composer manifest requires the separately published domain modules, including library, cashier, and forms. Composer installs those dependencies into `vendor/`. The core repository includes the EnterpriseReporting module in `Modules/` and a development extension in `extensions/starter/`.
 
 The public distribution boundary is intentionally separate:
 
 ~~~text
-yukazakiri/koakademy                       -> core application and marketplace client
+Dawud-Muhammed/BDUHub                       -> core application and marketplace client
 yukazakiri/koakademy-modules               -> signed catalog and Composer repository
 yukazakiri/koakademy-module-<name>         -> one standalone Composer package per module
 ~~~

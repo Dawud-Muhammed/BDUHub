@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Trim google/apiclient-services down to the API services the application
  * actually uses, then verify the surviving classes still autoload.
  *
- * The package ships 336 generated service classes (~138 MB) but KoAkademy only
+ * The package ships 336 generated service classes (~138 MB) but BDUHub only
  * talks to the Google Calendar API. Composer's classmap-authoritative
  * autoloader maps every one of those classes to a file, so the unused ones
  * stay resident in the runtime image for no reason.

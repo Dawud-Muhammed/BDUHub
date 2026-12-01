@@ -1,5 +1,5 @@
 /**
- * KoAkademy the PDF rendering to the Gotenberg driver via spatie/laravel-pdf
+ * BDUHub the PDF rendering to the Gotenberg driver via spatie/laravel-pdf
  * (see config/laravel-pdf.php — the default driver is "gotenberg" and there is
  * no Puppeteer/browsershot fallback).
  *

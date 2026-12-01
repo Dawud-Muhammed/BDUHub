@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Cache;
 
 it('returns only the selected public website settings fields', function (): void {
     $settings = GeneralSetting::query()->firstOrCreate([
-        'site_name' => 'KoAkademy',
+        'site_name' => 'BDUHub',
     ]);
 
     $settings->update([
@@ -42,7 +42,7 @@ it('returns only the selected public website settings fields', function (): void
 
 it('returns not found when the public website settings api is disabled', function (): void {
     $settings = GeneralSetting::query()->firstOrCreate([
-        'site_name' => 'KoAkademy',
+        'site_name' => 'BDUHub',
     ]);
 
     $settings->update([

@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import {
     preview as batchPreviewRoute,
     store as batchStoreRoute,
@@ -119,7 +120,7 @@ const YEAR_LEVELS = [
 
 export default function AdministratorBatchEnrollmentPage({ user, courses, settings, enrollment_period: initialPeriod }: BatchPageProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
 
     const [step, setStep] = useState<1 | 2 | 3>(1);
     const [courseId, setCourseId] = useState<string>(courses[0] ? String(courses[0].id) : "");

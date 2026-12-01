@@ -9,6 +9,7 @@ use App\Filament\Resources\StudentEnrollments\StudentEnrollmentResource;
 use App\Models\StudentEnrollment;
 use App\Services\EnrollmentPipelineService;
 use App\Services\EnrollmentService;
+use App\Settings\SiteSettings;
 use Exception;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -325,7 +326,7 @@ final class ViewStudentEnrollment extends ViewRecord
                                     ->schema([
                                         TextInput::make("separate_fee_{$fee->id}_amount")
                                             ->label("{$fee->fee_name} Amount")
-                                            ->prefix('₱')
+                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                             ->numeric()
                                             ->default($fee->amount)
                                             ->readOnly(),

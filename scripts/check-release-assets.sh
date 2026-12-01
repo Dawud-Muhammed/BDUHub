@@ -7,11 +7,11 @@ required_assets=(
     default.env.production.example
     compose.production.yaml
     install.sh
-    koakademy
+    bduhub
     swarm-stack.yml
     swarm-stack-direct.yml
     Caddyfile
-    koakademy-app-entrypoint.sh
+    bduhub-app-entrypoint.sh
     version.json
 )
 

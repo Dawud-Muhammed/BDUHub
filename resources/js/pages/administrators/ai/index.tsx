@@ -1057,7 +1057,7 @@ export default function AdministratorAiChatPage({ initialConversation, initialCo
                                     <Shdr14
                                         size={140}
                                         state={isLoading ? "thinking" : "idle"}
-                                        ariaLabel="KoAkademy AI copilot"
+                                        ariaLabel="BDUHub AI copilot"
                                         className="transition-transform duration-300 hover:scale-105"
                                     />
                                 </div>
@@ -1392,7 +1392,7 @@ export default function AdministratorAiChatPage({ initialConversation, initialCo
                     <DialogHeader>
                         <DialogTitle className="flex items-center gap-2">
                             <AiCircleLogo className="size-5" />
-                            KoAkademy Administrative Copilot
+                            BDUHub Administrative Copilot
                         </DialogTitle>
                         <DialogDescription>
                             Powered by enterprise multi-model orchestration with real-time institutional tool execution.
@@ -1438,7 +1438,7 @@ export default function AdministratorAiChatPage({ initialConversation, initialCo
                     </DialogHeader>
                     <div className="space-y-3 py-2 text-xs text-muted-foreground leading-relaxed max-h-72 overflow-y-auto">
                         <p>
-                            KoAkademy Administrative AI Copilot is intended exclusively for authorized staff and administrators.
+                            BDUHub Administrative AI Copilot is intended exclusively for authorized staff and administrators.
                             All institutional queries are processed securely and audited in compliance with system guidelines.
                         </p>
                         <p className="font-medium text-foreground">Data Privacy & Security:</p>
@@ -1653,7 +1653,7 @@ export default function AdministratorAiChatPage({ initialConversation, initialCo
                                             {(["tool", "mcp", "agent"] as const).map((kind) => {
                                                 const group = agentTools.filter((t) => t.kind === kind);
                                                 if (group.length === 0) return null;
-                                                const heading = kind === "tool" ? "KoAkademy tools" : kind === "mcp" ? "MCP integrations" : "Delegated specialists";
+                                                const heading = kind === "tool" ? "BDUHub tools" : kind === "mcp" ? "MCP integrations" : "Delegated specialists";
                                                 return (
                                                     <div key={kind} className="space-y-1">
                                                         <p className="px-2 pt-1 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground/80">

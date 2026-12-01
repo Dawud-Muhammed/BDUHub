@@ -197,7 +197,7 @@ final class StudentEnrollmentSeeder extends Seeder
                     'status' => StudentStatus::Enrolled->value,
                     'course_id' => $courseId,
                     'academic_year' => (int) $enrollment['academic_year'],
-                    'email' => "student{$studentId}@student.koakademy.edu",
+                    'email' => "student{$studentId}@student.bduhub.test",
                 ]);
             } else {
                 $student->update([

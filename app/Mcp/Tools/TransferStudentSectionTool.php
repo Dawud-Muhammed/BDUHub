@@ -102,7 +102,7 @@ final class TransferStudentSectionTool extends Tool
     {
         return [
             'action' => $schema->string()->enum(['preview', 'transfer'])->description('"preview" (default) is read-only. "transfer" performs the move.'),
-            'student' => $schema->string()->max(120)->description('Student number, full name, or email (e.g. "2024-0012", "Maria Santos").'),
+            'student' => $schema->string()->max(120)->description('Student number, full name, or email (e.g. "2024-0012", "Hana Alemu").'),
             'student_id' => $schema->string()->description('Alias for "student"; accepts the internal student record ID as well.'),
             'subject' => $schema->string()->max(120)->description('Which subject to move: a subject code (e.g. "GE-3"), the current section ("B"), or "all" to list the student\'s active subjects.'),
             'from_class_id' => $schema->integer()->min(1)->description('Disambiguates the source when the identifier is ambiguous.'),

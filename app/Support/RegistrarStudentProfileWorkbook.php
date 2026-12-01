@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Support;
 
 use App\Models\Student;
+use App\Services\TenantContext;
 use App\Settings\SiteSettings;
 use BackedEnum;
 use Carbon\CarbonInterface;
@@ -68,6 +69,7 @@ final class RegistrarStudentProfileWorkbook
             'annulled' => 'Annulled',
         ]],
         ['key' => 'nationality', 'label' => 'Nationality / Citizenship', 'group' => 'Personal', 'type' => 'choice', 'max' => 50, 'read' => ['student.nationality', 'personal.citizenship', 'contacts.personal_info.citizenship'], 'write' => ['student.nationality', 'personal.citizenship', 'contacts.personal_info.citizenship'], 'options' => [
+            'Ethiopian' => 'Ethiopian',
             'Filipino' => 'Filipino',
             'American' => 'American',
             'Australian' => 'Australian',
@@ -85,6 +87,7 @@ final class RegistrarStudentProfileWorkbook
             'Other' => 'Other',
         ]],
         ['key' => 'religion', 'label' => 'Religion', 'group' => 'Personal', 'type' => 'choice', 'max' => 50, 'read' => ['student.religion', 'personal.religion'], 'write' => ['student.religion', 'personal.religion'], 'options' => [
+            'Ethiopian Orthodox' => 'Ethiopian Orthodox',
             'Roman Catholic' => 'Roman Catholic',
             'Islam' => 'Islam',
             'Iglesia ni Cristo' => 'Iglesia ni Cristo',
@@ -232,7 +235,14 @@ final class RegistrarStudentProfileWorkbook
             ->mapWithKeys(fn (array $bracket, string $key): array => [$key => str_replace('{symbol}', $symbol, $bracket['label'])])
             ->all();
 
-        return array_map(function (array $field) use ($options): array {
+        $country = app(TenantContext::class)->getCurrentSchool()?->country_code;
+
+        return array_map(function (array $field) use ($options, $country): array {
+            if ($field['key'] === 'region_of_origin' && $country !== null && $country !== 'PH') {
+                $field['type'] = 'string';
+                unset($field['options']);
+            }
+
             if (in_array($field['key'], ['family_income_bracket', 'father_income_bracket', 'mother_income_bracket'], true) && $options !== []) {
                 $field['type'] = 'choice';
                 $field['options'] = $options;

@@ -271,8 +271,8 @@ export function DashboardSidebar({ user }: { user: User }) {
     const { props } = usePage<PageProps>();
     const version = props.version || "1.23.0";
     const branding = props.branding;
-    const appName = branding?.appName || "School Portal";
-    const organizationShortName = branding?.organizationShortName || "UNI";
+    const appName = branding?.appName || "BDUHub";
+    const organizationShortName = branding?.organizationShortName || "BDU";
 
     const isStudent = isStudentPortalRole(user.role);
     const routes = useFeatureFlagRoutes(isStudent);

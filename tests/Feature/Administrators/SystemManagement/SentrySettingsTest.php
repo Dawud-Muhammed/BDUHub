@@ -47,7 +47,7 @@ function validSentryProviderRow(array $overrides = []): array
         'enabled' => true,
         'dsn' => 'https://publickey@o123.ingest.sentry.io/456',
         'environment' => 'production',
-        'release' => 'koakademy@1.0.0-test',
+        'release' => 'bduhub@1.0.0-test',
         'sample_rate' => 1.0,
         'traces_sample_rate' => 0.5,
         'profiles_sample_rate' => null,
@@ -141,7 +141,7 @@ it('saves several providers in one request', function (): void {
     app(ErrorReportingService::class)->save(validErrorReportingPayload([
         'providers' => [
             'flare' => ['enabled' => true, 'api_key' => 'flare-test-key'],
-            'bugsnag' => ['enabled' => true, 'api_key' => 'bugsnag-test-key', 'release' => 'koakademy@1.0.0-test'],
+            'bugsnag' => ['enabled' => true, 'api_key' => 'bugsnag-test-key', 'release' => 'bduhub@1.0.0-test'],
         ],
     ]));
 
@@ -150,7 +150,7 @@ it('saves several providers in one request', function (): void {
 
     expect($providers['sentry']['dsn'])->toBe('https://publickey@o123.ingest.sentry.io/456')
         ->and($providers['flare'])->toMatchArray(['enabled' => true, 'api_key' => 'flare-test-key'])
-        ->and($providers['bugsnag'])->toMatchArray(['enabled' => true, 'api_key' => 'bugsnag-test-key', 'release' => 'koakademy@1.0.0-test'])
+        ->and($providers['bugsnag'])->toMatchArray(['enabled' => true, 'api_key' => 'bugsnag-test-key', 'release' => 'bduhub@1.0.0-test'])
         ->and($providers['honeybadger']['enabled'])->toBeFalse()
         ->and(config('flare.key'))->toBe('flare-test-key')
         ->and(config('bugsnag.api_key'))->toBe('bugsnag-test-key');

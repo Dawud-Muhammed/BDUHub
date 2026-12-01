@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -254,7 +255,7 @@ function initialReportTab(): ReportTab {
 
 export default function ReportsPage({ user, filters }: ReportsProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
 
     const [activeTab, setActiveTab] = useState<ReportTab>(() => initialReportTab());
     const [loading, setLoading] = useState(false);
@@ -291,7 +292,7 @@ export default function ReportsPage({ user, filters }: ReportsProps) {
     }, []);
 
     const formatCurrency = (amount: number) => {
-        return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+        return new Intl.NumberFormat("en", {
             style: "currency",
             currency: currency,
         }).format(amount);
@@ -918,7 +919,7 @@ export default function ReportsPage({ user, filters }: ReportsProps) {
                                                         <XAxis dataKey="date" tickLine={false} axisLine={false} fontSize={12} />
                                                         <YAxis
                                                             tickFormatter={(v) =>
-                                                                new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+                                                                new Intl.NumberFormat("en", {
                                                                     notation: "compact",
                                                                     compactDisplay: "short",
                                                                 }).format(v)
@@ -1536,7 +1537,7 @@ export default function ReportsPage({ user, filters }: ReportsProps) {
                                                         <XAxis dataKey="month" tickLine={false} axisLine={false} fontSize={12} />
                                                         <YAxis
                                                             tickFormatter={(v) =>
-                                                                new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+                                                                new Intl.NumberFormat("en", {
                                                                     notation: "compact",
                                                                     compactDisplay: "short",
                                                                 }).format(v)

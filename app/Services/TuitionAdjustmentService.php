@@ -13,6 +13,7 @@ use App\Models\StudentTuition;
 use App\Models\TuitionAdjustment;
 use App\Models\TuitionAdjustmentBatch;
 use App\Models\User;
+use App\Settings\SiteSettings;
 use BackedEnum;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -104,7 +105,7 @@ final readonly class TuitionAdjustmentService
                 : round((float) ($tuition->getRawOriginal('paid') ?? 0), 2);
 
             if ($openingPaid + 0.005 < $verifiedPaid) {
-                throw new RuntimeException('Paid / DP cannot be lower than verified cashier payments of ₱'.number_format($verifiedPaid, 2).'.');
+                throw new RuntimeException('Paid / DP cannot be lower than verified cashier payments of '.app(SiteSettings::class)->getCurrencySymbol().' '.number_format($verifiedPaid, 2).'.');
             }
 
             if ($calculationMethod === 'fee_rates') {
@@ -176,8 +177,9 @@ final readonly class TuitionAdjustmentService
             $feeDelta = round($totalFees - (float) $current['total_fees'], 2);
             $balanceDelta = round($proposedBalance - (float) $current['balance_due'], 2);
 
+            $currency = app(SiteSettings::class)->getCurrencySymbol();
             $explanation = sprintf(
-                'Assessment %s from ₱%s to ₱%s (%s₱%s). Balance %s by ₱%s.',
+                "Assessment %s from {$currency} %s to {$currency} %s (%s{$currency} %s). Balance %s by {$currency} %s.",
                 $feeDelta >= 0 ? 'increased' : 'decreased',
                 number_format((float) $current['total_fees'], 2),
                 number_format($totalFees, 2),
@@ -384,7 +386,7 @@ final readonly class TuitionAdjustmentService
                 $verifiedPaid = round($this->billing->verifiedPaid($tuition), 2);
 
                 if ($openingPaid + 0.005 < $verifiedPaid) {
-                    throw new RuntimeException('Paid / DP cannot be lower than verified cashier payments of ₱'.number_format($verifiedPaid, 2).'.');
+                    throw new RuntimeException('Paid / DP cannot be lower than verified cashier payments of '.app(SiteSettings::class)->getCurrencySymbol().' '.number_format($verifiedPaid, 2).'.');
                 }
                 if (abs(($totalFees - $openingPaid) - $balanceReference) > 0.009) {
                     throw new RuntimeException('Total Fees, Paid / DP, and Balance do not reconcile.');

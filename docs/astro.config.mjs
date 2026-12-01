@@ -2,30 +2,30 @@ import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-    site: "https://yukazakiri.github.io",
-    base: "/koakademy",
+    site: "https://dawud-muhammed.github.io",
+    base: "/BDUHub",
     integrations: [
         starlight({
-            title: "KoAkademy",
-            description: "Developer, operator, and user documentation for KoAkademy.",
+            title: "BDUHub",
+            description: "Guides for the Bahir Dar University management platform.",
             favicon: "/favicon.ico",
             logo: {
-                src: "./public/logo.png",
-                alt: "KoAkademy",
+                src: "./src/assets/bduhub-mark.png",
+                alt: "BDUHub",
             },
             head: [
-                { tag: "link", attrs: { rel: "icon", href: "/koakademy/favicon.ico", sizes: "any" } },
-                { tag: "link", attrs: { rel: "icon", href: "/koakademy/favicon.svg", type: "image/svg+xml" } },
-                { tag: "link", attrs: { rel: "icon", href: "/koakademy/favicon-96x96.png", type: "image/png", sizes: "96x96" } },
-                { tag: "link", attrs: { rel: "apple-touch-icon", href: "/koakademy/favicon-96x96.png" } },
+                { tag: "link", attrs: { rel: "icon", href: "/BDUHub/favicon.ico", sizes: "any" } },
+                { tag: "link", attrs: { rel: "icon", href: "/BDUHub/favicon.svg", type: "image/svg+xml" } },
+                { tag: "link", attrs: { rel: "icon", href: "/BDUHub/favicon-96x96.png", type: "image/png", sizes: "96x96" } },
+                { tag: "link", attrs: { rel: "apple-touch-icon", href: "/BDUHub/favicon-96x96.png" } },
             ],
             lastUpdated: true,
             editLink: {
-                baseUrl: "https://github.com/yukazakiri/koakademy/edit/master/docs/",
+                baseUrl: "https://github.com/Dawud-Muhammed/BDUHub/edit/main/docs/",
             },
             tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
             customCss: ["./src/styles/custom.css"],
-            social: [{ icon: "github", label: "GitHub", href: "https://github.com/yukazakiri/koakademy" }],
+            social: [{ icon: "github", label: "GitHub", href: "https://github.com/Dawud-Muhammed/BDUHub" }],
             sidebar: [
                 {
                     label: "Getting Started",

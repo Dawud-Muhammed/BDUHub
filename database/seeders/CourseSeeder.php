@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Enums\CurriculumFramework;
 use App\Models\Course;
 use App\Models\CourseType;
 use App\Models\Department;
 use App\Models\School;
+use App\Services\GeneralSettingsService;
 use Illuminate\Database\Seeder;
 
 final class CourseSeeder extends Seeder
@@ -42,6 +42,7 @@ final class CourseSeeder extends Seeder
             ->get()
             ->keyBy('code');
 
+        $schoolYear = app(GeneralSettingsService::class)->getCurrentSchoolYearString();
         $courses = [
             [
                 'id' => 1,
@@ -53,8 +54,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '200.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3700.00',
                 'is_active' => true,
             ],
@@ -68,8 +67,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '200.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3700.00',
                 'is_active' => true,
             ],
@@ -83,8 +80,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '200.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3700.00',
                 'is_active' => true,
             ],
@@ -98,8 +93,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '200.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3700.00',
                 'is_active' => true,
             ],
@@ -113,8 +106,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '150.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3500.00',
                 'is_active' => true,
             ],
@@ -128,8 +119,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '150.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3500.00',
                 'is_active' => true,
             ],
@@ -143,8 +132,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '150.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3500.00',
                 'is_active' => true,
             ],
@@ -158,8 +145,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '150.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3500.00',
                 'is_active' => true,
             ],
@@ -173,8 +158,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '180.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3600.00',
                 'is_active' => true,
             ],
@@ -188,8 +171,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '180.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3600.00',
                 'is_active' => true,
             ],
@@ -203,8 +184,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '180.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3600.00',
                 'is_active' => true,
             ],
@@ -218,8 +197,6 @@ final class CourseSeeder extends Seeder
                 'lab_per_unit' => '180.00',
                 'year_level' => 4,
                 'semester' => 1,
-                'school_year' => '2024 - 2025',
-                'curriculum_year' => '2024 - 2025',
                 'miscellaneous' => '3600.00',
                 'is_active' => true,
             ],
@@ -230,12 +207,13 @@ final class CourseSeeder extends Seeder
             $deptCode = self::DEPARTMENT_MAP[$course['code']];
             $attributes = [
                 ...$course,
-                'department_id' => $departments[$deptCode]?->id,
+                'department_id' => $departments->get($deptCode)?->id,
                 'course_type_id' => $courseTypeId,
                 'school_id' => $schoolId,
                 'miscelaneous' => $course['miscellaneous'],
                 'curriculum_kind' => 'program',
-                'curriculum_framework' => CurriculumFramework::ChedPsg->value,
+                'school_year' => $schoolYear,
+                'curriculum_year' => $schoolYear,
             ];
             unset($attributes['id'], $attributes['department']);
 

@@ -10,10 +10,10 @@ for argument in "$@"; do
         output_file="$argument"
     fi
     case "$argument" in
-        https://github.com/yukazakiri/koakademy/releases/download/*)
+        https://github.com/Dawud-Muhammed/BDUHub/releases/download/*)
             url="$argument"
             ;;
-        https://raw.githubusercontent.com/yukazakiri/koakademy/*)
+        https://raw.githubusercontent.com/Dawud-Muhammed/BDUHub/*)
             url="$argument"
             ;;
     esac
@@ -22,37 +22,37 @@ done
 
 case "$*" in
     *https://get.docker.com*)
-        test -n "${KOAKADEMY_INSTALLER_TEST_DOCKER_SOURCE:-}"
-        test -n "${KOAKADEMY_INSTALLER_TEST_DOCKER_TARGET:-}"
-        ln -s "$KOAKADEMY_INSTALLER_TEST_DOCKER_SOURCE" \
-            "$KOAKADEMY_INSTALLER_TEST_DOCKER_TARGET"
+        test -n "${BDUHUB_INSTALLER_TEST_DOCKER_SOURCE:-}"
+        test -n "${BDUHUB_INSTALLER_TEST_DOCKER_TARGET:-}"
+        ln -s "$BDUHUB_INSTALLER_TEST_DOCKER_SOURCE" \
+            "$BDUHUB_INSTALLER_TEST_DOCKER_TARGET"
         ;;
-    *github.com/yukazakiri/koakademy/releases/download/*)
-        test -n "${KOAKADEMY_INSTALLER_TEST_RELEASE_DIR:-}"
+    *github.com/Dawud-Muhammed/BDUHub/releases/download/*)
+        test -n "${BDUHUB_INSTALLER_TEST_RELEASE_DIR:-}"
         test -n "$output_file"
         asset="${url##*/}"
-        cp "$KOAKADEMY_INSTALLER_TEST_RELEASE_DIR/$asset" "$output_file"
+        cp "$BDUHUB_INSTALLER_TEST_RELEASE_DIR/$asset" "$output_file"
         ;;
-    *api.github.com/repos/yukazakiri/koakademy/commits/master*)
+    *api.github.com/repos/Dawud-Muhammed/BDUHub/commits/main*)
         printf '{\n  "sha": "%s",\n  "commit": {}\n}\n' \
-            "${KOAKADEMY_INSTALLER_TEST_SOURCE_SHA:-0123456789012345678901234567890123456789}"
+            "${BDUHUB_INSTALLER_TEST_SOURCE_SHA:-0123456789012345678901234567890123456789}"
         ;;
-    *raw.githubusercontent.com/yukazakiri/koakademy/*)
-        test -n "${KOAKADEMY_INSTALLER_TEST_RELEASE_DIR:-}"
+    *raw.githubusercontent.com/Dawud-Muhammed/BDUHub/*)
+        test -n "${BDUHUB_INSTALLER_TEST_RELEASE_DIR:-}"
         test -n "$output_file"
         asset="${url##*/}"
-        cp "$KOAKADEMY_INSTALLER_TEST_RELEASE_DIR/$asset" "$output_file"
+        cp "$BDUHUB_INSTALLER_TEST_RELEASE_DIR/$asset" "$output_file"
         ;;
-    *api.github.com/repos/yukazakiri/koakademy/releases/latest*)
-        if test -n "${KOAKADEMY_INSTALLER_TEST_RELEASE_TAG:-}"; then
+    *api.github.com/repos/Dawud-Muhammed/BDUHub/releases/latest*)
+        if test -n "${BDUHUB_INSTALLER_TEST_RELEASE_TAG:-}"; then
             printf '{\n  "tag_name": "%s",\n  "draft": false,\n  "prerelease": false\n}\n' \
-                "${KOAKADEMY_INSTALLER_TEST_RELEASE_TAG}"
+                "${BDUHUB_INSTALLER_TEST_RELEASE_TAG}"
         fi
         ;;
-    *github.com/yukazakiri/koakademy/releases/latest*)
-        if test -n "${KOAKADEMY_INSTALLER_TEST_RELEASE_TAG:-}"; then
-            printf 'https://github.com/yukazakiri/koakademy/releases/tag/%s' \
-                "${KOAKADEMY_INSTALLER_TEST_RELEASE_TAG}"
+    *github.com/Dawud-Muhammed/BDUHub/releases/latest*)
+        if test -n "${BDUHUB_INSTALLER_TEST_RELEASE_TAG:-}"; then
+            printf 'https://github.com/Dawud-Muhammed/BDUHub/releases/tag/%s' \
+                "${BDUHUB_INSTALLER_TEST_RELEASE_TAG}"
         fi
         ;;
 esac

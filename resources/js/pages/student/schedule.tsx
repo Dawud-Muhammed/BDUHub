@@ -135,13 +135,13 @@ export default function StudentSchedule({ user, faculty_data, schedule_conflicts
     const [viewMode, setViewMode] = useState<"schedule" | "classes">("schedule");
 
     useEffect(() => {
-        const savedMode = window.localStorage.getItem("koakademy.student.schedule.viewMode");
+        const savedMode = window.localStorage.getItem("bduhub.student.schedule.viewMode");
         setViewMode(savedMode === "classes" || savedMode === "gallery" || savedMode === "list" ? "classes" : "schedule");
     }, []);
 
     const setAndSaveViewMode = (mode: "schedule" | "classes") => {
         setViewMode(mode);
-        window.localStorage.setItem("koakademy.student.schedule.viewMode", mode);
+        window.localStorage.setItem("bduhub.student.schedule.viewMode", mode);
     };
 
     const processedClasses = useMemo(
@@ -163,7 +163,7 @@ export default function StudentSchedule({ user, faculty_data, schedule_conflicts
         events,
         canonicalConflictIds,
         unscheduled,
-        "koakademy.student.schedule",
+        "bduhub.student.schedule",
     );
 
     const effectiveClassIds = useMemo(() => new Set(effectiveClasses.map((classItem) => String(classItem.id))), [effectiveClasses]);

@@ -43,7 +43,7 @@ function curriculumUpload(): UploadedFile
     (new Xlsx($book))->save($path);
     $book->disconnectWorksheets();
 
-    return new UploadedFile($path, 'ANNEX A_DCCP BAGUIO.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', null, true);
+    return new UploadedFile($path, 'ANNEX A_BDU DEMO.xlsx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', null, true);
 }
 
 function importSelection(array $rows, string $mode = 'new', array $options = []): array

@@ -472,7 +472,7 @@ final class StudentForm
                 ->schema([
                     TextInput::make('ethnicity')
                         ->maxLength(100)
-                        ->placeholder('e.g., Filipino, Chinese, etc.'),
+                        ->placeholder('e.g. Ethiopian'),
 
                     TextInput::make('city_of_origin')
                         ->label('City of Origin')

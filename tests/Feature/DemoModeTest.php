@@ -84,7 +84,7 @@ it('shares demo mode details only when the application environment is demo', fun
 it('logs in a fixed student demo account in demo environment', function (): void {
     useDemoEnvironment();
 
-    $student = createDemoUser('john.student@student.koakademy.edu', UserRole::Student);
+    $student = createDemoUser('dawit.tesfaye@student.bduhub.test', UserRole::Student);
 
     $token = 'demo-login-csrf-token';
 
@@ -97,7 +97,7 @@ it('logs in a fixed student demo account in demo environment', function (): void
 });
 
 it('rejects demo login outside demo environment', function (): void {
-    createDemoUser('admin@koakademy.edu', UserRole::Admin);
+    createDemoUser('admin@bduhub.test', UserRole::Admin);
 
     post(portalUrlForAdministrators('/demo-login/admin'))
         ->assertNotFound();
@@ -155,7 +155,7 @@ it('seeds three demo classes with ten enrolled students each for the demo facult
         ClassEnrollmentSeeder::class,
     ]);
 
-    $demoFaculty = Faculty::query()->where('email', 'j.adams@koakademy.edu')->first();
+    $demoFaculty = Faculty::query()->where('email', 'h.gebre@bduhub.test')->first();
 
     expect($demoFaculty)->not->toBeNull();
 

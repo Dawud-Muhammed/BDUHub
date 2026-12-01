@@ -12,7 +12,7 @@ updates:
     labels:
       - dependencies
       - php
-    # KoAkademy modules are released and deployed together with the app.
+    # BDUHub modules are released and deployed together with the app.
     # Do not apply Dependabot's default three-day version cooldown to them.
     cooldown:
       exclude:
@@ -20,8 +20,8 @@ updates:
     commit-message:
       prefix: "build(deps)"
     groups:
-      # Group all first-party koakademy modules into a single PR for unified delivery.
-      koakademy-modules:
+      # Group the published university modules into a single PR for unified delivery.
+      bduhub-modules:
         patterns:
           - "koakademy/*"
       # Group all third-party patch and minor bumps into one PR per week.

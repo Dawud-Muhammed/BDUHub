@@ -117,7 +117,7 @@ final class ManageClassEnrollmentTool implements Approvable, Tool
                 ->enum(['preview', 'transfer'])
                 ->required()
                 ->description('"preview" is read-only and shows what a move would do. "transfer" performs it after confirmation.'),
-            'student' => $schema->string()->max(120)->description('Student number, full name, or email (e.g. "2024-0012", "Maria Santos").'),
+            'student' => $schema->string()->max(120)->description('Student number, full name, or email (e.g. "2024-0012", "Hana Alemu").'),
             'student_id' => $schema->string()->description('Alias for "student". Accepts the internal student record ID too.'),
             'subject' => $schema->string()->max(120)->description('Which subject to move: a subject code (e.g. "GE-3"), the current section ("B"), or "all" to list the student\'s active subjects.'),
             'from_class_id' => $schema->integer()->description('Disambiguates the source when the identifier is ambiguous.'),

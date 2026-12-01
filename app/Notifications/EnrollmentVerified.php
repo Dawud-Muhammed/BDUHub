@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Notifications;
 
+use App\Settings\SiteSettings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
@@ -55,12 +56,13 @@ final class EnrollmentVerified extends Notification
         $subjectTable .= '</table>';
 
         $invoice = $this->record->guest_tuition;
+        $currency = e(app(SiteSettings::class)->getCurrencySymbol());
         $invoiceTable = '<table style="width:100%; border-collapse: collapse; margin-bottom: 20px;">';
         $invoiceTable .= '<tr style="background-color: #f2f2f2;"><th style="border: 1px solid #ddd; padding: 12px;">Fee Type</th><th style="border: 1px solid #ddd; padding: 12px;">Amount</th></tr>';
-        $invoiceTable .= '<tr><td style="border: 1px solid #ddd; padding: 12px;">Tuition Fee</td><td style="border: 1px solid #ddd; padding: 12px;">₱ '.number_format($invoice->totaltuition, 2).'</td></tr>';
-        $invoiceTable .= '<tr><td style="border: 1px solid #ddd; padding: 12px;">Miscellaneous Fee</td><td style="border: 1px solid #ddd; padding: 12px;">₱ '.number_format($invoice->miscellaneous, 2).'</td></tr>';
-        $invoiceTable .= '<tr><td style="border: 1px solid #ddd; padding: 12px;">Other Fees</td><td style="border: 1px solid #ddd; padding: 12px;">₱ '.number_format($invoice->other_fees, 2).'</td></tr>';
-        $invoiceTable .= '<tr style="font-weight: bold;"><td style="border: 1px solid #ddd; padding: 12px;">Total</td><td style="border: 1px solid #ddd; padding: 12px;">₱ '.number_format($invoice->overall_total, 2).'</td></tr>';
+        $invoiceTable .= '<tr><td style="border: 1px solid #ddd; padding: 12px;">Tuition Fee</td><td style="border: 1px solid #ddd; padding: 12px;">'.$currency.' '.number_format($invoice->totaltuition, 2).'</td></tr>';
+        $invoiceTable .= '<tr><td style="border: 1px solid #ddd; padding: 12px;">Miscellaneous Fee</td><td style="border: 1px solid #ddd; padding: 12px;">'.$currency.' '.number_format($invoice->miscellaneous, 2).'</td></tr>';
+        $invoiceTable .= '<tr><td style="border: 1px solid #ddd; padding: 12px;">Other Fees</td><td style="border: 1px solid #ddd; padding: 12px;">'.$currency.' '.number_format($invoice->other_fees, 2).'</td></tr>';
+        $invoiceTable .= '<tr style="font-weight: bold;"><td style="border: 1px solid #ddd; padding: 12px;">Total</td><td style="border: 1px solid #ddd; padding: 12px;">'.$currency.' '.number_format($invoice->overall_total, 2).'</td></tr>';
         $invoiceTable .= '</table>';
 
         // $iamge = '<img src="'.$this->record->signature->depthead_signature.'" class="rounded-xl m-4 w-full" > </img>';
@@ -76,7 +78,7 @@ final class EnrollmentVerified extends Notification
             ->line(new HtmlString($invoiceTable))
             ->line('Next Steps:')
             ->line('1. Please come to the school within the next 3 to 5 days to:')
-            ->line('   • Pay your downpayment of ₱ '.number_format($invoice->downpayment, 2))
+            ->line('   • Pay your downpayment of '.$currency.' '.number_format($invoice->downpayment, 2))
             ->line('   • Sign your student contract')
             ->line('   • Submit your required documents (please bring original and photocopy documents)')
             ->line("2. Once you've completed these steps, you'll be all set to start your classes!")

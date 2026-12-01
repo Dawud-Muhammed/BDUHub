@@ -1,13 +1,16 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "yukazakiri/koakademy",
+    "name": "dawud-muhammed/bduhub",
     "type": "project",
-    "description": "Self-hosted school administration and learning platform built with Laravel, Filament, Inertia, and React.",
+    "description": "BDUHub university management platform for Bahir Dar University.",
+    "authors": [
+        { "name": "Dawud-Muhammed" }
+    ],
     "keywords": [
         "laravel",
         "self-hosted",
         "education",
-        "school-management",
+        "university-management",
         "learning-management-system",
         "filament",
         "inertia",
@@ -105,7 +108,7 @@
         "barryvdh/laravel-ide-helper": "^3.6",
         "driftingly/rector-laravel": "^2.0",
         "fakerphp/faker": "^1.23",
-        "koakademy/school-notes-starter": "0.1.0",
+        "bduhub/school-notes-starter": "0.1.0",
         "larastan/larastan": "^3.0",
         "laravel/boost": "^2.0",
         "laravel/pail": "^1.2",
@@ -263,6 +266,21 @@
         "patches": {
             "coolsam/modules": {
                 "Filament 5 MakeWidgetCommand::handle(Filesystem) signature": "patches/coolsam-modules-filament-5-widget-handle.patch"
+            },
+            "koakademy/cashier": {
+                "Use the configured university currency in the cashier": "patches/cashier-bduhub.patch"
+            },
+            "koakademy/inventory": {
+                "Use BDUHub currency and Ethiopian inventory defaults": "patches/inventory-bduhub.patch"
+            },
+            "koakademy/library-system": {
+                "Brand the university library and preserve the original rights classification": "patches/library-system-bduhub.patch"
+            },
+            "koakademy/notification-center": {
+                "Use the configured university currency in payment mail": "patches/notification-center-bduhub.patch"
+            },
+            "koakademy/online-resources": {
+                "Brand online resource access and preserve saved preferences": "patches/online-resources-bduhub.patch"
             }
         },
         "merge-plugin": {

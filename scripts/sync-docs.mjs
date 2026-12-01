@@ -40,7 +40,7 @@ function documentationLink(fromTarget, sourceTarget, anchor = "") {
 
     if (!target) {
         if (repositoryDocuments.has(sourceTarget)) {
-            return `https://github.com/yukazakiri/koakademy/blob/master/${sourceTarget}${anchor}`;
+            return `https://github.com/Dawud-Muhammed/BDUHub/blob/main/${sourceTarget}${anchor}`;
         }
 
         return `${sourceTarget}${anchor}`;

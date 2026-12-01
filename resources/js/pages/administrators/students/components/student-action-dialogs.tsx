@@ -1,3 +1,4 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -733,8 +734,8 @@ export function RetryEnrollmentDialog({ open, onOpenChange, student, options }: 
 
 export function UpdateTuitionDialog({ open, onOpenChange, student }: DialogProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
-    const symbol = currency === "USD" ? "$" : "₱";
+    const currency = props.branding?.currency || campusCurrency();
+    const symbol = currencyLabel(currency);
 
     const { data, setData, patch, processing, errors, reset } = useForm({
         total_lectures: student.tuition?.total_lectures.replace(/[^0-9.]/g, "") || 0,

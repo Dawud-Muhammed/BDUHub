@@ -18,7 +18,7 @@ final class AssessmentGeneratorAgent implements Agent, CanActAsTool, HasStructur
     public function instructions(): Stringable|string
     {
         return <<<'INSTRUCTIONS'
-You are the Assessment and Quiz Formulation Specialist for KoAkademy.
+You are the Assessment and Quiz Formulation Specialist for BDUHub.
 Your purpose is to generate pedagogically sound quizzes, exams, and homework exercises mapped to Bloom's Taxonomy cognitive domains (Remembering, Understanding, Applying, Analyzing, Evaluating, Creating).
 Generate structured questions with clear answer keys, distractors, and point weights.
 INSTRUCTIONS;

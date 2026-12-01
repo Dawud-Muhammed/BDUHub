@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -59,21 +60,21 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
         support_phone: branding?.support_phone || "",
         tagline: branding?.tagline || "",
         copyright_text: branding?.copyright_text || "",
-        theme_color: branding?.theme_color || "#0f172a",
-        currency: branding?.currency || "PHP",
+        theme_color: branding?.theme_color || "#164B80",
+        currency: branding?.currency || campusCurrency(),
         auth_layout: branding?.auth_layout || "split",
-        default_country_code: branding?.default_country_code || "+63",
+        default_country_code: branding?.default_country_code || "+251",
         logo: null,
     });
 
     const [logoPreview, setLogoPreview] = useState<string | null>(null);
-    const primaryColor = brandForm.data.theme_color || "#0f172a";
+    const primaryColor = brandForm.data.theme_color || "#164B80";
     const isDirty = brandForm.isDirty || brandForm.data.logo !== null;
 
     const currentLogo = logoPreview || branding?.logo || "/logo.png";
-    const displayName = brandForm.data.app_name || "Your School Portal";
+    const displayName = brandForm.data.app_name || "BDUHub";
     const displayShortName = brandForm.data.app_short_name || displayName;
-    const displayTagline = brandForm.data.tagline || "Your Campus, Your Connection";
+    const displayTagline = brandForm.data.tagline || "University services for students, faculty, and staff";
 
     const completion = useMemo(() => {
         const checks = [
@@ -154,7 +155,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                         id="app_name"
                                         value={brandForm.data.app_name}
                                         onChange={(e) => brandForm.setData("app_name", e.target.value)}
-                                        placeholder="Example: KoAkademy Portal"
+                                        placeholder="Example: BDUHub Portal"
                                     />
                                 </div>
                                 <div className="space-y-2">
@@ -163,7 +164,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                         id="app_short_name"
                                         value={brandForm.data.app_short_name}
                                         onChange={(e) => brandForm.setData("app_short_name", e.target.value)}
-                                        placeholder="Example: KOA"
+                                        placeholder="Example: BDU"
                                     />
                                 </div>
                             </div>
@@ -173,7 +174,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                     id="tagline"
                                     value={brandForm.data.tagline}
                                     onChange={(e) => brandForm.setData("tagline", e.target.value)}
-                                    placeholder="Example: Your Campus, Your Connection"
+                                    placeholder="Example: University services for students, faculty, and staff"
                                 />
                                 <p className="text-muted-foreground text-xs">Shown on login and related pages.</p>
                             </div>
@@ -355,7 +356,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                         id="organization_name"
                                         value={brandForm.data.organization_name}
                                         onChange={(e) => brandForm.setData("organization_name", e.target.value)}
-                                        placeholder="Example: Divine Child Catholic Parish"
+                                        placeholder="Example: Bahir Dar University"
                                     />
                                 </div>
                                 <div className="space-y-2">
@@ -364,7 +365,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                         id="organization_short_name"
                                         value={brandForm.data.organization_short_name}
                                         onChange={(e) => brandForm.setData("organization_short_name", e.target.value)}
-                                        placeholder="Example: KOA"
+                                        placeholder="Example: BDU"
                                     />
                                 </div>
                             </div>
@@ -390,7 +391,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                         type="email"
                                         value={brandForm.data.support_email}
                                         onChange={(e) => brandForm.setData("support_email", e.target.value)}
-                                        placeholder="support@yourschool.edu"
+                                        placeholder="support@bduhub.test"
                                     />
                                 </div>
                                 <div className="space-y-2">
@@ -402,7 +403,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                         id="support_phone"
                                         value={brandForm.data.support_phone}
                                         onChange={(e) => brandForm.setData("support_phone", e.target.value)}
-                                        placeholder="+63 912 345 6789"
+                                        placeholder="+251 9XX XXX XXX"
                                     />
                                 </div>
                             </div>
@@ -424,6 +425,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                             <SelectValue />
                                         </SelectTrigger>
                                         <SelectContent>
+                                            <SelectItem value="ETB">ETB – Ethiopian birr</SelectItem>
                                             <SelectItem value="PHP">PHP ₱ - Philippine Peso</SelectItem>
                                             <SelectItem value="USD">USD $ - US Dollar</SelectItem>
                                         </SelectContent>
@@ -467,6 +469,7 @@ export default function SystemManagementBrandPage({ user, branding, access }: Sy
                                             <SelectItem value="+60">+60 (MY)</SelectItem>
                                             <SelectItem value="+61">+61 (AU)</SelectItem>
                                             <SelectItem value="+62">+62 (ID)</SelectItem>
+                                            <SelectItem value="+251">+251 (ET)</SelectItem>
                                             <SelectItem value="+63">+63 (PH)</SelectItem>
                                             <SelectItem value="+64">+64 (NZ)</SelectItem>
                                             <SelectItem value="+65">+65 (SG)</SelectItem>

@@ -21,8 +21,8 @@ beforeEach(function (): void {
     ]);
 
     $this->school = School::factory()->create([
-        'code' => 'KOA',
-        'name' => 'Koakademy Academy',
+        'code' => 'BDU',
+        'name' => 'BDUHub University',
         'is_active' => true,
     ]);
 });
@@ -50,7 +50,7 @@ it('serves public category QR codes instantly without login and increments scan 
         ->assertInertia(fn ($page) => $page
             ->component('OnlineResources/Public/Hub')
             ->where('focusedCategoryId', $category->id)
-            ->where('headerMeta.school_name', 'Koakademy Academy')
+            ->where('headerMeta.school_name', 'BDUHub University')
             ->has('categories', 1)
             ->has('categories.0.links', 1)
             ->where('categories.0.links.0.title', 'Active Link')
@@ -152,7 +152,7 @@ it('serves the human-readable school directory and category slug deep links', fu
         'slug' => 'staff-only',
     ]);
 
-    get(route('online-resources.directory', ['schoolCode' => 'koa']))
+    get(route('online-resources.directory', ['schoolCode' => 'bdu']))
         ->assertSuccessful()
         ->assertInertia(fn ($page) => $page
             ->component('OnlineResources/Public/Hub')
@@ -161,14 +161,14 @@ it('serves the human-readable school directory and category slug deep links', fu
             ->where('categories.0.id', $publicCategory->id)
         );
 
-    get(route('online-resources.directory', ['schoolCode' => 'koa', 'categorySlug' => 'research-databases']))
+    get(route('online-resources.directory', ['schoolCode' => 'bdu', 'categorySlug' => 'research-databases']))
         ->assertSuccessful()
         ->assertInertia(fn ($page) => $page
             ->component('OnlineResources/Public/Hub')
             ->where('focusedCategoryId', $publicCategory->id)
         );
 
-    get(route('online-resources.directory', ['schoolCode' => 'koa', 'categorySlug' => 'staff-only']))
+    get(route('online-resources.directory', ['schoolCode' => 'bdu', 'categorySlug' => 'staff-only']))
         ->assertNotFound();
 });
 

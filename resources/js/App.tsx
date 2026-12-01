@@ -12,6 +12,24 @@ declare global {
     }
 }
 
+// Existing users can keep their saved views and recover drafts after upgrading.
+for (const storageName of ["localStorage", "sessionStorage"] as const) {
+    try {
+        const storage = window[storageName];
+        for (const oldKey of Object.keys(storage)) {
+            if (!/^koakademy[.:_]/.test(oldKey)) continue;
+            const newKey = oldKey.replace(/^koakademy/, "bduhub");
+            const value = storage.getItem(oldKey);
+            if (value !== null && storage.getItem(newKey) === null) {
+                storage.setItem(newKey, value);
+            }
+            storage.removeItem(oldKey);
+        }
+    } catch {
+        // Browsers can disable storage or reject writes when the quota is full.
+    }
+}
+
 window.addEventListener("vite:preloadError", (event) => {
     event.preventDefault();
 
@@ -55,11 +73,16 @@ createInertiaApp({
     title: (title) => {
         // Use dynamic appName from shared props, fallback to VITE_APP_NAME
         const envAppName = import.meta.env.VITE_APP_NAME;
-        const appName = window.appName || envAppName || "KoAkademy";
+        const appName = window.appName || envAppName || "BDUHub";
         return title ? `${title} - ${appName}` : appName;
     },
     resolve: (name) => resolveInertiaPage(name, appPages, modulePages),
     setup({ el, App, props }) {
+        router.on("navigate", ({ detail }) => {
+            const branding = detail.page.props.branding as { currency?: string } | undefined;
+            const meta = document.querySelector<HTMLMetaElement>('meta[name="currency"]');
+            if (meta && branding?.currency) meta.content = branding.currency;
+        });
         router.on("start", () => document.documentElement.classList.add("is-navigating"));
         router.on("finish", () => document.documentElement.classList.remove("is-navigating"));
 

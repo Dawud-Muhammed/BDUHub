@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Livewire;
+namespace BDUHub\SchoolNotes\Livewire;
 
 use Livewire\Component;
 

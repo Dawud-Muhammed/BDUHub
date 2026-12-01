@@ -3,6 +3,7 @@ import type { ActiveHoldSummary, DocumentDossier, IdentifierPolicy, SchoolProfil
 
 export interface Branding {
     organizationName: string;
+    organizationAddress?: string | null;
     currency: string;
 }
 

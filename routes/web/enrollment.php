@@ -203,7 +203,7 @@ Route::get('/docs/v1/{slug?}', function (?string $slug = null) {
                     'development' => 'Development and extensions',
                 ],
                 default => [
-                    'user-guide' => 'Using KoAkademy',
+                    'user-guide' => 'Using BDUHub',
                     'enrollment-policies' => 'Enrollment Blueprints',
                 ],
             };
@@ -291,7 +291,7 @@ Route::get('/docs/v1/{slug?}', function (?string $slug = null) {
     // Use site's OG image or a default one
     $ogImageUrl = $siteSettings->og_image
         ? Storage::url($siteSettings->og_image)
-        : URL::to('/images/og-default.png');
+        : URL::to('/logo.png');
 
     // SEO Meta Data
     $seo = [

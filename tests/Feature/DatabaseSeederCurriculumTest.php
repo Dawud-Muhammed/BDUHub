@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Enums\SubjectEnrolledEnum;
 use App\Models\Course;
+use App\Models\School;
 use App\Models\Student;
 use App\Models\Subject;
 use App\Models\SubjectEnrollment;
@@ -38,7 +39,13 @@ it('seeds a complete 4-year 2-semester curriculum for all 12 courses with valid 
 
     $courses = Course::withoutSchoolScope()->orderBy('code')->get();
 
-    expect($courses)->toHaveCount(12);
+    $university = School::query()->where('code', 'BDU')->firstOrFail();
+
+    expect($courses)->toHaveCount(12)
+        ->and($university->name)->toBe('Bahir Dar University')
+        ->and($university->country_code)->toBe('ET')
+        ->and($courses->pluck('school_id')->unique()->all())->toBe([$university->id])
+        ->and($university->departments()->pluck('location'))->toContain('Poly Campus', 'Tibebe Ghion Campus');
 
     foreach ($courses as $course) {
         $subjects = Subject::withoutSchoolScope()
@@ -105,7 +112,7 @@ it('seeds realistic student checklists, passing historical grades, and current c
 
     // Demo student has a linked Student record, completed Y1/Y2 grades, and current Y3S1 classes with schedules
     $demoStudent = Student::withoutSchoolScope()
-        ->where('email', 'john.student@student.koakademy.edu')
+        ->where('email', 'dawit.tesfaye@student.bduhub.test')
         ->first();
 
     expect($demoStudent)->not->toBeNull()
@@ -133,7 +140,7 @@ it('seeds realistic student checklists, passing historical grades, and current c
     }
 
     // Administrator student show page renders all 4 years and 2 semesters per year plus current class schedules
-    $admin = User::query()->where('email', 'admin@koakademy.edu')->firstOrFail();
+    $admin = User::query()->where('email', 'admin@bduhub.test')->firstOrFail();
 
     actingAs($admin)
         ->get(route('administrators.students.show', $demoStudent))

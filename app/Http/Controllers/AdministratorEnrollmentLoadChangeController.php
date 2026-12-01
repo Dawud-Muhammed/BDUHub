@@ -177,7 +177,7 @@ final class AdministratorEnrollmentLoadChangeController extends Controller
 
         return view('enrollments.change-of-load-slip', [
             'organizationName' => (string) ($branding['organizationName'] ?? config('app.name')),
-            'currency' => (string) ($branding['currency'] ?? 'PHP'),
+            'currency' => (string) ($branding['currency'] ?? 'ETB'),
             'enrollment' => $enrollment,
             'loadChange' => $loadChange,
         ]);

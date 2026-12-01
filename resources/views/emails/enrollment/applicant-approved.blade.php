@@ -1,9 +1,9 @@
 <x-mail::message>
-<div style="text-align: center; padding: 22px 0; border-bottom: 2px solid {{ $siteSettings['themeColor'] ?? '#0f172a' }}; margin-bottom: 24px;">
+<div style="text-align: center; padding: 22px 0; border-bottom: 2px solid {{ $siteSettings['themeColor'] ?? '#164B80' }}; margin-bottom: 24px;">
     @if(!empty($logoUrl))
         <img src="{{ $logoUrl }}" alt="{{ $siteSettings['organizationName'] ?? config('app.name') }}" style="max-height: 64px; margin-bottom: 10px; display: inline-block;">
     @endif
-    <h2 style="margin: 0; color: {{ $siteSettings['themeColor'] ?? '#0f172a' }}; font-size: 21px; font-family: system-ui, -apple-system, sans-serif;">
+    <h2 style="margin: 0; color: {{ $siteSettings['themeColor'] ?? '#164B80' }}; font-size: 21px; font-family: system-ui, -apple-system, sans-serif;">
         {{ $siteSettings['organizationName'] ?? config('app.name') }}
     </h2>
     @if(!empty($siteSettings['tagline']))

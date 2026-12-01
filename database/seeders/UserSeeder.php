@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Enums\UserRole;
+use App\Models\School;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -12,99 +13,103 @@ use Spatie\Permission\Models\Role;
 
 final class UserSeeder extends Seeder
 {
+    private ?int $schoolId;
+
     /**
      * Run the database seeds.
      */
     public function run(): void
     {
+        $this->schoolId = School::query()->where('code', 'BDU')->value('id');
+
         // Create System Developer account
         $this->createUserWithRole(
             'System Developer',
-            'developer@koakademy.edu',
+            'developer@bduhub.test',
             UserRole::Developer
         );
 
         // Create System Administrators
         $this->createUserWithRole(
             'System Administrator',
-            'admin@koakademy.edu',
+            'admin@bduhub.test',
             UserRole::Admin
         );
 
         $this->createUserWithRole(
             'IT Administrator',
-            'it.admin@koakademy.edu',
+            'it.admin@bduhub.test',
             UserRole::Admin
         );
 
         // Create University Leadership
         $this->createUserWithRole(
-            'Dr. Maria Santos',
-            'president@koakademy.edu',
+            'Dr. Almaz Tesfaye',
+            'president@bduhub.test',
             UserRole::President
         );
 
         $this->createUserWithRole(
-            'Dr. Juan dela Cruz',
-            'vp.academic@koakademy.edu',
+            'Dr. Elias Abebe',
+            'vp.academic@bduhub.test',
             UserRole::VicePresident
         );
 
         // Create Academic Administration
         $this->createUserWithRole(
-            'Dr. Ana Reyes',
-            'dean.engineering@koakademy.edu',
+            'Dr. Hana Kebede',
+            'dean.engineering@bduhub.test',
             UserRole::Dean
         );
 
         $this->createUserWithRole(
-            'Dr. Pedro Martinez',
-            'dean.business@koakademy.edu',
+            'Dr. Yonas Assefa',
+            'dean.business@bduhub.test',
             UserRole::Dean
         );
 
         $this->createUserWithRole(
-            'Prof. Lisa Garcia',
-            'associate.dean@koakademy.edu',
+            'Prof. Tigist Ayele',
+            'associate.dean@bduhub.test',
             UserRole::AssociateDean
         );
 
         // Create Department Heads
         $this->createUserWithRole(
-            'Prof. Mark Johnson',
-            'it.head@koakademy.edu',
+            'Prof. Samuel Mengistu',
+            'it.head@bduhub.test',
             UserRole::DepartmentHead
         );
 
         $this->createUserWithRole(
-            'Prof. Sarah Wilson',
-            'ba.head@koakademy.edu',
+            'Prof. Meron Tadesse',
+            'ba.head@bduhub.test',
             UserRole::DepartmentHead
         );
 
         $this->createUserWithRole(
-            'Prof. Robert Brown',
-            'hm.head@koakademy.edu',
+            'Prof. Bereket Alemu',
+            'hm.head@bduhub.test',
             UserRole::DepartmentHead
         );
 
         // Create Program Chairs
         $this->createUserWithRole(
-            'Prof. Emily Davis',
-            'cs.chair@koakademy.edu',
+            'Prof. Rahel Getachew',
+            'cs.chair@bduhub.test',
             UserRole::ProgramChair
         );
 
         $this->createUserWithRole(
-            'Prof. Michael Lee',
-            'it.chair@koakademy.edu',
+            'Prof. Dawit Yimer',
+            'it.chair@bduhub.test',
             UserRole::ProgramChair
         );
 
         // Create Faculty Members
         $this->createUserWithRole(
-            'Dr. Jennifer Adams',
-            'j.adams@koakademy.edu',
+            'Dr. Hiwot Gebre',
+            'h.gebre@bduhub.test',
             UserRole::Professor,
             [
                 'faculty_id_number' => 'FAC-DEMO-001',
@@ -112,145 +117,145 @@ final class UserSeeder extends Seeder
         );
 
         $this->createUserWithRole(
-            'Dr. David Miller',
-            'd.miller@koakademy.edu',
+            'Dr. Amanuel Belay',
+            'a.belay@bduhub.test',
             UserRole::AssociateProfessor
         );
 
         $this->createUserWithRole(
-            'Prof. Amanda Taylor',
-            'a.taylor@koakademy.edu',
+            'Prof. Selam Teshome',
+            's.teshome@bduhub.test',
             UserRole::AssistantProfessor
         );
 
         $this->createUserWithRole(
-            'Mr. Kevin White',
-            'k.white@koakademy.edu',
+            'Mr. Yonatan Wale',
+            'y.wale@bduhub.test',
             UserRole::Instructor
         );
 
         $this->createUserWithRole(
-            'Ms. Rachel Green',
-            'r.green@koakademy.edu',
+            'Ms. Eden Haile',
+            'e.haile@bduhub.test',
             UserRole::PartTimeFaculty
         );
 
         // Create Student Services Staff
         $this->createUserWithRole(
-            'Ms. Grace Santos',
-            'registrar@koakademy.edu',
+            'Ms. Mekdes Getu',
+            'registrar@bduhub.test',
             UserRole::Registrar
         );
 
         $this->createUserWithRole(
-            'Ms. Helen Cruz',
-            'asst.registrar@koakademy.edu',
+            'Ms. Biruktawit Adane',
+            'asst.registrar@bduhub.test',
             UserRole::AssistantRegistrar
         );
 
         $this->createUserWithRole(
-            'Ms. Joyce Lopez',
-            'student.affairs@koakademy.edu',
+            'Ms. Hana Worku',
+            'student.affairs@bduhub.test',
             UserRole::StudentAffairsOfficer
         );
 
         $this->createUserWithRole(
-            'Ms. Patricia Morales',
-            'guidance@koakademy.edu',
+            'Ms. Liya Alemayehu',
+            'guidance@bduhub.test',
             UserRole::GuidanceCounselor
         );
 
         $this->createUserWithRole(
-            'Mr. Daniel Torres',
-            'librarian@koakademy.edu',
+            'Mr. Melaku Tadesse',
+            'librarian@bduhub.test',
             UserRole::Librarian
         );
 
         // Create Finance & Administration Staff
         $this->createUserWithRole(
-            'Ms. Carmen Rodriguez',
-            'cashier@koakademy.edu',
+            'Ms. Kalkidan Seifu',
+            'cashier@bduhub.test',
             UserRole::Cashier
         );
 
         $this->createUserWithRole(
-            'Mr. Antonio Perez',
-            'accounting@koakademy.edu',
+            'Mr. Dawit Nigussie',
+            'accounting@bduhub.test',
             UserRole::AccountingOfficer
         );
 
         $this->createUserWithRole(
-            'Ms. Rosa Gonzalez',
-            'bursar@koakademy.edu',
+            'Ms. Desta Asrat',
+            'bursar@bduhub.test',
             UserRole::BursarOfficer
         );
 
         $this->createUserWithRole(
-            'Ms. Isabel Flores',
-            'hr.manager@koakademy.edu',
+            'Ms. Aster Getahun',
+            'hr.manager@bduhub.test',
             UserRole::HRManager
         );
 
         // Create Support Staff
         $this->createUserWithRole(
-            'Mr. Carlos Mendoza',
-            'it.support@koakademy.edu',
+            'Mr. Habtamu Girma',
+            'it.support@bduhub.test',
             UserRole::ITSupport
         );
 
         $this->createUserWithRole(
-            'Mr. Ricardo Herrera',
-            'security1@koakademy.edu',
+            'Mr. Abel Kebede',
+            'security1@bduhub.test',
             UserRole::SecurityGuard
         );
 
         $this->createUserWithRole(
-            'Mr. Fernando Silva',
-            'maintenance1@koakademy.edu',
+            'Mr. Mesfin Getu',
+            'maintenance1@bduhub.test',
             UserRole::MaintenanceStaff
         );
 
         $this->createUserWithRole(
-            'Ms. Victoria Ramos',
-            'admin.assistant1@koakademy.edu',
+            'Ms. Tigist Tesema',
+            'admin.assistant1@bduhub.test',
             UserRole::AdministrativeAssistant
         );
 
         $this->createUserWithRole(
-            'Ms. Luz Castillo',
-            'admin.assistant2@koakademy.edu',
+            'Ms. Elsabet Kassa',
+            'admin.assistant2@bduhub.test',
             UserRole::AdministrativeAssistant
         );
 
         // Create Sample Students
         $this->createUserWithRole(
-            'John Student',
-            'john.student@student.koakademy.edu',
+            'Dawit Amanuel Tesfaye',
+            'dawit.tesfaye@student.bduhub.test',
             UserRole::Student
         );
 
         $this->createUserWithRole(
-            'Jane Doe',
-            'jane.doe@student.koakademy.edu',
+            'Eden Fikru',
+            'eden.fikru@student.bduhub.test',
             UserRole::Student
         );
 
         $this->createUserWithRole(
-            'Master Student',
-            'master.student@student.koakademy.edu',
+            'Solomon Haile',
+            'solomon.haile@student.bduhub.test',
             UserRole::GraduateStudent
         );
 
         // Keep legacy users for backward compatibility
         $this->createUserWithRole(
             'Legacy User 1',
-            'legacy1@koakademy.edu',
+            'legacy1@bduhub.test',
             UserRole::User
         );
 
         $this->createUserWithRole(
             'Legacy User 2',
-            'legacy2@koakademy.edu',
+            'legacy2@bduhub.test',
             UserRole::User
         );
 
@@ -258,12 +263,12 @@ final class UserSeeder extends Seeder
         $this->command->info('Total users created: '.User::count());
         $this->command->line('');
         $this->command->info('Sample login credentials:');
-        $this->command->line('Developer: developer@koakademy.edu / password');
-        $this->command->line('Admin: admin@koakademy.edu / password');
-        $this->command->line('President: president@koakademy.edu / password');
-        $this->command->line('Registrar: registrar@koakademy.edu / password');
-        $this->command->line('Cashier: cashier@koakademy.edu / password');
-        $this->command->line('Student: john.student@student.koakademy.edu / password');
+        $this->command->line('Developer: developer@bduhub.test / password');
+        $this->command->line('Admin: admin@bduhub.test / password');
+        $this->command->line('President: president@bduhub.test / password');
+        $this->command->line('Registrar: registrar@bduhub.test / password');
+        $this->command->line('Cashier: cashier@bduhub.test / password');
+        $this->command->line('Student: dawit.tesfaye@student.bduhub.test / password');
     }
 
     /**
@@ -277,7 +282,12 @@ final class UserSeeder extends Seeder
             'password' => Hash::make('password'),
             'role' => $role,
             'email_verified_at' => now(),
+            'school_id' => $this->schoolId,
         ], $attributes));
+
+        if ($this->schoolId !== null) {
+            $user->addToOrganization($this->schoolId, ['is_primary' => true, 'role' => $role->value]);
+        }
 
         $spatieRole = Role::findByName($role->value, 'web');
         $user->assignRole($spatieRole);

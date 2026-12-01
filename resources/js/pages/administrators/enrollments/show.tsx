@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import {
     advancePipelineStep,
     createAssessmentPdf,
@@ -100,7 +101,7 @@ import {
 import { detectDraftScheduleConflicts } from "./workbench/schedule-conflicts";
 import type { DraftSubjectEnrollment } from "./workbench/types";
 
-const LAYOUT_STORAGE_KEY = "koakademy:enrollment-view-layout";
+const LAYOUT_STORAGE_KEY = "bduhub:enrollment-view-layout";
 
 type DossierTab =
     | "load"
@@ -166,7 +167,7 @@ export default function ShowEnrollment({
     enrollment_pipeline,
 }: ShowEnrollmentPageProps) {
     const page = usePage<{ branding?: Branding }>();
-    const currency = page.props.branding?.currency || "PHP";
+    const currency = page.props.branding?.currency || campusCurrency();
 
     const [layoutMode, setLayoutMode] =
         useState<EnrollmentViewLayoutMode>(readInitialLayoutMode);

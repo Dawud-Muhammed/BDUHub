@@ -171,7 +171,7 @@ export default function AdministratorSettingsIndex({ user, settings, scheduling_
                                             id="school_portal_url"
                                             value={data.school_portal_url || ""}
                                             onChange={(e) => setData("school_portal_url", e.target.value)}
-                                            placeholder="https://portal.koakademy.edu"
+                                            placeholder="https://portal.bduhub.test"
                                         />
                                     </div>
                                     <div className="space-y-2 md:col-span-2">
@@ -202,7 +202,7 @@ export default function AdministratorSettingsIndex({ user, settings, scheduling_
                                             type="email"
                                             value={data.support_email || ""}
                                             onChange={(e) => setData("support_email", e.target.value)}
-                                            placeholder="support@koakademy.edu"
+                                            placeholder="support@bduhub.test"
                                         />
                                     </div>
                                     <div className="space-y-2">
@@ -211,7 +211,7 @@ export default function AdministratorSettingsIndex({ user, settings, scheduling_
                                             id="support_phone"
                                             value={data.support_phone || ""}
                                             onChange={(e) => setData("support_phone", e.target.value)}
-                                            placeholder="+63 900 000 0000"
+                                            placeholder="+251 9XX XXX XXX"
                                         />
                                     </div>
                                 </CardContent>
@@ -527,7 +527,7 @@ export default function AdministratorSettingsIndex({ user, settings, scheduling_
                                             id="seo_keywords"
                                             value={data.seo_keywords || ""}
                                             onChange={(e) => setData("seo_keywords", e.target.value)}
-                                            placeholder="school, enrollment, education, koakademy"
+                                            placeholder="school, enrollment, education, bduhub"
                                         />
                                         <p className="text-muted-foreground text-xs">Comma-separated list of keywords.</p>
                                     </div>

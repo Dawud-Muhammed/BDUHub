@@ -1,3 +1,4 @@
+import { currencyLabel } from "@/lib/currency";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -233,8 +234,8 @@ export function EmailCanvas({
                             <div className="rounded-lg border border-slate-200 bg-slate-50 p-4">
                                 <SampleTable
                                     rows={[
-                                        ["Total tuition", "₱15,000.00"],
-                                        ["Downpayment", "₱3,000.00"],
+                                        ["Total tuition", `${currencyLabel()} 15,000.00`],
+                                        ["Downpayment", `${currencyLabel()} 3,000.00`],
                                     ]}
                                 />
                                 <p className="mt-3 text-xs leading-5 text-slate-500">

@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Providers;
+namespace BDUHub\SchoolNotes\Providers;
 
 use App\Modules\ExtensionServiceProvider;
 use Illuminate\Support\Facades\Gate;
-use Koakademy\SchoolNotes\Models\SchoolNote;
-use Koakademy\SchoolNotes\Policies\SchoolNotePolicy;
+use BDUHub\SchoolNotes\Models\SchoolNote;
+use BDUHub\SchoolNotes\Policies\SchoolNotePolicy;
 
 final class SchoolNotesServiceProvider extends ExtensionServiceProvider
 {

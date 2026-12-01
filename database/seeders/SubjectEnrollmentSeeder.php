@@ -139,7 +139,7 @@ final class SubjectEnrollmentSeeder extends Seeder
                         'semester' => (int) $enrollment->semester,
                         'remarks' => null,
                         'classification' => SubjectEnrolledEnum::INTERNAL->value,
-                        'school_name' => 'KoAkademy',
+                        'school_name' => 'Bahir Dar University',
                         'is_credited' => false,
                         'credited_subject_id' => null,
                         'section' => null,
@@ -159,7 +159,7 @@ final class SubjectEnrollmentSeeder extends Seeder
             ->get();
 
         $publisher = User::query()
-            ->whereIn('email', ['registrar@koakademy.edu', 'admin@koakademy.edu'])
+            ->whereIn('email', ['registrar@bduhub.test', 'admin@bduhub.test'])
             ->first() ?? User::query()->first();
         $gradeReleaseService = app(GradeReleaseService::class);
 
@@ -210,7 +210,7 @@ final class SubjectEnrollmentSeeder extends Seeder
                         'classification' => $isTransfereeCredit
                             ? SubjectEnrolledEnum::CREDITED->value
                             : SubjectEnrolledEnum::INTERNAL->value,
-                        'school_name' => $isTransfereeCredit ? 'Previous University' : 'KoAkademy',
+                        'school_name' => $isTransfereeCredit ? 'Previous University' : 'Bahir Dar University',
                         'is_credited' => $isTransfereeCredit,
                         'credited_subject_id' => $isTransfereeCredit ? $courseSubject->id : null,
                         'section' => $isTransfereeCredit ? 'N/A' : 'A',

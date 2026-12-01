@@ -1,3 +1,4 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 /**
  * Assessment print preview.
  *
@@ -119,11 +120,11 @@ interface Branding {
 
 export default function AssessmentPreview({ data, enrollmentId }: PageProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
 
     const formatMoney = (amount: number | null | undefined) => {
-        if (amount === null || amount === undefined) return currency === "USD" ? "$0.00" : "₱0.00";
-        return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+        if (amount === null || amount === undefined) return currencyLabel(currency) + " 0.00";
+        return new Intl.NumberFormat("en", {
             style: "currency",
             currency: currency,
         }).format(amount);

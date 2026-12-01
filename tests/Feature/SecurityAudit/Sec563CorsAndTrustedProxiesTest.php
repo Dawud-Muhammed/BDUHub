@@ -27,10 +27,10 @@ it('does not default trustedProxies to wildcard when TRUSTED_PROXIES is unset', 
     }
 });
 
-it('configures an explicit non-wildcard CORS policy with X-KoAkademy-School allowed', function (): void {
+it('configures an explicit non-wildcard CORS policy with X-BDUHub-School allowed', function (): void {
     expect(config('cors.paths'))->toContain('api/*')
         ->and(config('cors.allowed_origins'))->not->toContain('*')
-        ->and(config('cors.allowed_headers'))->toContain('X-KoAkademy-School')
+        ->and(config('cors.allowed_headers'))->toContain('X-BDUHub-School')
         ->and(config('cors.supports_credentials'))->toBeFalse();
 });
 

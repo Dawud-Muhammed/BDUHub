@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Policies;
+namespace BDUHub\SchoolNotes\Policies;
 
 use App\Models\User;
 

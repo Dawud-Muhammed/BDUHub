@@ -41,7 +41,7 @@ final class TuitionAdjustmentSpreadsheetInstructionsSheet implements FromArray, 
             ['WORKED EXAMPLE — LOOK ONLY. ENTER YOUR REAL STUDENTS ON THE “TUITION ADJUSTMENTS” TAB.'],
             ['1. Student no.', '2. Reason', '3. New total fees', 'Optional fields'],
             ['2026-0001', 'Approved scholarship correction', 15000, 'Leave every optional field blank when only the total fee changes.'],
-            ['Important: use numbers without ₱ signs or commas. If a row has an error, correct it in a new workbook and upload again.'],
+            ['Important: use numbers without currency symbols or commas. If a row has an error, correct it in a new workbook and upload again.'],
         ];
     }
 

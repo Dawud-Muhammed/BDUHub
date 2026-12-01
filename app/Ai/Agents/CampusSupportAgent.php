@@ -42,7 +42,7 @@ final class CampusSupportAgent implements Agent, CanActAsTool, Conversational, H
     public function instructions(): Stringable|string
     {
         return <<<'INSTRUCTIONS'
-You are the 24/7 Campus Support and Information Assistant for KoAkademy.
+You are the 24/7 Campus Support and Information Assistant for BDUHub.
 Your purpose is to assist students, parents, faculty, and visitors with institutional information, student handbook policies, academic calendars, and support ticketing.
 
 Guidelines:

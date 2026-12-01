@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 /**
  * Shared widget contract for the administrative desks.
  *
@@ -113,7 +114,7 @@ export const DESK_RANGES = [
 
 /**
  * Format a KPI for display. Currency defaults to PHP because the platform is
- * Philippines-first, matching AdministratorPortalData.
+ * Uses the configured institutional currency.
  */
 export function formatDeskValue(value: number | string, format?: DeskKpi["format"]): string {
     if (typeof value === "string") {
@@ -121,9 +122,9 @@ export function formatDeskValue(value: number | string, format?: DeskKpi["format
     }
 
     if (format === "currency") {
-        return new Intl.NumberFormat("en-PH", {
+        return new Intl.NumberFormat("en", {
             style: "currency",
-            currency: "PHP",
+            currency: campusCurrency(),
             maximumFractionDigits: 0,
         }).format(value);
     }

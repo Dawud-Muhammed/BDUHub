@@ -1,9 +1,11 @@
+import { AsyncLocalStorage } from "node:async_hooks";
 import { createInertiaApp } from "@inertiajs/react";
 import createServer from "@inertiajs/react/server";
 import ReactDOMServer from "react-dom/server";
 import { route } from "ziggy-js";
 
 import { resolveBranding, type Branding } from "@/lib/branding";
+import { setServerCurrencyReader } from "@/lib/currency";
 import { resolveInertiaPage, type InertiaPageModule, type InertiaPageModules } from "@/lib/inertia-page-resolver";
 
 const appPages: InertiaPageModules = import.meta.glob<InertiaPageModule>("./pages/**/*.tsx");
@@ -24,6 +26,10 @@ if (typeof globalThis.localStorage === "undefined") {
     };
 }
 
+// Keep institution-specific amounts isolated between concurrent SSR requests.
+const requestCurrency = new AsyncLocalStorage<string>();
+setServerCurrencyReader(() => requestCurrency.getStore());
+
 createServer((page) => {
     const ziggy = (page.props as { ziggy?: any })?.ziggy;
     if (ziggy) {
@@ -40,7 +46,8 @@ createServer((page) => {
             });
     }
 
-    return createInertiaApp({
+    const branding = page.props.branding as Partial<Branding> | undefined;
+    return requestCurrency.run(resolveBranding(branding).currency, () => createInertiaApp({
         page,
         render: ReactDOMServer.renderToString,
         title: (title) => {
@@ -50,5 +57,5 @@ createServer((page) => {
         },
         resolve: (name) => resolveInertiaPage(name, appPages, modulePages),
         setup: ({ App, props }) => <App {...props} />,
-    });
+    }));
 });

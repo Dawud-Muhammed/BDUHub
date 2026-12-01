@@ -14,7 +14,7 @@ body:
     id: area
     attributes:
       label: Area / Module
-      description: Which area of KoAcademy is this bug report for?
+      description: Which area of BDUHub is this bug report for?
       options:
         - General
         - Admin Panel
@@ -33,8 +33,8 @@ body:
   - type: input
     id: app-version
     attributes:
-      label: KoAcademy Version
-      description: Please provide the full version of KoAcademy you have installed.
+      label: BDUHub Version
+      description: Please provide the full version of BDUHub you have installed.
       placeholder: v1.0.0
     validations:
       required: true

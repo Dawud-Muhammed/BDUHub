@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -53,7 +54,7 @@ export default function CreatePaymentPage({
 }: CreatePaymentProps) {
     const { props } = usePage<{ branding?: Branding }>();
     const workspace = payment_workspace ?? defaultPaymentWorkspace;
-    const currency = props.branding?.currency || propCurrency || "PHP";
+    const currency = props.branding?.currency || propCurrency || campusCurrency();
     const paymentMethods = payment_methods.length > 0 ? payment_methods : [{ value: "Cash", label: "Cash" }];
     const isSpreadsheet = workspace.layout === "spreadsheet";
 

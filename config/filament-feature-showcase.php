@@ -73,7 +73,7 @@ return [
 
         '0.1.0' => [
             'title' => 'Initial Release',
-            'description' => 'The first public release of KoAcademy.',
+            'description' => 'The first public release of BDUHub.',
             'features' => [
                 [
                     'icon' => 'heroicon-o-megaphone',

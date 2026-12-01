@@ -30,7 +30,7 @@
 </head>
 <body>
     @php
-        $formatter = new NumberFormatter($receipt['currency'] === 'USD' ? 'en_US' : 'en_PH', NumberFormatter::CURRENCY);
+        $formatter = document_currency_formatter($receipt['currency']);
         $currency = fn (float $amount): string => $formatter->formatCurrency($amount, $receipt['currency']);
         $label = fn (string $key): string => Illuminate\Support\Str::headline($key === 'tuition_fee' ? 'tuition fee payment' : $key);
     @endphp

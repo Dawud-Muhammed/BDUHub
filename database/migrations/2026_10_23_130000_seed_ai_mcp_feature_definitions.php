@@ -44,7 +44,7 @@ return new class extends Migration
                 'mode' => 'legacy',
                 'strategy' => 'defaults',
                 'percentage' => 0,
-                'rollout_seed' => hash('sha256', 'koakademy:'.$key),
+                'rollout_seed' => hash('sha256', 'bduhub:'.$key),
                 'allow_opt_in' => false,
                 'revision' => 1,
                 'created_at' => now(),

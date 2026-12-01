@@ -42,9 +42,10 @@ type FacultyProfileData = {
     age?: number;
 };
 
-const cityOptions = PHILIPPINE_CITIES_MUNICIPALITIES.map((city) => city.name);
-const stateOptions = [...PHILIPPINE_PROVINCES.map((province) => province.name), ...PHILIPPINE_REGIONS.map((region) => region.label)];
+const philippineCities = PHILIPPINE_CITIES_MUNICIPALITIES.map((city) => city.name);
+const philippineRegions = [...PHILIPPINE_PROVINCES.map((province) => province.name), ...PHILIPPINE_REGIONS.map((region) => region.label)];
 const countryOptions = [
+    "Ethiopia",
     "Philippines",
     "Australia",
     "Canada",
@@ -177,7 +178,7 @@ export function ProfileForm({
                                     value={user.address}
                                     onChange={(event) => userForm.setData("address", event.target.value)}
                                     aria-invalid={Boolean(userForm.errors.address)}
-                                    placeholder="House number, street, and barangay"
+                                    placeholder="House number, street, and neighborhood"
                                 />
                             </InputGroup>
                             <FieldError message={userForm.errors.address} />
@@ -190,7 +191,7 @@ export function ProfileForm({
                                 value={user.city}
                                 onChange={(value) => userForm.setData("city", value)}
                                 fieldName="city"
-                                options={cityOptions}
+                                options={user.country === "Philippines" ? philippineCities : ["Bahir Dar", "Addis Ababa"]}
                                 placeholder="Search or enter city"
                                 aria-invalid={Boolean(userForm.errors.city)}
                             />
@@ -204,7 +205,7 @@ export function ProfileForm({
                                 value={user.state}
                                 onChange={(value) => userForm.setData("state", value)}
                                 fieldName="state"
-                                options={stateOptions}
+                                options={user.country === "Philippines" ? philippineRegions : ["Amhara", "Addis Ababa"]}
                                 placeholder="Search or enter province or region"
                                 aria-invalid={Boolean(userForm.errors.state)}
                             />

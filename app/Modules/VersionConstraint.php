@@ -11,7 +11,7 @@ final class VersionConstraint
 {
     public function matches(string $version, string $constraint): bool
     {
-        // Koakademy edge images intentionally satisfy the matching stable core.
+        // BDUHub edge images intentionally satisfy the matching stable core.
         $normalized = preg_replace('/-edge(?:[.+-].*)?$/', '', mb_trim($version)) ?: $version;
 
         try {

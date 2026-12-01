@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Exports\Sheets;
 
+use App\Settings\SiteSettings;
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithColumnWidths;
 use Maatwebsite\Excel\Concerns\WithEvents;
@@ -58,8 +59,9 @@ final class TuitionAdjustmentSpreadsheetTemplateSheet implements FromArray, With
             $sheet->getStyle('D2:I251')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('EFF6FF');
             $sheet->getStyle('J2:L251')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('F8FAFC');
             $sheet->getStyle('A1:L251')->getBorders()->getBottom()->setBorderStyle(Border::BORDER_HAIR)->getColor()->setRGB('CBD5E1');
-            $sheet->getStyle('C2:G251')->getNumberFormat()->setFormatCode('₱#,##0.00');
-            $sheet->getStyle('I2:L251')->getNumberFormat()->setFormatCode('₱#,##0.00');
+            $currencyFormat = '"'.app(SiteSettings::class)->getCurrencySymbol().' "#,##0.00';
+            $sheet->getStyle('C2:G251')->getNumberFormat()->setFormatCode($currencyFormat);
+            $sheet->getStyle('I2:L251')->getNumberFormat()->setFormatCode($currencyFormat);
             $sheet->getStyle('H2:H251')->getNumberFormat()->setFormatCode('0.00"%"');
             $sheet->getRowDimension(1)->setRowHeight(38);
             for ($row = 2; $row <= 251; $row++) {
@@ -82,7 +84,7 @@ final class TuitionAdjustmentSpreadsheetTemplateSheet implements FromArray, With
             ];
             foreach ($notes as $cell => $note) {
                 $comment = $sheet->getComment($cell);
-                $comment->setAuthor('KoAkademy Finance');
+                $comment->setAuthor('BDUHub Finance');
                 $comment->getText()->createTextRun($note);
             }
 

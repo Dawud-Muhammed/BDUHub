@@ -231,9 +231,9 @@ export function PhoneInput({
     id,
     value,
     onChange,
-    defaultCountryCode = "+63",
+    defaultCountryCode = "+251",
     countryCodes = DEFAULT_COUNTRY_CODES,
-    placeholder = "912 345 6789",
+    placeholder = "9XX XXX XXX",
 }: PhoneInputProps) {
     const generatedId = useId();
     const inputId = id ?? generatedId;

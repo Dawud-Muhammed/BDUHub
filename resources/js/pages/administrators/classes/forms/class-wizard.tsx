@@ -34,7 +34,7 @@ type ClassWizardProps = ClassDefaultsInput & {
     onCreated?: () => void;
 };
 
-const draftKey = "koakademy:class-draft";
+const draftKey = "bduhub:class-draft";
 
 export function ClassWizard({
     semester,

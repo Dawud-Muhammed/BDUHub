@@ -6,7 +6,7 @@ services:
             args:
                 WWWUSER: "${WWWUSER:-1000}"
                 WWWGROUP: "${WWWGROUP:-1000}"
-        image: koakademy-dev/php8.5
+        image: bduhub-dev/php8.5
         extra_hosts:
             - "host.docker.internal:host-gateway"
         ports:
@@ -41,7 +41,7 @@ services:
             - "${FORWARD_DB_PORT:-5432}:5432"
         environment:
             PGPASSWORD: "${DB_PASSWORD:-password}"
-            POSTGRES_DB: "${DB_DATABASE:-koakademy}"
+            POSTGRES_DB: "${DB_DATABASE:-bduhub}"
             POSTGRES_USER: "${DB_USERNAME:-sail}"
             POSTGRES_PASSWORD: "${DB_PASSWORD:-password}"
         volumes:
@@ -104,7 +104,7 @@ services:
             args:
                 WWWUSER: "${WWWUSER:-1000}"
                 WWWGROUP: "${WWWGROUP:-1000}"
-        image: koakademy-dev/php8.5
+        image: bduhub-dev/php8.5
         environment:
             WWWUSER: "${WWWUSER:-1000}"
             LARAVEL_SAIL: 1
@@ -127,7 +127,7 @@ services:
             args:
                 WWWUSER: "${WWWUSER:-1000}"
                 WWWGROUP: "${WWWGROUP:-1000}"
-        image: koakademy-dev/php8.5
+        image: bduhub-dev/php8.5
         environment:
             WWWUSER: "${WWWUSER:-1000}"
             LARAVEL_SAIL: 1

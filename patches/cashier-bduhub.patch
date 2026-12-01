@@ -1,0 +1,117 @@
+--- a/app/Filament/Pages/Cashier.php
++++ b/app/Filament/Pages/Cashier.php
+@@ -9,6 +9,7 @@
+ use App\Models\StudentTuition;
+ use App\Models\Transaction;
+ use App\Services\EnrollmentBillingService;
++use App\Settings\SiteSettings;
+ use BackedEnum;
+ use BezhanSalleh\FilamentShield\Traits\HasPageShield;
+ // use Filament\Pages\Actions\Action;
+@@ -345,7 +346,7 @@
+                                                         TextInput::make('total_lectures')
+                                                             ->label('Tuition Fee (Lecture Fee)')
+                                                             ->numeric()
+-                                                            ->prefix('₱')
++                                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
+                                                             ->default($tuition->total_lectures)
+                                                             ->reactive()
+                                                             ->afterStateUpdated(function ($state, $set, $get): void {
+@@ -355,7 +356,7 @@
+                                                         TextInput::make('total_laboratory')
+                                                             ->label('Laboratory Fee')
+                                                             ->numeric()
+-                                                            ->prefix('₱')
++                                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
+                                                             ->default($tuition->total_laboratory)
+                                                             ->reactive()
+                                                             ->afterStateUpdated(function ($state, $set, $get): void {
+@@ -365,7 +366,7 @@
+                                                         TextInput::make('total_miscelaneous_fees')
+                                                             ->label('Registration Fee (Miscellaneous)')
+                                                             ->numeric()
+-                                                            ->prefix('₱')
++                                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
+                                                             ->default($tuition->total_miscelaneous_fees)
+                                                             ->reactive()
+                                                             ->afterStateUpdated(function ($state, $set, $get): void {
+@@ -385,7 +386,7 @@
+                                                         TextInput::make('downpayment')
+                                                             ->label('Downpayment')
+                                                             ->numeric()
+-                                                            ->prefix('₱')
++                                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
+                                                             ->default($tuition->downpayment)
+                                                             ->reactive()
+                                                             ->afterStateUpdated(function ($state, $set, $get): void {
+@@ -411,19 +412,19 @@
+                                                                     <div class="bg-gray-50 dark:bg-gray-800 p-4 rounded-lg space-y-2">
+                                                                         <div class="flex justify-between">
+                                                                             <span class="font-medium">Subtotal:</span>
+-                                                                            <span>₱ '.number_format($subtotal, 2).'</span>
++                                                                            <span>'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format($subtotal, 2).'</span>
+                                                                         </div>
+                                                                         <div class="flex justify-between">
+                                                                             <span class="font-medium">Discount Amount:</span>
+-                                                                            <span>₱ '.number_format($discountAmount, 2).'</span>
++                                                                            <span>'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format($discountAmount, 2).'</span>
+                                                                         </div>
+                                                                         <div class="flex justify-between font-bold text-lg border-t pt-2">
+                                                                             <span>Total Tuition:</span>
+-                                                                            <span>₱ '.number_format($totalTuition, 2).'</span>
++                                                                            <span>'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format($totalTuition, 2).'</span>
+                                                                         </div>
+                                                                         <div class="flex justify-between font-bold text-lg text-yellow-600">
+                                                                             <span>Total Balance:</span>
+-                                                                            <span>₱ '.number_format($totalBalance, 2).'</span>
++                                                                            <span>'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format($totalBalance, 2).'</span>
+                                                                         </div>
+                                                                     </div>
+                                                                 ');
+@@ -513,15 +514,15 @@
+                                                 $html .= '
+                                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-medium">Tuition Fee (Lecture Fee)</td>
+-                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">₱ '.number_format((float) ($tuition->total_lectures ?? 0), 2).'</td>
++                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format((float) ($tuition->total_lectures ?? 0), 2).'</td>
+                                                     </tr>
+                                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-medium">Laboratory Fee</td>
+-                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">₱ '.number_format((float) ($tuition->total_laboratory ?? 0), 2).'</td>
++                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format((float) ($tuition->total_laboratory ?? 0), 2).'</td>
+                                                     </tr>
+                                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-medium">Registration Fee (Miscellaneous)</td>
+-                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">₱ '.number_format((float) ($tuition->total_miscelaneous_fees ?? 0), 2).'</td>
++                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format((float) ($tuition->total_miscelaneous_fees ?? 0), 2).'</td>
+                                                     </tr>
+                                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-medium">Discount</td>
+@@ -529,15 +530,15 @@
+                                                     </tr>
+                                                     <tr class="bg-blue-50 dark:bg-blue-900/20">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-bold">Total Tuition Fee</td>
+-                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-bold">₱ '.number_format((float) ($tuition->total_tuition ?? 0), 2).'</td>
++                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-bold">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format((float) ($tuition->total_tuition ?? 0), 2).'</td>
+                                                     </tr>
+                                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-medium">Downpayment</td>
+-                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">₱ '.number_format((float) ($tuition->downpayment ?? 0), 2).'</td>
++                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format((float) ($tuition->downpayment ?? 0), 2).'</td>
+                                                     </tr>
+                                                     <tr class="bg-yellow-50 dark:bg-yellow-900/20">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-bold text-lg">Total Balance</td>
+-                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-bold text-lg">₱ '.number_format((float) ($tuition->total_balance ?? 0), 2).'</td>
++                                                        <td class="border border-gray-300 dark:border-gray-600 px-4 py-2 font-bold text-lg">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.number_format((float) ($tuition->total_balance ?? 0), 2).'</td>
+                                                     </tr>
+                                                     <tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50">
+                                                         <td class="border border-gray-300 dark:border-gray-600 px-4 py-2">Status</td>
+@@ -859,7 +860,7 @@
+                                                     <td class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 max-w-xs truncate" title="'.htmlspecialchars($transaction->description, ENT_QUOTES, 'UTF-8').'">'.
+                                                         htmlspecialchars($transaction->description, ENT_QUOTES, 'UTF-8').
+                                                     '</td>
+-                                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">₱ '.
++                                                    <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-gray-100">'.e(app(SiteSettings::class)->getCurrencySymbol()).' '.
+                                                         htmlspecialchars(number_format((float) ($transaction->total_amount ?? 0), 2), ENT_QUOTES, 'UTF-8').
+                                                     '</td>
+                                                     <td class="px-4 py-3 whitespace-nowrap">

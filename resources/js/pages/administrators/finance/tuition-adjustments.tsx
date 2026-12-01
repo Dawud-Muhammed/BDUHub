@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import {
     downloadTemplate,
     index,
@@ -112,7 +113,7 @@ type Props = {
     can_manage: boolean;
 };
 
-const money = (value: number) => new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(Number(value) || 0);
+const money = (value: number) => new Intl.NumberFormat("en", { style: "currency", currency: campusCurrency() }).format(Number(value) || 0);
 const centsEqual = (left: number, right: number) => Math.abs(Number(left) - Number(right)) < 0.009;
 const termAmount = (row: DraftRow, term: Installment["term"]) => Number(row.installments.find((item) => item.term === term)?.amount ?? 0);
 const searchableText = (value: unknown) => String(value ?? "").toLowerCase();
@@ -269,6 +270,11 @@ export default function TuitionAdjustmentsPage(props: Props) {
         window.history.replaceState(window.history.state, "", `${window.location.pathname}${url.search}`);
     }
 
+    function pastedAmount(cell: string): number {
+        const value = cell.replace(campusCurrency(), "").replace(/[₱$,()]/g, "").trim();
+        return Number(value) * (cell.includes("(") ? -1 : 1);
+    }
+
     async function resolvePaste() {
         const parsed = pasteText
             .split(/\r?\n/)
@@ -279,12 +285,12 @@ export default function TuitionAdjustmentsPage(props: Props) {
             .map((cells) => ({
                 client_row_id: crypto.randomUUID(),
                 identifier: cells[0],
-                total_fees: Number(cells[1].replace(/[₱,()]/g, "")) * (cells[1].includes("(") ? -1 : 1),
-                opening_paid: Number(cells[2].replace(/[₱,()]/g, "")) * (cells[2].includes("(") ? -1 : 1),
-                balance: Number(cells[3].replace(/[₱,()]/g, "")) * (cells[3].includes("(") ? -1 : 1),
-                prelim: cells[4] ? Number(cells[4].replace(/[₱,()]/g, "")) : undefined,
-                midterm: cells[5] ? Number(cells[5].replace(/[₱,()]/g, "")) : undefined,
-                finals: cells[6] ? Number(cells[6].replace(/[₱,()]/g, "")) : undefined,
+                total_fees: pastedAmount(cells[1]),
+                opening_paid: pastedAmount(cells[2]),
+                balance: pastedAmount(cells[3]),
+                prelim: cells[4] ? pastedAmount(cells[4]) : undefined,
+                midterm: cells[5] ? pastedAmount(cells[5]) : undefined,
+                finals: cells[6] ? pastedAmount(cells[6]) : undefined,
             }));
         if (parsed.length === 0) return toast.error("Paste at least one row with Student, Total, Paid/DP, and Balance.");
 

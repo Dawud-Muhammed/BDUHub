@@ -236,7 +236,7 @@ function SimpleProviderCard({
                         value={data.release}
                         onChange={(event) => onChange({ release: event.target.value })}
                         className="bg-background font-mono text-xs"
-                        placeholder="e.g. koakademy@1.4.0"
+                        placeholder="e.g. bduhub@1.4.0"
                     />
                 </div>
 
@@ -437,7 +437,7 @@ export default function SystemManagementObservabilityPage({ user, sentry, error_
                                 value={sentryData.release}
                                 onChange={(event) => setSentry({ release: event.target.value })}
                                 className="bg-background font-mono text-xs"
-                                placeholder="e.g. koakademy@1.4.0"
+                                placeholder="e.g. bduhub@1.4.0"
                             />
                         </div>
                     </div>

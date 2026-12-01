@@ -135,7 +135,7 @@ return new class extends Migration
             'settings' => null,
             'script' => filled($row->analytics_script ?? null)
                 ? $row->analytics_script
-                : '<!-- Koakademy: the "'.$provider.'" analytics provider is no longer available. Review and replace this snippet. -->',
+                : '<!-- BDUHub: the "'.$provider.'" analytics provider is no longer available. Review and replace this snippet. -->',
             'position' => 0,
             'created_at' => now(),
             'updated_at' => now(),

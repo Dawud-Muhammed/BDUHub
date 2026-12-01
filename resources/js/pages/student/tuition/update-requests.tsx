@@ -1,3 +1,4 @@
+import { currencyLabel } from "@/lib/currency";
 import { index as tuitionIndex } from "@/actions/App/Http/Controllers/StudentTuitionController";
 import { store as storeTuitionUpdateRequest } from "@/actions/App/Http/Controllers/StudentTuitionUpdateRequestController";
 import { Alert, AlertDescription, AlertTitle } from "@/components/reui/alert";
@@ -92,7 +93,7 @@ const statusConfig: Record<string, { label: string; variant: "warning-light" | "
 const concernMeta: Record<string, { label: string; hint: string; icon: typeof Receipt }> = {
     missing_payment: {
         label: "Payment not reflected",
-        hint: "Include payment date, amount, method (Cash, Bank, GCash), and official receipt / reference number. Example: 'Paid ₱5,000 at cashier counter on Aug 25, receipt OR-226432.'",
+        hint: "Include payment date, amount, method (cash or bank transfer), and official receipt / reference number. Example: 'Paid 5,000 at cashier counter on Aug 25, receipt OR-226432.'",
         icon: CreditCard,
     },
     discount: {
@@ -408,19 +409,19 @@ export default function TuitionUpdateRequests({
                                                         <div>
                                                             <span className="text-[11px] text-muted-foreground">Assessed Tuition</span>
                                                             <p className="font-mono text-sm font-bold text-foreground tabular-nums">
-                                                                ₱{current_tuition.overall_tuition.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                                {currencyLabel()} {current_tuition.overall_tuition.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                             </p>
                                                         </div>
                                                         <div>
                                                             <span className="text-[11px] text-muted-foreground">Total Paid</span>
                                                             <p className="font-mono text-sm font-bold text-emerald-600 dark:text-emerald-400 tabular-nums">
-                                                                ₱{current_tuition.paid.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                                {currencyLabel()} {current_tuition.paid.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                             </p>
                                                         </div>
                                                         <div>
                                                             <span className="text-[11px] text-muted-foreground">Current Balance</span>
                                                             <p className="font-mono text-sm font-bold text-foreground tabular-nums">
-                                                                ₱{current_tuition.total_balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                                {currencyLabel()} {current_tuition.total_balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                             </p>
                                                         </div>
                                                         <div>
@@ -519,7 +520,7 @@ export default function TuitionUpdateRequests({
                                             {/* Amount Field */}
                                             <div className="flex flex-col gap-1.5">
                                                 <div className="flex items-center justify-between">
-                                                    <Label htmlFor="amount-input">Target / Adjustment Amount (₱)</Label>
+                                                    <Label htmlFor="amount-input">Target / Adjustment Amount ({currencyLabel()})</Label>
                                                     <span className="text-xs text-muted-foreground">What amount should be reflected or credited?</span>
                                                 </div>
                                                 <Input
@@ -532,7 +533,7 @@ export default function TuitionUpdateRequests({
                                                     placeholder="e.g. 10000.00"
                                                 />
                                                 <p className="text-xs text-muted-foreground">
-                                                    Enter the exact amount you paid or need adjusted on your tuition (e.g. ₱10,000.00 for total downpayment).
+                                                    Enter the exact amount you paid or need adjusted on your tuition (e.g. {currencyLabel()} 10,000.00 for total downpayment).
                                                 </p>
                                                 {form.errors.amount && <p className="text-destructive text-xs">{form.errors.amount}</p>}
                                             </div>
@@ -593,7 +594,7 @@ export default function TuitionUpdateRequests({
 
                                                                     <div className="flex flex-col gap-1">
                                                                         <Label className="text-xs" htmlFor={`receipt-amt-${index}`}>
-                                                                            Amount on this receipt (₱)
+                                                                            Amount on this receipt ({currencyLabel()})
                                                                         </Label>
                                                                         <Input
                                                                             id={`receipt-amt-${index}`}
@@ -752,7 +753,7 @@ export default function TuitionUpdateRequests({
                                                                 </h3>
                                                                 {req.amount !== null && req.amount !== undefined && (
                                                                     <Badge variant="outline" className="font-mono text-xs">
-                                                                        Target: ₱{Number(req.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                                        Target: {currencyLabel()} {Number(req.amount).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                                     </Badge>
                                                                 )}
                                                             </div>
@@ -788,7 +789,7 @@ export default function TuitionUpdateRequests({
                                                                             <span className="font-mono font-bold text-foreground">{r.receipt_number}</span>
                                                                             {r.amount !== null && (
                                                                                 <span className="text-muted-foreground ml-1.5">
-                                                                                    (₱{Number(r.amount).toLocaleString()})
+                                                                                    ({currencyLabel()} {Number(r.amount).toLocaleString()})
                                                                                 </span>
                                                                             )}
                                                                         </div>

@@ -29,13 +29,13 @@ trait CreatesApplication
         $_ENV['PULSE_DB_DATABASE'] = $testDbReal;
         $_SERVER['PULSE_DB_DATABASE'] = $testDbReal;
 
-        putenv('APP_CONFIG_CACHE='.sys_get_temp_dir().'/koakademy_testing_config.php');
-        $_ENV['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/koakademy_testing_config.php';
-        $_SERVER['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/koakademy_testing_config.php';
+        putenv('APP_CONFIG_CACHE='.sys_get_temp_dir().'/bduhub_testing_config.php');
+        $_ENV['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/bduhub_testing_config.php';
+        $_SERVER['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/bduhub_testing_config.php';
 
-        putenv('APP_ROUTES_CACHE='.sys_get_temp_dir().'/koakademy_testing_routes.php');
-        $_ENV['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/koakademy_testing_routes.php';
-        $_SERVER['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/koakademy_testing_routes.php';
+        putenv('APP_ROUTES_CACHE='.sys_get_temp_dir().'/bduhub_testing_routes.php');
+        $_ENV['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/bduhub_testing_routes.php';
+        $_SERVER['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/bduhub_testing_routes.php';
 
         $basePath = TestingDatabase::basePath();
         $app = require $basePath.'/bootstrap/app.php';

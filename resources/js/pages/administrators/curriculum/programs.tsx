@@ -1,3 +1,4 @@
+import { currencyLabel } from "@/lib/currency";
 import {
     index as curriculumIndex,
     destroyProgram,
@@ -1548,7 +1549,7 @@ export default function CurriculumPrograms({
                                         {createForm.data.curriculum_kind === "program" && (
                                             <div className="grid gap-2">
                                                 <Label htmlFor="create-misc">
-                                                    Miscellaneous fee <span className="text-muted-foreground font-normal">(₱)</span>
+                                                    Miscellaneous fee <span className="text-muted-foreground font-normal">({currencyLabel()})</span>
                                                 </Label>
                                                 <Input
                                                     id="create-misc"

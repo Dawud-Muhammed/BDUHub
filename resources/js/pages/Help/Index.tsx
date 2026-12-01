@@ -39,7 +39,7 @@ interface Props {
 
 export default function HelpIndex({ user, tickets, submit_url }: Props) {
     const { props } = usePage<{ branding?: { supportEmail?: string | null } }>();
-    const supportEmail = props.branding?.supportEmail || "support@koakademy.edu";
+    const supportEmail = props.branding?.supportEmail;
     const fileInputRef = useRef<HTMLInputElement>(null);
     const { data, setData, post, processing, errors, reset } = useForm({
         type: "support",
@@ -426,19 +426,8 @@ export default function HelpIndex({ user, tickets, submit_url }: Props) {
                                 <CardTitle className="text-lg">Contact Info</CardTitle>
                             </CardHeader>
                             <CardContent className="space-y-4 text-sm">
-                                <div className="space-y-1">
-                                    <p className="font-medium">IT Support Office</p>
-                                    <p className="text-muted-foreground">Building A, Room 302</p>
-                                </div>
-                                <div className="space-y-1">
-                                    <p className="font-medium">Email Us</p>
-                                    <p className="text-muted-foreground">{supportEmail}</p>
-                                </div>
-                                <div className="space-y-1">
-                                    <p className="font-medium">Office Hours</p>
-                                    <p className="text-muted-foreground">Mon-Fri: 8:00 AM - 5:00 PM</p>
-                                    <p className="text-muted-foreground">Sat: 8:00 AM - 12:00 PM</p>
-                                </div>
+                                <p>Open a support ticket to contact the university support team.</p>
+                                {supportEmail && <a className="underline" href={`mailto:${supportEmail}`}>{supportEmail}</a>}
                             </CardContent>
                         </Card>
 

@@ -46,7 +46,7 @@ final class ModuleIntegrationServiceProvider extends ServiceProvider
             $realPaths = [];
 
             foreach ($this->app->make(Router::class)->getRoutes()->getRoutes() as $route) {
-                if ($route->getAction('koakademy_module') !== null) {
+                if ($route->getAction('bduhub_module') !== null) {
                     continue;
                 }
 
@@ -62,7 +62,7 @@ final class ModuleIntegrationServiceProvider extends ServiceProvider
                         // Preserve closure ownership when routes are cached.
                         /** @var array<string, mixed> $action */
                         $action = $route->getAction();
-                        $route->setAction([...$action, 'koakademy_module' => $module->manifest->name]);
+                        $route->setAction([...$action, 'bduhub_module' => $module->manifest->name]);
                         break;
                     }
                 }

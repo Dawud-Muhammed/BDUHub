@@ -62,9 +62,7 @@
 @endphp
 <main class="document format-{{ $variant }}">
     <header class="masthead">
-        @if (!empty($school['logo']))
-            <img src="{{ $school['logo'] }}" alt="School logo" class="logo">
-        @endif
+        <x-pdf-logo :src="$school['logo'] ?? null" class="logo" />
         <div>
             <h2 class="school-name">{{ $school['name'] ?? 'School Registrar' }}</h2>
             <div class="school-meta">{{ $school['address'] ?? '' }}</div>

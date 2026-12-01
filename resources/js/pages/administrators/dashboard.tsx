@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import AdminLayout from "@/components/administrators/admin-layout";
 import type { User } from "@/types/user";
 import { Head, usePage } from "@inertiajs/react";
@@ -26,7 +27,7 @@ const DASHBOARD_TITLES = {
 
 export default function AdministratorDashboard({ user, admin_data, active_view = "overview" }: AdminDashboardProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
     const title = DASHBOARD_TITLES[active_view] ?? "Dashboard";
 
     return (

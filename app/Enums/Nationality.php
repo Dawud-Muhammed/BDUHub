@@ -10,6 +10,7 @@ use Filament\Support\Contracts\HasLabel;
 
 enum Nationality: string implements HasColor, HasLabel
 {
+    case Ethiopian = 'ethiopian';
     case Filipino = 'filipino';
     case American = 'american';
     case Chinese = 'chinese';
@@ -56,6 +57,7 @@ enum Nationality: string implements HasColor, HasLabel
     public function getLabel(): ?string
     {
         return match ($this) {
+            self::Ethiopian => 'Ethiopian',
             self::Filipino => 'Filipino',
             self::American => 'American',
             self::Chinese => 'Chinese',
@@ -79,6 +81,7 @@ enum Nationality: string implements HasColor, HasLabel
     public function getColor(): string|array|null
     {
         return match ($this) {
+            self::Ethiopian => Color::Green,
             self::Filipino => Color::Blue,
             self::American => Color::Gray,
             self::Chinese => Color::Red,

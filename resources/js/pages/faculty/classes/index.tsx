@@ -48,7 +48,7 @@ export default function Classes({ user, faculty_data, shs_strands, rooms, curren
     const [viewMode, setViewMode] = useState<"board" | "gallery" | "list">("gallery");
 
     useEffect(() => {
-        const savedMode = localStorage.getItem("koakademy.classes.viewMode");
+        const savedMode = localStorage.getItem("bduhub.classes.viewMode");
         if (savedMode === "gallery" || savedMode === "list" || savedMode === "board") {
             setViewMode(savedMode as any);
         }
@@ -56,7 +56,7 @@ export default function Classes({ user, faculty_data, shs_strands, rooms, curren
 
     function handleSetViewMode(mode: "board" | "gallery" | "list") {
         setViewMode(mode);
-        localStorage.setItem("koakademy.classes.viewMode", mode);
+        localStorage.setItem("bduhub.classes.viewMode", mode);
     }
 
     // --- Logic Hooks ---
@@ -127,7 +127,7 @@ export default function Classes({ user, faculty_data, shs_strands, rooms, curren
     const [pinnedIds, setPinnedIds] = useState<string[]>(() => {
         if (typeof window === "undefined") return [];
         try {
-            return JSON.parse(window.localStorage.getItem("koakademy.classes.pinnedIds") || "[]");
+            return JSON.parse(window.localStorage.getItem("bduhub.classes.pinnedIds") || "[]");
         } catch {
             return [];
         }
@@ -136,7 +136,7 @@ export default function Classes({ user, faculty_data, shs_strands, rooms, curren
     function togglePinned(classId: string) {
         setPinnedIds((prev) => {
             const next = prev.includes(classId) ? prev.filter((id) => id !== classId) : [...prev, classId];
-            localStorage.setItem("koakademy.classes.pinnedIds", JSON.stringify(next));
+            localStorage.setItem("bduhub.classes.pinnedIds", JSON.stringify(next));
             return next;
         });
     }

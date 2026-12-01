@@ -14,7 +14,7 @@ use Tests\Support\EnterpriseLicense;
 
 it('aggregates only the selected licensed schools and academic period', function (): void {
     $first = School::factory()->create(['name' => 'Bayani College']);
-    $second = School::factory()->create(['name' => 'Tala Academy']);
+    $second = School::factory()->create(['name' => 'Tala University']);
     $excluded = School::factory()->create();
     $user = User::factory()->create(['role' => UserRole::SuperAdmin, 'school_id' => $first->id]);
     $user->assignRole(UserRole::SuperAdmin);

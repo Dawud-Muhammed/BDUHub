@@ -12,6 +12,7 @@ use App\Models\StudentTransaction;
 use App\Models\StudentTuition;
 use App\Models\Subject;
 use App\Models\SubjectEnrollment;
+use App\Settings\SiteSettings;
 use Illuminate\Support\Facades\DB;
 
 final class StudentInvestigationService
@@ -310,6 +311,7 @@ final class StudentInvestigationService
     {
         $findings = [];
         $totalVariance = 0.0;
+        $currency = app(SiteSettings::class)->getCurrencySymbol();
 
         $tuitionsQuery = StudentTuition::withTrashed()
             ->where(function ($q) use ($student): void {
@@ -343,7 +345,7 @@ final class StudentInvestigationService
                     'record_type' => 'student_tuition',
                     'record_id' => $tuition->id,
                     'term' => "{$tuition->school_year} Sem {$tuition->semester}",
-                    'issue' => "Stored balance (₱{$storedBalance}) does not match calculated balance (₱{$expectedBalance} = ₱{$tuition->overall_tuition} assessed - ₱{$actualPaid} paid).",
+                    'issue' => "Stored balance ({$currency} {$storedBalance}) does not match calculated balance ({$currency} {$expectedBalance} = {$currency} {$tuition->overall_tuition} assessed - {$currency} {$actualPaid} paid).",
                     'evidence' => [
                         'overall_tuition' => (float) $tuition->overall_tuition,
                         'total_paid' => $actualPaid,
@@ -401,7 +403,7 @@ final class StudentInvestigationService
                         'record_type' => 'student_tuition',
                         'record_id' => $tuition->id,
                         'term' => "{$tuition->school_year} Sem {$tuition->semester}",
-                        'issue' => "Assessed lecture total (₱{$tuition->total_lectures}) differs from enrolled subject lecture fees sum (₱{$expectedLecturesFee}).",
+                        'issue' => "Assessed lecture total ({$currency} {$tuition->total_lectures}) differs from enrolled subject lecture fees sum ({$currency} {$expectedLecturesFee}).",
                         'evidence' => [
                             'stored_lectures' => (float) $tuition->total_lectures,
                             'enrolled_subjects_lecture_sum' => $expectedLecturesFee,
@@ -418,7 +420,7 @@ final class StudentInvestigationService
                         'record_type' => 'student_tuition',
                         'record_id' => $tuition->id,
                         'term' => "{$tuition->school_year} Sem {$tuition->semester}",
-                        'issue' => "Assessed lab fee (₱{$tuition->total_laboratory}) differs from enrolled subject lab fees sum (₱{$expectedLabFee}).",
+                        'issue' => "Assessed lab fee ({$currency} {$tuition->total_laboratory}) differs from enrolled subject lab fees sum ({$currency} {$expectedLabFee}).",
                         'evidence' => [
                             'stored_lab' => (float) $tuition->total_laboratory,
                             'enrolled_subjects_lab_sum' => $expectedLabFee,
@@ -438,7 +440,7 @@ final class StudentInvestigationService
                     'record_type' => 'student_tuition',
                     'record_id' => $tuition->id,
                     'term' => "{$tuition->school_year} Sem {$tuition->semester}",
-                    'issue' => "Account has an overpayment credit of ₱{$overpaidAmount}.",
+                    'issue' => "Account has an overpayment credit of {$currency} {$overpaidAmount}.",
                     'evidence' => [
                         'overall_tuition' => (float) $tuition->overall_tuition,
                         'total_paid' => $actualPaid,
@@ -465,7 +467,7 @@ final class StudentInvestigationService
                         'record_type' => 'student_tuition',
                         'record_id' => $tuition->id,
                         'term' => "{$tuition->school_year} Sem {$tuition->semester}",
-                        'issue' => "Sum of installment breakdown amounts (₱{$installmentSum}) does not equal overall tuition (₱{$overall}) or scheduled balance after downpayment (₱{$scheduledBalance}).",
+                        'issue' => "Sum of installment breakdown amounts ({$currency} {$installmentSum}) does not equal overall tuition ({$currency} {$overall}) or scheduled balance after downpayment ({$currency} {$scheduledBalance}).",
                         'evidence' => [
                             'overall_tuition' => $overall,
                             'downpayment' => $downpayment,
@@ -493,7 +495,7 @@ final class StudentInvestigationService
                     'severity' => 'warning',
                     'record_type' => 'student_transaction',
                     'record_id' => $st->id,
-                    'issue' => "Possible duplicate payment transaction of ₱{$st->amount} recorded at {$st->created_at?->toIso8601String()}.",
+                    'issue' => "Possible duplicate payment transaction of {$currency} {$st->amount} recorded at {$st->created_at?->toIso8601String()}.",
                     'evidence' => [
                         'amount' => (float) $st->amount,
                         'first_transaction_id' => $seenAmounts[$key],
@@ -523,7 +525,7 @@ final class StudentInvestigationService
                 'severity' => 'warning',
                 'record_type' => 'student_transaction',
                 'record_id' => $orphanedTx->id,
-                'issue' => "Transaction #{$orphanedTx->id} (₱{$orphanedTx->amount}) is linked to non-existent enrollment #{$orphanedTx->student_enrollment_id}.",
+                'issue' => "Transaction #{$orphanedTx->id} ({$currency} {$orphanedTx->amount}) is linked to non-existent enrollment #{$orphanedTx->student_enrollment_id}.",
                 'evidence' => ['amount' => (float) $orphanedTx->amount, 'enrollment_id' => $orphanedTx->student_enrollment_id],
                 'suggested_action' => 'Reassign transaction to current active enrollment record.',
             ];
@@ -552,7 +554,7 @@ final class StudentInvestigationService
             'findings' => $findings,
             'summary' => count($findings) === 0
                 ? 'All tuition ledgers, payment allocations, and balances are mathematically consistent.'
-                : sprintf('Found %d financial discrepancy item(s) with net variance of ₱%s.', count($findings), number_format($totalVariance, 2)),
+                : sprintf('Found %d financial discrepancy item(s) with net variance of %s %s.', count($findings), $currency, number_format($totalVariance, 2)),
         ];
     }
 

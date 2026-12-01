@@ -28,8 +28,8 @@ beforeEach(function (): void {
     ]);
 
     $this->school = School::factory()->create([
-        'code' => 'KOA',
-        'name' => 'Koakademy Main Campus',
+        'code' => 'BDU',
+        'name' => 'BDUHub Main Campus',
         'is_active' => true,
     ]);
 

@@ -29,7 +29,7 @@ try {
             $identities[$key] = $index;
         }
     }
-    fwrite(STDOUT, 'Catalog contract accepted by the Koakademy application parser.'.PHP_EOL);
+    fwrite(STDOUT, 'Catalog contract accepted by the BDUHub application parser.'.PHP_EOL);
 } catch (Throwable $exception) {
     fwrite(STDERR, $exception->getMessage().PHP_EOL);
     exit(1);

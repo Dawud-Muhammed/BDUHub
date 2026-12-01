@@ -235,12 +235,12 @@ it('restricts database deletion of users and students when tuition_update_reques
 
 it('sets general_settings.school_id to null when school is deleted instead of cascading', function (): void {
     $school = School::create([
-        'name' => 'Test Academy',
+        'name' => 'Test University',
         'code' => 'TA-01',
     ]);
 
     $setting = new GeneralSetting([
-        'site_name' => 'Test Academy',
+        'site_name' => 'Test University',
     ]);
 
     // The tenant column is not mass assignable, so it is written directly.

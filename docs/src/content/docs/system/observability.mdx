@@ -1,11 +1,11 @@
 ---
 title: Observability
-description: Developer observability tools in KoAkademy — Laralyze, Pulse, Telescope, and Horizon access, roles, enable flags, plus log purge and retention scheduling.
+description: Developer observability tools in BDUHub — Laralyze, Pulse, Telescope, and Horizon access, roles, enable flags, plus log purge and retention scheduling.
 ---
 
 # Observability
 
-KoAkademy ships four developer observability tools. They live **outside** the Filament panel and the admin workspace, each on its own path. When enabled and permitted, they appear in the admin panel sidebar under the **Observability** group (each opens in a new tab).
+BDUHub ships four developer observability tools. They live **outside** the Filament panel and the admin workspace, each on its own path. When enabled and permitted, they appear in the admin panel sidebar under the **Observability** group (each opens in a new tab).
 
 | Tool | Default path | Who can open it | Enable flag |
 | ---- | ------------ | --------------- | ----------- |
@@ -32,7 +32,7 @@ Production notes:
 - Run `php artisan migrate --force` after deploy (Laralyze tables are pending until then), then `php artisan optimize` and `php artisan queue:restart`.
 - The scheduler must run every minute (Laralyze trim/digest/server tasks). The Docker images already run it via Supercronic.
 - Ask AI (`LARALYZE_ASSISTANT_ENABLED`) is **off by default** because it can send recorded context and readable application code to the configured AI provider. Tests force `LARALYZE_ENABLED=false` (`phpunit.xml`).
-- Log in on the **admin host** (`ADMIN_HOST`, e.g. `admin.dccp.edu.ph`) and open `/laralyze` on that same host. Session cookies are host-only (`SESSION_DOMAIN` unset), so a session from the portal host is not sent to the admin host and vice versa.
+- Log in on the **admin host** (`ADMIN_HOST`, e.g. `admin.bduhub.example`) and open `/laralyze` on that same host. Session cookies are host-only (`SESSION_DOMAIN` unset), so a session from the portal host is not sent to the admin host and vice versa.
 
 ## Pulse
 

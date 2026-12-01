@@ -37,23 +37,23 @@ load_secret_file_fallbacks() {
 
         if [ -z "${current_value}" ] && [ -n "${file_path}" ] && [ -r "${file_path}" ]; then
             secret_value=$(cat "${file_path}")
-            if [ -n "${secret_value}" ] && [ "${secret_value}" != "__KOAKADEMY_NOT_CONFIGURED__" ]; then
+            if [ -n "${secret_value}" ] && [ "${secret_value}" != "__BDUHUB_NOT_CONFIGURED__" ]; then
                 export "${variable_name}=${secret_value}"
             fi
         fi
     done
 
     for secret_pair in \
-        "APP_KEY:/run/secrets/koakademy_app_key" \
-        "DB_PASSWORD:/run/secrets/koakademy_db_password" \
-        "REDIS_PASSWORD:/run/secrets/koakademy_redis_password"; do
+        "APP_KEY:/run/secrets/bduhub_app_key" \
+        "DB_PASSWORD:/run/secrets/bduhub_db_password" \
+        "REDIS_PASSWORD:/run/secrets/bduhub_redis_password"; do
         variable_name=${secret_pair%%:*}
         secret_path=${secret_pair#*:}
         eval "current_value=\${${variable_name}:-}"
 
         if [ -z "${current_value}" ] && [ -r "${secret_path}" ]; then
             secret_value=$(cat "${secret_path}")
-            if [ -n "${secret_value}" ] && [ "${secret_value}" != "__KOAKADEMY_NOT_CONFIGURED__" ]; then
+            if [ -n "${secret_value}" ] && [ "${secret_value}" != "__BDUHUB_NOT_CONFIGURED__" ]; then
                 export "${variable_name}=${secret_value}"
             fi
         fi

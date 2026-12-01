@@ -13,6 +13,7 @@ use App\Models\ShsStrand;
 use App\Models\ShsStudent;
 use App\Models\Student;
 use App\Models\User;
+use App\Services\StudentConfigurationService;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\RedirectResponse;
@@ -54,11 +55,13 @@ final class FacultyClassShsStudentController extends Controller
                 'academic_year' => $validated['grade_level'],
                 'lrn' => $validated['lrn'],
             ]);
-            if (! app(\App\Services\StudentConfigurationService::class)->externalFor(StudentType::SeniorHighSchool->value)['enabled']) {
+            $configuration = app(StudentConfigurationService::class);
+            if (! $configuration->externalFor(StudentType::SeniorHighSchool->value, $class->school_id)['enabled']) {
                 throw ValidationException::withMessages(['lrn' => 'This school does not collect an SHS LRN through this form. Create the student using the administrator form.']);
             }
             $strand = ShsStrand::query()->findOrFail($validated['strand_id']);
 
+            $nationality = $configuration->get($class->school_id)['defaults']['nationality'] ?: null;
             $birthDate = Carbon::parse($validated['birth_date']);
             $age = $birthDate->age;
 
@@ -72,7 +75,7 @@ final class FacultyClassShsStudentController extends Controller
                 'gender' => (string) $validated['gender'],
                 'birthdate' => $birthDate->toDateString(),
                 'civil_status' => 'Single',
-                'nationality' => 'Filipino',
+                'nationality' => $nationality,
             ]);
 
             if (Student::query()->where('lrn', $validated['lrn'])->exists()) {
@@ -88,6 +91,7 @@ final class FacultyClassShsStudentController extends Controller
                 'middle_name' => $validated['middle_name'] ?? null,
                 'birth_date' => $birthDate->toDateString(),
                 'age' => $age,
+                'nationality' => $nationality,
                 'gender' => $validated['gender'],
                 'contacts' => $validated['contact'] ? ['personal_contact' => $validated['contact']] : null,
                 'shs_strand_id' => (int) $validated['strand_id'],

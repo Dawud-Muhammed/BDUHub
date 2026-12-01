@@ -16,6 +16,7 @@ use App\Models\Transaction;
 use App\Models\TuitionAdjustment;
 use App\Models\User;
 use App\Notifications\StudentTuitionUpdateRequestReviewedNotification;
+use App\Settings\SiteSettings;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
@@ -383,7 +384,8 @@ final class StudentTuitionUpdateRequestService
                 }
 
                 if ($newAmount < $nonTuitionSettlementTotal) {
-                    throw ValidationException::withMessages(["adjustments.{$idx}.amount" => "The adjusted total (₱{$newAmount}) cannot be less than the retained non-tuition fees (₱{$nonTuitionSettlementTotal})."]);
+                    $currency = app(SiteSettings::class)->getCurrencySymbol();
+                    throw ValidationException::withMessages(["adjustments.{$idx}.amount" => "The adjusted total ({$currency} {$newAmount}) cannot be less than the retained non-tuition fees ({$currency} {$nonTuitionSettlementTotal})."]);
                 }
 
                 $newTuitionFee = round($newAmount - $nonTuitionSettlementTotal, 2);

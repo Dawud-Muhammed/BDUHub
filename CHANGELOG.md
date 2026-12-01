@@ -1,4 +1,8 @@
-# Changelog
+# BDUHub changelog
+
+## Unreleased
+
+BDUHub adapts the platform for Bahir Dar University. The releases below document the upstream project history.
 
 ## [1.32.0](https://github.com/yukazakiri/koakademy/compare/v1.31.0...v1.32.0) (2026-11-29)
 

@@ -79,7 +79,7 @@ interface SavedView {
     filters: FilterType[];
 }
 
-const SAVED_VIEWS_STORAGE_KEY = "koakademy:students:saved-views:v1";
+const SAVED_VIEWS_STORAGE_KEY = "bduhub:students:saved-views:v1";
 const MAX_SAVED_VIEWS = 6;
 
 function resolveTriageFromProps(filters: StudentsIndexProps["filters"]): TriageKey {

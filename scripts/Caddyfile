@@ -1,4 +1,4 @@
-{$KOAKADEMY_DOMAIN} {
+{$BDUHUB_DOMAIN} {
     encode zstd gzip
 
     # Enforce the decoded request body size at the edge, independently of the
@@ -7,7 +7,7 @@
     # so a hostile multipart body cannot reach the PHP memory limit. Keep this
     # in step with PHP's post_max_size unless an operator lowers it.
     request_body {
-        max_size {$KOAKADEMY_MAX_REQUEST_BODY:420M}
+        max_size {$BDUHUB_MAX_REQUEST_BODY:420M}
     }
 
     reverse_proxy app:8000

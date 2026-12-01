@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: yukazakiri/koakademy
+          repository: Dawud-Muhammed/BDUHub
           # Pin the first released core revision containing the extension SDK.
           ref: master
           path: host

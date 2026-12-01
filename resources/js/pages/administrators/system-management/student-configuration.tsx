@@ -931,7 +931,7 @@ export default function StudentConfigurationPage({
                     <TabsContent value="signup" className="flex flex-col gap-6">
                         <SettingsPanel
                             title="Self-service portal activation"
-                            description="Control how students and faculty claim their portal accounts on /signup. Students enter one universal identifier and KoAkademy matches their record automatically."
+                            description="Control how students and faculty claim their portal accounts on /signup. Students enter one universal identifier and BDUHub matches their record automatically."
                         >
                             <div className="divide-border/40 border-border/50 bg-card flex flex-col divide-y rounded-xl border">
                                 <div className="flex items-center justify-between gap-4 p-4">

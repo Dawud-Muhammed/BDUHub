@@ -112,13 +112,13 @@ it('quotes values and escapes special characters for valid dotenv parsing', func
 it('appends new keys if they do not exist in the file', function (): void {
     $writer = new EnvironmentFileWriter;
 
-    $initialContent = "APP_NAME=\"KoAkademy\"\n";
+    $initialContent = "APP_NAME=\"BDUHub\"\n";
     $updatedContent = $writer->updateContent($initialContent, [
         'BROADCAST_CONNECTION' => 'pusher',
         'PUSHER_APP_ID' => '123456',
     ]);
 
-    expect($updatedContent)->toBe("APP_NAME=\"KoAkademy\"\nBROADCAST_CONNECTION=\"pusher\"\nPUSHER_APP_ID=\"123456\"\n");
+    expect($updatedContent)->toBe("APP_NAME=\"BDUHub\"\nBROADCAST_CONNECTION=\"pusher\"\nPUSHER_APP_ID=\"123456\"\n");
 });
 
 it('writes updates to disk under exclusive lock when a custom file path is provided', function (): void {

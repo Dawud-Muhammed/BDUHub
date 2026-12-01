@@ -59,7 +59,7 @@ final readonly class ModuleAccessService
 
     public function owningRoute(Route $route): ?InstalledModule
     {
-        $name = $route->getAction('koakademy_module');
+        $name = $route->getAction('bduhub_module');
         if (is_string($name)) {
             return $this->manifests->installedModule($name);
         }

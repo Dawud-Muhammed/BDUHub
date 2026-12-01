@@ -91,7 +91,7 @@ final class DepartmentFactory extends Factory
                 'Department Office',
             ]),
             'phone' => $this->faker->phoneNumber(),
-            'email' => mb_strtolower($selected['code'].$uniqueId).'@university.edu',
+            'email' => mb_strtolower($selected['code'].$uniqueId).'@bduhub.test',
             'is_active' => true,
             'metadata' => [
                 'faculty_count' => $this->faker->numberBetween(5, 25),
@@ -142,7 +142,7 @@ final class DepartmentFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'name' => $name,
             'code' => mb_strtoupper($code),
-            'email' => mb_strtolower($code).'@university.edu',
+            'email' => mb_strtolower($code).'@bduhub.test',
         ]);
     }
 }

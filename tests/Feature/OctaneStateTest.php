@@ -103,7 +103,7 @@ it('registers DisconnectSqliteConnections for Octane worker lifecycle events', f
 });
 
 it('disconnects file-backed SQLite connections across Octane events and recovers after file replacement', function (): void {
-    $path = sys_get_temp_dir().'/koakademy_octane_'.Str::random(16).'.sqlite';
+    $path = sys_get_temp_dir().'/bduhub_octane_'.Str::random(16).'.sqlite';
     $connectionName = 'sqlite_octane_file_test';
 
     $initialPdo = new PDO('sqlite:'.$path);
@@ -197,7 +197,7 @@ it('leaves non-SQLite database connections untouched', function (): void {
     config([
         "database.connections.{$connectionName}" => [
             'driver' => 'pgsql',
-            'database' => 'koakademy',
+            'database' => 'bduhub',
         ],
     ]);
 

@@ -79,7 +79,7 @@ final class GetStudentFinancialSummaryTool extends Tool
     public function schema(JsonSchema $schema): array
     {
         return [
-            'student' => $schema->string()->max(120)->description('Student number, full name, or email (e.g. "2024-0012", "Maria Santos").'),
+            'student' => $schema->string()->max(120)->description('Student number, full name, or email (e.g. "2024-0012", "Hana Alemu").'),
             'student_id' => $schema->string()->description('Alias for "student"; accepts the internal student record ID as well.'),
             'school_year' => $schema->string()->max(20)->description('Optional school year filter (e.g. 2026-2027). Omit to return every term on record.'),
             'semester' => $schema->integer()->enum([1, 2])->description('Optional semester filter (1 or 2).'),

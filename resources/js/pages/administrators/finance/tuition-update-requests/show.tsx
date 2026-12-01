@@ -1,3 +1,4 @@
+import { currencyLabel } from "@/lib/currency";
 import { index as tuitionAdjustmentsIndex } from "@/actions/App/Http/Controllers/AdministratorTuitionAdjustmentController";
 import {
     adjustAndResolvePayment,
@@ -392,7 +393,7 @@ export default function TuitionUpdateRequestShow({
                                                     Claimed / Target Payment Amount
                                                 </span>
                                                 <p className="text-base font-bold text-foreground tabular-nums">
-                                                    ₱{request.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                    {currencyLabel()} {request.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                 </p>
                                             </div>
                                         </div>
@@ -424,7 +425,7 @@ export default function TuitionUpdateRequestShow({
                                                         </div>
                                                         {rec.amount !== null && (
                                                             <Badge variant="outline" className="font-mono">
-                                                                ₱{rec.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                                {currencyLabel()} {rec.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                             </Badge>
                                                         )}
                                                     </div>
@@ -471,19 +472,19 @@ export default function TuitionUpdateRequestShow({
                                         <div>
                                             <span className="text-muted-foreground text-xs">Assessed Tuition</span>
                                             <p className="text-foreground mt-0.5 font-semibold tabular-nums text-sm sm:text-base">
-                                                ₱{request.tuition.overall_tuition.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                {currencyLabel()} {request.tuition.overall_tuition.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                         <div>
                                             <span className="text-muted-foreground text-xs">Total Paid</span>
                                             <p className="text-foreground mt-0.5 font-semibold tabular-nums text-sm sm:text-base">
-                                                ₱{(request.tuition.paid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                {currencyLabel()} {(request.tuition.paid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                         <div>
                                             <span className="text-muted-foreground text-xs">Current Balance</span>
                                             <p className="text-foreground mt-0.5 font-semibold tabular-nums text-sm sm:text-base">
-                                                ₱{request.tuition.balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                {currencyLabel()} {request.tuition.balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                             </p>
                                         </div>
                                         <div>
@@ -594,7 +595,7 @@ export default function TuitionUpdateRequestShow({
                                                                                 <SelectContent>
                                                                                     {allAvailableTransactions.map((tx) => (
                                                                                         <SelectItem key={tx.id} value={String(tx.id)}>
-                                                                                            Tx #{tx.transaction_number || tx.id} (OR: {tx.receipt_number || "None"}) — ₱{tx.amount.toLocaleString()}
+                                                                                            Tx #{tx.transaction_number || tx.id} (OR: {tx.receipt_number || "None"}) — {currencyLabel()} {tx.amount.toLocaleString()}
                                                                                         </SelectItem>
                                                                                     ))}
                                                                                 </SelectContent>
@@ -606,14 +607,14 @@ export default function TuitionUpdateRequestShow({
 
                                                                         <div className="flex flex-col gap-1.5">
                                                                             <div className="flex items-center justify-between">
-                                                                                <Label htmlFor="adjust-amount">Corrected Amount (₱)</Label>
+                                                                                <Label htmlFor="adjust-amount">Corrected Amount ({currencyLabel()})</Label>
                                                                                 {request.amount !== null && (
                                                                                     <button
                                                                                         type="button"
                                                                                         onClick={() => adjustForm.setData("amount", String(request.amount))}
                                                                                         className="text-xs text-primary hover:underline"
                                                                                     >
-                                                                                        Use student target (₱{request.amount.toLocaleString()})
+                                                                                        Use student target ({currencyLabel()} {request.amount.toLocaleString()})
                                                                                     </button>
                                                                                 )}
                                                                             </div>
@@ -673,14 +674,14 @@ export default function TuitionUpdateRequestShow({
                                                                                         <SelectContent>
                                                                                             {allAvailableTransactions.map((tx) => (
                                                                                                 <SelectItem key={tx.id} value={String(tx.id)}>
-                                                                                                    #{tx.transaction_number || tx.id} (₱{tx.amount.toLocaleString()})
+                                                                                                    #{tx.transaction_number || tx.id} ({currencyLabel()} {tx.amount.toLocaleString()})
                                                                                                 </SelectItem>
                                                                                             ))}
                                                                                         </SelectContent>
                                                                                     </Select>
                                                                                 </div>
                                                                                 <div className="flex flex-col gap-1">
-                                                                                    <Label className="text-xs">Corrected Amount (₱)</Label>
+                                                                                    <Label className="text-xs">Corrected Amount ({currencyLabel()})</Label>
                                                                                     <Input
                                                                                         type="number"
                                                                                         step="0.01"
@@ -785,7 +786,7 @@ export default function TuitionUpdateRequestShow({
                                                         <div className="grid gap-4 sm:grid-cols-2">
                                                             <div className="flex flex-col gap-1.5">
                                                                 <div className="flex items-center justify-between">
-                                                                    <Label htmlFor="payment-amount">Verified Amount (₱)</Label>
+                                                                    <Label htmlFor="payment-amount">Verified Amount ({currencyLabel()})</Label>
                                                                     {request.tuition && request.tuition.balance > 0 && (
                                                                         <button
                                                                             type="button"
@@ -794,7 +795,7 @@ export default function TuitionUpdateRequestShow({
                                                                             }
                                                                             className="text-xs text-primary hover:underline"
                                                                         >
-                                                                            Use balance (₱{request.tuition.balance.toLocaleString()})
+                                                                            Use balance ({currencyLabel()} {request.tuition.balance.toLocaleString()})
                                                                         </button>
                                                                     )}
                                                                 </div>
@@ -900,7 +901,7 @@ export default function TuitionUpdateRequestShow({
                                                                     <SelectContent>
                                                                         {allAvailableTransactions.map((tx) => (
                                                                             <SelectItem key={tx.id} value={String(tx.id)}>
-                                                                                Tx #{tx.transaction_number || tx.id} (OR: {tx.receipt_number || "None"}) — ₱{tx.amount.toLocaleString()}
+                                                                                Tx #{tx.transaction_number || tx.id} (OR: {tx.receipt_number || "None"}) — {currencyLabel()} {tx.amount.toLocaleString()}
                                                                             </SelectItem>
                                                                         ))}
                                                                     </SelectContent>
@@ -1075,19 +1076,19 @@ export default function TuitionUpdateRequestShow({
                                                 <div>
                                                     <span className="text-muted-foreground">Assessed Tuition:</span>
                                                     <span className="ml-1.5 font-mono font-bold text-foreground">
-                                                        ₱{request.tuition.overall_tuition.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                        {currencyLabel()} {request.tuition.overall_tuition.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                     </span>
                                                 </div>
                                                 <div>
                                                     <span className="text-muted-foreground">Total Paid:</span>
                                                     <span className="ml-1.5 font-mono font-bold text-emerald-600 dark:text-emerald-400">
-                                                        ₱{(request.tuition.paid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                        {currencyLabel()} {(request.tuition.paid ?? 0).toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                     </span>
                                                 </div>
                                                 <div>
                                                     <span className="text-muted-foreground">Balance Due:</span>
                                                     <span className="ml-1.5 font-mono font-bold text-foreground">
-                                                        ₱{request.tuition.balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                        {currencyLabel()} {request.tuition.balance.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                     </span>
                                                 </div>
                                             </div>
@@ -1203,7 +1204,7 @@ export default function TuitionUpdateRequestShow({
                                                         {tx.receipt_number ? `OR #${tx.receipt_number}` : `Tx #${tx.transaction_number || tx.id}`}
                                                     </span>
                                                     <span className="font-mono text-sm font-bold text-foreground tabular-nums">
-                                                        ₱{tx.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
+                                                        {currencyLabel()} {tx.amount.toLocaleString(undefined, { minimumFractionDigits: 2 })}
                                                     </span>
                                                 </div>
                                                 <div className="flex items-center justify-between text-[11px] text-muted-foreground">

@@ -19,8 +19,8 @@ function emailTestNotifiable(): AnonymousNotifiable
 it('falls back to the built-in catalog default when no override is stored', function (): void {
     $renderer = app(EmailTemplateRenderer::class);
 
-    $subject = $renderer->subject('status_update', ['status' => 'Cleared', 'organization_name' => 'KoAkademy']);
-    expect($subject)->toBe('Enrollment Status Update: Cleared | KoAkademy');
+    $subject = $renderer->subject('status_update', ['status' => 'Cleared', 'organization_name' => 'BDUHub']);
+    expect($subject)->toBe('Enrollment Status Update: Cleared | BDUHub');
 
     $intro = $renderer->intro('status_update', ['student_name' => 'Maria Santos']);
     expect($intro)->toBe('Your enrollment application has advanced to the following milestone in our admissions pipeline. Please review your updated status and next steps below.');
@@ -29,11 +29,11 @@ it('falls back to the built-in catalog default when no override is stored', func
 it('prefers a stored override over the built-in default', function (): void {
     $renderer = app(EmailTemplateRenderer::class);
 
-    $subject = $renderer->subject('status_update', ['organization_name' => 'KoAkademy'], [
+    $subject = $renderer->subject('status_update', ['organization_name' => 'BDUHub'], [
         'subject' => 'Custom subject for {{ organization_name }}',
     ]);
 
-    expect($subject)->toBe('Custom subject for KoAkademy')
+    expect($subject)->toBe('Custom subject for BDUHub')
         ->and($renderer->intro('status_update', [], ['custom_body' => 'Totally different body.']))
         ->toBe('Totally different body.');
 });

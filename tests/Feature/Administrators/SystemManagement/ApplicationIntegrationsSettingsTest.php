@@ -37,14 +37,14 @@ it('allows authorized administrators to update runtime integration settings', fu
             'enabled' => false,
             'client_id' => 'custom-google-id-12345.apps.googleusercontent.com',
             'client_secret' => 'custom-google-secret',
-            'redirect_uri' => 'https://koakademy.test/integrations/google/callback',
+            'redirect_uri' => 'https://bduhub.test/integrations/google/callback',
             'auto_sync' => false,
         ],
         'calendar_feed' => [
             'enabled' => true,
             'students_enabled' => false,
             'faculty_enabled' => true,
-            'title_prefix' => 'Custom Academy Timetable',
+            'title_prefix' => 'Custom University Timetable',
             'rrule_weeks' => 16,
         ],
         'microsoft' => [
@@ -52,7 +52,7 @@ it('allows authorized administrators to update runtime integration settings', fu
             'client_id' => 'ms-client-uuid-9876',
             'client_secret' => 'ms-secret-value',
             'tenant_id' => 'custom-tenant-uuid',
-            'redirect_uri' => 'https://koakademy.test/integrations/microsoft/callback',
+            'redirect_uri' => 'https://bduhub.test/integrations/microsoft/callback',
         ],
         'cloud_storage' => [
             'google_drive_enabled' => true,
@@ -85,7 +85,7 @@ it('allows authorized administrators to update runtime integration settings', fu
         ->and($config['google_calendar']['client_id'])->toBe('custom-google-id-12345.apps.googleusercontent.com')
         ->and($config['calendar_feed']['students_enabled'])->toBeFalse()
         ->and($config['calendar_feed']['faculty_enabled'])->toBeTrue()
-        ->and($config['calendar_feed']['title_prefix'])->toBe('Custom Academy Timetable')
+        ->and($config['calendar_feed']['title_prefix'])->toBe('Custom University Timetable')
         ->and($config['calendar_feed']['rrule_weeks'])->toBe(16)
         ->and($config['microsoft']['enabled'])->toBeTrue()
         ->and($config['cloud_storage']['google_drive_enabled'])->toBeTrue();

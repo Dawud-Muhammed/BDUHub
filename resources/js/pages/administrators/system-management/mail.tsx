@@ -11,7 +11,7 @@ import type { SystemManagementPageProps } from "./types";
 export default function SystemManagementMailPage({ user, mail_config, access }: SystemManagementPageProps) {
     const isLogTransport = mail_config.delivery_mode === "log";
     const [copied, setCopied] = useState(false);
-    const commandText = `koakademy configure mail ${isLogTransport ? "smtp" : "log"}`;
+    const commandText = `bduhub configure mail ${isLogTransport ? "smtp" : "log"}`;
 
     const copyCommand = () => {
         navigator.clipboard.writeText(commandText);
@@ -103,7 +103,7 @@ export default function SystemManagementMailPage({ user, mail_config, access }: 
                                         </span>
                                     </div>
                                     <p className="text-xs text-muted-foreground max-w-2xl leading-relaxed">
-                                        To update SMTP credentials or switch between live provider and local log mode, run the official KoAkademy
+                                        To update SMTP credentials or switch between live provider and local log mode, run the official BDUHub
                                         CLI tool directly on the server host:
                                     </p>
                                 </div>

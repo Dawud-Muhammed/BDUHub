@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { resendFinancialDocument, sendInvoice } from "@/actions/App/Http/Controllers/AdministratorFinanceController";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Badge } from "@/components/ui/badge";
@@ -74,14 +75,14 @@ interface Branding {
 
 export default function InvoicesPage({ user, invoices, summary, filters, finance_document_settings }: InvoicesProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
     const [search, setSearch] = useState(filters.search || "");
     const [status, setStatus] = useState(filters.status || "all");
     const [selectedInvoice, setSelectedInvoice] = useState<InvoiceItem | null>(null);
     const invoiceForm = useForm({ recipient: "" });
 
     const formatCurrency = (amount: number) =>
-        new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+        new Intl.NumberFormat("en", {
             style: "currency",
             currency,
         }).format(amount || 0);

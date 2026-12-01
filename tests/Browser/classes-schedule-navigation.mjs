@@ -100,7 +100,7 @@ async function clickText(page, selector, text) {
     await element.click();
 }
 
-test("schedule actions from table, card and menu open the class edit page", { timeout: 120_000 }, async () => {
+test("the ledger opens its schedule studio and card actions open the class edit page", { timeout: 120_000 }, async () => {
     await withPage("", async (page) => {
         const expectScheduleVisit = async () => {
             await page.waitForFunction(() => window.classScheduleVisit === "/administrators/classes/15/edit?step=schedule");
@@ -109,13 +109,17 @@ test("schedule actions from table, card and menu open the class edit page", { ti
             });
         };
 
+        await clickText(page, "button", "Sched");
+        await page.waitForFunction(() => [...document.querySelectorAll("button")].some((button) => button.textContent.trim() === "Schedule & Rooms"));
+        assert.equal(await page.evaluate(() => window.classScheduleVisit), undefined);
+        await page.keyboard.press("Escape");
+        await page.waitForSelector('[role="dialog"]', { hidden: true });
+
+        await page.click('[aria-label="Card view"]');
         await clickText(page, "button", "Schedule");
         await expectScheduleVisit();
         await page.click('[aria-label="Actions for STEM 101 - A"]');
         await clickText(page, '[role="menuitem"]', "Edit schedule");
-        await expectScheduleVisit();
-        await page.click('[aria-label="Card view"]');
-        await clickText(page, "button", "Schedule");
         await expectScheduleVisit();
     });
 });
@@ -136,6 +140,7 @@ test("manage details sheet opens schedule on the edit page", { timeout: 120_000 
 
 test("schedule navigation cancels a pending search", { timeout: 120_000 }, async () => {
     await withPage("", async (page) => {
+        await page.click('[aria-label="Card view"]');
         await page.type("#class-search", "science");
         await clickText(page, "button", "Schedule");
         await new Promise((resolve) => setTimeout(resolve, 500));
@@ -145,16 +150,24 @@ test("schedule navigation cancels a pending search", { timeout: 120_000 }, async
 });
 
 test("schedule deep link starts on teaching and schedule; normal and unknown links start on details", { timeout: 120_000 }, async () => {
-    for (const [query, heading] of [
-        ["?mode=edit&step=schedule", "Teaching & schedule"],
-        ["?mode=edit", "Class details"],
-        ["?mode=edit&step=other", "Class details"],
+    for (const [query, section] of [
+        ["?mode=edit&step=schedule", "composer-schedule"],
+        ["?mode=edit", "composer-details"],
+        ["?mode=edit&step=other", "composer-details"],
     ]) {
         await withPage(query, async (page) => {
-            assert.equal(await page.$eval("form h2", (element) => element.textContent.trim()), heading);
+            await page.waitForFunction((id) => {
+                const bounds = document.getElementById(id)?.getBoundingClientRect();
+                return bounds && bounds.top >= 0 && bounds.top < window.innerHeight;
+            }, {}, section);
         });
     }
 });
+
+async function openRecordSchedule(page) {
+    await clickText(page, '[role="tab"]', "Schedule & History");
+    await clickText(page, '[role="tabpanel"] button', "Edit Schedule");
+}
 
 async function setTime(page, selector, value) {
     await page.$eval(
@@ -176,7 +189,7 @@ async function selectMeeting(page, index) {
 
 test("record edits a recurring pattern, reviews each change and sends only schedule fields", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         assert.equal(await page.evaluate(() => document.activeElement?.textContent), "Update weekly meetings");
         if (process.env.CLASS_SCHEDULE_SCREENSHOT_DIR)
             await page.screenshot({ path: path.join(process.env.CLASS_SCHEDULE_SCREENSHOT_DIR, "class-schedule-desktop.png"), fullPage: true });
@@ -208,7 +221,7 @@ test("record edits a recurring pattern, reviews each change and sends only sched
 
 test("editing one recurring meeting leaves other days unchanged", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await setTime(page, "#start-21", "10:00");
         await setTime(page, "#end-21", "11:00");
         await clickText(page, "button", "Review changes");
@@ -224,7 +237,7 @@ test("editing one recurring meeting leaves other days unchanged", { timeout: 120
 
 test("preview shows an unassigned room after switching online and back", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await page.select("#delivery-21", "online");
         await page.select("#delivery-21", "face_to_face");
         await clickText(page, "button", "Review changes");
@@ -237,7 +250,7 @@ test("record validates overlaps and protects unsaved changes on mobile", { timeo
     await withPage(
         "?mode=show",
         async (page) => {
-            await clickText(page, "button", "Edit schedule");
+            await openRecordSchedule(page);
             if (process.env.CLASS_SCHEDULE_SCREENSHOT_DIR)
                 await page.screenshot({ path: path.join(process.env.CLASS_SCHEDULE_SCREENSHOT_DIR, "class-schedule-mobile.png"), fullPage: true });
             await selectMeeting(page, 1);
@@ -251,6 +264,7 @@ test("record validates overlaps and protects unsaved changes on mobile", { timeo
             await clickText(page, "button", "Cancel");
             await page.waitForSelector('[role="alertdialog"]');
             await clickText(page, '[role="alertdialog"] button', "Keep editing");
+            await page.waitForSelector('[role="alertdialog"]', { hidden: true });
             assert.equal(await page.$eval("#day-22", (input) => input.value), "Monday");
             await clickText(page, "button", "Cancel");
             await clickText(page, '[role="alertdialog"] button', "Discard changes");
@@ -265,7 +279,7 @@ test("record keeps edits and displays server conflict beside affected meeting", 
         await page.evaluate(() => {
             window.classScheduleMockErrors = { "schedules.1": "Room 201 is occupied by CS101 on Wednesday." };
         });
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await selectMeeting(page, 1);
         await setTime(page, "#start-22", "10:00");
         await setTime(page, "#end-22", "11:00");
@@ -284,7 +298,7 @@ test("stale schedule errors survive edits and prevent another stale save", { tim
         await page.evaluate(() => {
             window.classScheduleMockErrors = { schedule_revision: "This schedule changed since you opened it. Reload the class before saving." };
         });
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await selectMeeting(page, 1);
         await setTime(page, "#start-22", "10:00");
         await setTime(page, "#end-22", "11:00");
@@ -306,7 +320,7 @@ test("schedule retry retains the draft revision after newer page props arrive", 
         await page.evaluate(() => {
             window.classScheduleMockErrors = { "schedules.1": "Room already occupied." };
         });
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await selectMeeting(page, 1);
         await setTime(page, "#start-22", "10:00");
         await setTime(page, "#end-22", "11:00");
@@ -327,7 +341,7 @@ test("schedule retry retains the draft revision after newer page props arrive", 
 
 test("timetable drag, resize and draw update the draft with 15-minute snapping", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         const event = (await page.$$('[data-slot="event-calendar-event"]'))[0];
         const bounds = await event.boundingBox();
         const columns = await page.$$('[data-slot="event-calendar-day-column"]');
@@ -369,7 +383,7 @@ test("timetable drag, resize and draw update the draft with 15-minute snapping",
 
 test("drag follows scrolling even when the pointer does not move again", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         const chip = (await page.$$('[data-slot="event-calendar-event"]'))[0];
         const rect = await chip.boundingBox();
         await page.mouse.move(rect.x + rect.width / 2, rect.y + rect.height / 2);
@@ -387,7 +401,7 @@ test("drag follows scrolling even when the pointer does not move again", { timeo
 
 test("second pointer cannot own or commit another meeting's gesture", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await page.evaluate(() => {
             const chips = [...document.querySelectorAll('[data-slot="event-calendar-event"]')];
             const box = (element) => element.getBoundingClientRect();
@@ -519,7 +533,7 @@ test("unmounting one calendar cancels only its active gesture", { timeout: 120_0
 
 test("invalid meetings remain selectable when the timetable cannot render them", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await setTime(page, "#end-21", "07:30");
         await selectMeeting(page, 0);
         await clickText(page, "button", "Edit Monday meeting");
@@ -534,7 +548,7 @@ test("an unselected meeting retains its server conflict while another meeting is
         await page.evaluate(() => {
             window.classScheduleMockErrors = { "schedules.1": "Room 201 conflicts with another class." };
         });
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await setTime(page, "#start-21", "10:00");
         await setTime(page, "#end-21", "11:00");
         await clickText(page, "button", "Review changes");
@@ -558,7 +572,7 @@ test("an unselected meeting retains its server conflict while another meeting is
 
 test("adding and removing an unsaved meeting leaves no pending changes", { timeout: 120_000 }, async () => {
     await withPage("?mode=show", async (page) => {
-        await clickText(page, "button", "Edit schedule");
+        await openRecordSchedule(page);
         await clickText(page, "button", "Add meeting");
         assert.equal(await page.$eval("#day-new-1", (input) => input.value), "Tuesday");
         await page.click('[aria-label="Remove meeting 3"]');
@@ -574,12 +588,12 @@ test("adding and removing an unsaved meeting leaves no pending changes", { timeo
 
 test("edit page changes existing meeting fields without replacing its id", { timeout: 120_000 }, async () => {
     await withPage("?mode=edit&step=schedule", async (page) => {
-        await page.select('[aria-label="Day for meeting 1"]', "Tuesday");
-        await setTime(page, '[aria-label="Start time for meeting 1"]', "10:00");
-        await setTime(page, '[aria-label="End time for meeting 1"]', "11:00");
-        await clickText(page, "button", "Continue to Classroom settings");
-        await clickText(page, "button", "Continue to Review & save");
-        await clickText(page, "button", "Save changes");
+        await page.click('[aria-label="Edit Monday 08:00 block"]');
+        await clickText(page, '[aria-label="Days of week"] button', "Tue");
+        await setTime(page, "#composer-block-start", "10:00");
+        await setTime(page, "#composer-block-end", "11:00");
+        await clickText(page, "button", "Update Block");
+        await clickText(page, "button", "Save Draft");
         const submitted = await page.evaluate(() => window.classSchedulePatch);
         assert.equal(submitted.url, "/administrators/classes/15");
         assert.equal(submitted.data.schedules[0].id, 21);

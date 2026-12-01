@@ -139,11 +139,11 @@ final class EnrollmentRegistrationController extends Controller
             ->values()
             ->all();
 
-        $currencySymbol = app(SiteSettings::class)->getCurrency() === 'PHP' ? '₱' : (app(SiteSettings::class)->getCurrency() === 'USD' ? '$' : app(SiteSettings::class)->getCurrency());
+        $currencySymbol = app(SiteSettings::class)->getCurrencySymbol();
         $schoolName = app(\App\Services\TenantContext::class)->getCurrentSchool()?->name
             ?? School::query()->active()->orderBy('id')->value('name')
             ?? School::query()->orderBy('id')->value('name')
-            ?? 'KoAkademy';
+            ?? 'Bahir Dar University';
 
         $incomeModes = collect(config('income_brackets.modes', []))
             ->map(function (array $modeConfig, string $modeKey) use ($currencySymbol): array {

@@ -1181,11 +1181,7 @@ final class AdministratorStudentManagementController extends Controller
         $siteSettings = app(SiteSettings::class);
         $generatedAt = now()->format('F d, Y h:i A');
         $currencyCode = $siteSettings->getCurrency();
-        $currencySymbol = match ($currencyCode) {
-            'USD' => '$',
-            'EUR' => '€',
-            default => '₱',
-        };
+        $currencySymbol = $siteSettings->getCurrencySymbol();
 
         $viewData = [
             'student' => [
@@ -1202,7 +1198,7 @@ final class AdministratorStudentManagementController extends Controller
                 'school_year' => $schoolYear,
             ],
             'school' => [
-                'name' => $siteSettings->getOrganizationName() ?: ($generalSettings?->school_portal_title ?? $generalSettings?->site_name ?? 'KoAkademy'),
+                'name' => $siteSettings->getOrganizationName() ?: ($generalSettings?->school_portal_title ?? $generalSettings?->site_name ?? 'Bahir Dar University'),
                 'address' => $siteSettings->getOrganizationAddress() ?? '',
                 'logo' => $siteSettings->getLogo(),
                 'favicon' => $siteSettings->getFavicon(),

@@ -128,7 +128,7 @@ final class GeneralSetting extends Model
             return $trashed;
         }
 
-        return self::query()->create($values === [] ? ['site_name' => config('app.name') ?: 'KoAkademy'] : $values);
+        return self::query()->create($values === [] ? ['site_name' => config('app.name') ?: 'BDUHub'] : $values);
     }
 
     public function getSchoolYear(): string

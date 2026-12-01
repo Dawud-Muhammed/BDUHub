@@ -34,7 +34,7 @@
 </head>
 <body>
 @php
-    $formatter = new NumberFormatter($financialDocument['currency'] === 'USD' ? 'en_US' : 'en_PH', NumberFormatter::CURRENCY);
+    $formatter = document_currency_formatter($financialDocument['currency']);
     $currency = fn (float $amount): string => $formatter->formatCurrency($amount, $financialDocument['currency']);
 @endphp
 <main class="document">

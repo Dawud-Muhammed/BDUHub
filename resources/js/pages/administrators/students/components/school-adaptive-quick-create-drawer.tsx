@@ -514,7 +514,7 @@ export function SchoolAdaptiveQuickCreateDrawer({
                                     id="qc-first-name"
                                     value={firstName}
                                     onChange={(e) => setFirstName(e.target.value)}
-                                    placeholder="Juan"
+                                    placeholder="Dawit"
                                     className="h-9 text-xs"
                                     required
                                 />
@@ -528,7 +528,7 @@ export function SchoolAdaptiveQuickCreateDrawer({
                                     id="qc-last-name"
                                     value={lastName}
                                     onChange={(e) => setLastName(e.target.value)}
-                                    placeholder="Dela Cruz"
+                                    placeholder="Tesfaye"
                                     className="h-9 text-xs"
                                     required
                                 />
@@ -647,7 +647,7 @@ export function SchoolAdaptiveQuickCreateDrawer({
                                             type="email"
                                             value={email}
                                             onChange={(e) => setEmail(e.target.value)}
-                                            placeholder="student@school.edu"
+                                            placeholder="student@bduhub.test"
                                             className="h-9 text-xs"
                                             required={emailRequired}
                                         />
@@ -664,7 +664,7 @@ export function SchoolAdaptiveQuickCreateDrawer({
                                             id="qc-phone"
                                             value={phone}
                                             onChange={(e) => setPhone(e.target.value)}
-                                            placeholder="+63 9XX XXX XXXX"
+                                            placeholder="+251 9XX XXX XXX"
                                             className="h-9 text-xs"
                                             required={phoneRequired}
                                         />

@@ -14,19 +14,19 @@ it('performs unattended setup with defaults', function (): void {
 
     $school = School::query()->first();
     expect($school)->not->toBeNull()
-        ->and($school?->name)->toBe('KoAkademy Institution')
-        ->and($school?->code)->toBe('KOA')
-        ->and($school?->country_code)->toBe('US')
+        ->and($school?->name)->toBe('Bahir Dar University')
+        ->and($school?->code)->toBe('BDU')
+        ->and($school?->country_code)->toBe('ET')
         ->and($school?->school_level)->toBe(SchoolLevel::HigherEducation);
 
     $user = User::query()->where('role', UserRole::SuperAdmin)->first();
     expect($user)->not->toBeNull()
-        ->and($user?->email)->toBe('admin@example.com');
+        ->and($user?->email)->toBe('admin@bduhub.test');
 
     $setting = GeneralSetting::query()->first();
     expect($setting)->not->toBeNull()
         ->and($setting?->is_setup)->toBeTrue()
-        ->and($setting?->currency)->toBe('USD');
+        ->and($setting?->currency)->toBe('ETB');
 });
 
 it('performs unattended setup with custom options', function (): void {
@@ -56,7 +56,7 @@ it('does not re-run setup without force when already setup', function (): void {
     GeneralSetting::factory()->create(['is_setup' => true]);
 
     $this->artisan('app:setup --unattended')
-        ->expectsOutputToContain('KoAkademy is already set up')
+        ->expectsOutputToContain('BDUHub is already set up')
         ->assertSuccessful();
 });
 
@@ -66,7 +66,7 @@ it('fails closed for unattended setup in production when no admin password is su
 
     try {
         $this->artisan('app:setup --unattended')
-            ->expectsOutputToContain('Admin password (--admin-password or KOAKADEMY_ADMIN_PASSWORD) is required for unattended setup in production.')
+            ->expectsOutputToContain('Admin password (--admin-password or BDUHUB_ADMIN_PASSWORD) is required for unattended setup in production.')
             ->assertFailed();
 
         expect(User::query()->where('role', UserRole::SuperAdmin)->exists())->toBeFalse();
@@ -75,12 +75,12 @@ it('fails closed for unattended setup in production when no admin password is su
     }
 });
 
-it('accepts KOAKADEMY_ADMIN_PASSWORD from the environment for unattended production setup', function (): void {
+it('accepts BDUHUB_ADMIN_PASSWORD from the environment for unattended production setup', function (): void {
     $previousEnv = app()->environment();
     app()->detectEnvironment(static fn (): string => 'production');
-    $_ENV['KOAKADEMY_ADMIN_PASSWORD'] = 'EnvSuppliedSecret99!';
-    $_SERVER['KOAKADEMY_ADMIN_PASSWORD'] = 'EnvSuppliedSecret99!';
-    putenv('KOAKADEMY_ADMIN_PASSWORD=EnvSuppliedSecret99!');
+    $_ENV['BDUHUB_ADMIN_PASSWORD'] = 'EnvSuppliedSecret99!';
+    $_SERVER['BDUHUB_ADMIN_PASSWORD'] = 'EnvSuppliedSecret99!';
+    putenv('BDUHUB_ADMIN_PASSWORD=EnvSuppliedSecret99!');
 
     try {
         $this->artisan('app:setup', [
@@ -92,8 +92,8 @@ it('accepts KOAKADEMY_ADMIN_PASSWORD from the environment for unattended product
         expect($user)->not->toBeNull()
             ->and($user?->role)->toBe(UserRole::SuperAdmin);
     } finally {
-        unset($_ENV['KOAKADEMY_ADMIN_PASSWORD'], $_SERVER['KOAKADEMY_ADMIN_PASSWORD']);
-        putenv('KOAKADEMY_ADMIN_PASSWORD');
+        unset($_ENV['BDUHUB_ADMIN_PASSWORD'], $_SERVER['BDUHUB_ADMIN_PASSWORD']);
+        putenv('BDUHUB_ADMIN_PASSWORD');
         app()->detectEnvironment(static fn (): string => (string) $previousEnv);
     }
 });

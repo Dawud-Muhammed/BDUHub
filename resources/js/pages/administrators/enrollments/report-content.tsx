@@ -73,12 +73,11 @@ export function ReportContent({ data }: ReportContentProps) {
             <div style={{ textAlign: "center", marginBottom: 15, borderBottom: "2px solid #000", paddingBottom: 10 }}>
                 {school?.logo && <img src={school.logo} alt="School Logo" style={{ height: 50, marginBottom: 4 }} crossOrigin="anonymous" />}
                 <h1 style={{ fontSize: "14pt", fontWeight: "bold", textTransform: "uppercase", letterSpacing: 1, marginBottom: 2 }}>
-                    {school?.name || "KoAkademy"}
+                    {school?.name || "Bahir Dar University"}
                 </h1>
-                <div style={{ fontSize: "8pt", color: "#333", marginBottom: 2 }}>{school?.address || "123 Example Street, Sample City"}</div>
+                {school?.address && <div style={{ fontSize: "8pt", color: "#333", marginBottom: 2 }}>{school.address}</div>}
                 <div style={{ fontSize: "8pt", color: "#333" }}>
-                    Tel: {school?.contact || "444-5389/442-4160"}
-                    {school?.email ? ` | Email: ${school.email}` : ""}
+                    {[school?.contact && `Tel: ${school.contact}`, school?.email && `Email: ${school.email}`].filter(Boolean).join(" | ")}
                 </div>
             </div>
 
@@ -598,7 +597,7 @@ function ChedReportContent({ data }: ReportContentProps) {
                 <h2 style={{ fontSize: "11pt", fontWeight: "bold", margin: "2px 0" }}>{reportTitle}</h2>
                 {reportSubtitle && <div style={{ fontSize: "8pt", color: "#444", marginBottom: 2 }}>{reportSubtitle}</div>}
                 <div style={{ fontSize: "8pt", color: "#444" }}>
-                    Institution: {school?.name || "KoAkademy"}
+                    Institution: {school?.name || "Bahir Dar University"}
                     {periodDetails.length > 0 ? ` | ${periodDetails.join(" | ")}` : ""}
                 </div>
             </div>

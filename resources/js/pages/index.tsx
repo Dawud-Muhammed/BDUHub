@@ -8,7 +8,7 @@ interface Branding {
 
 export default function IndexPage() {
     const { props } = usePage<{ branding?: Branding }>();
-    const appName = props.branding?.appName || "School Portal";
+    const appName = props.branding?.appName || "BDUHub";
 
     return (
         <div className="bg-muted flex min-h-screen items-center justify-center p-6">

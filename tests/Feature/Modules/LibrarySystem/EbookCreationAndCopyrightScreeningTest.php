@@ -313,7 +313,7 @@ it('requires documented permission notes before publishing PDFs flagged with cop
             'downloads_allowed' => false,
             'rights_basis' => 'written_permission',
             'rights_holder' => 'Pearson Education',
-            'rights_notes' => 'Institutional digital campus license #KOA-2026-09 signed by publisher.',
+            'rights_notes' => 'Institutional digital campus license #BDU-2026-09 signed by publisher.',
             'rights_confirmed' => true,
         ])
         ->assertSessionHasNoErrors()

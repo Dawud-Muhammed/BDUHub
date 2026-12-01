@@ -406,7 +406,7 @@ export default function SystemManagementApiPage({
                     <Card>
                         <CardHeader>
                             <CardTitle>Model Context Protocol (MCP)</CardTitle>
-                            <CardDescription>Configure AI agent connectivity to your KoAkademy application data.</CardDescription>
+                            <CardDescription>Configure AI agent connectivity to your BDUHub application data.</CardDescription>
                         </CardHeader>
                         <CardContent className="space-y-6">
                             <div className="bg-muted/50 rounded-2xl border p-4">
@@ -415,7 +415,7 @@ export default function SystemManagementApiPage({
                                     AI clients connect to this URL using HTTP POST and provide an authorized Bearer token.
                                 </p>
                                 <code className="bg-background mt-2 block rounded-lg border p-2 font-mono text-xs break-all">
-                                    {mcp_server_url || `${window.location.origin}/mcp/koakademy`}
+                                    {mcp_server_url || `${window.location.origin}/mcp/bduhub`}
                                 </code>
                             </div>
 

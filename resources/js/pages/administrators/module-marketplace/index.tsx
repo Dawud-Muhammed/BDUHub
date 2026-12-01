@@ -316,7 +316,7 @@ export default function ModuleMarketplacePage({ user, marketplace, enterprise }:
                                 )}
                                 {selectedUpdate.installation_source === "composer" && selectedUpdate.update_command ? (
                                     <div className="space-y-2">
-                                        <p className="text-sm font-medium">Run this in the KoAkademy application repository:</p>
+                                        <p className="text-sm font-medium">Run this in the BDUHub application repository:</p>
                                         <div className="bg-muted flex items-start gap-2 rounded-lg border p-3">
                                             <code className="min-w-0 flex-1 text-xs leading-5 break-all">{selectedUpdate.update_command}</code>
                                             <Button
@@ -335,7 +335,7 @@ export default function ModuleMarketplacePage({ user, marketplace, enterprise }:
                                     <div className="border-border bg-muted/40 space-y-2 rounded-lg border p-4 text-sm leading-6">
                                         <p className="font-medium">This is a source-tree module.</p>
                                         <p>
-                                            Update <code>Modules/{selectedUpdate.name}</code> in the KoAkademy repository, or migrate it to its
+                                            Update <code>Modules/{selectedUpdate.name}</code> in the BDUHub repository, or migrate it to its
                                             standalone Composer package before rebuilding the application image. The catalog release cannot update
                                             source files in a running container.
                                         </p>
@@ -344,7 +344,7 @@ export default function ModuleMarketplacePage({ user, marketplace, enterprise }:
 
                                 <ol className="text-muted-foreground list-decimal space-y-2 pl-5 text-sm leading-6">
                                     <li>Update the source or run the Composer command, then commit the dependency lockfile.</li>
-                                    <li>Build and publish a new KoAkademy image.</li>
+                                    <li>Build and publish a new BDUHub image.</li>
                                     <li>Redeploy every HTTP, queue, and scheduler replica.</li>
                                     <li>
                                         After every replica is healthy, acknowledge the rollout with{" "}

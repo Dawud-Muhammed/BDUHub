@@ -157,7 +157,7 @@ final class StudentEnrollmentCurrentSemesterSeeder extends Seeder
                 }
 
                 // Seed current-semester enrollment: demo student & ~80% are fully 'Enrolled', ~20% exercise workflow queues
-                $isDemoStudent = $student->email === 'john.student@student.koakademy.edu';
+                $isDemoStudent = $student->email === 'dawit.tesfaye@student.bduhub.test';
                 $enrollmentStatus = ($isDemoStudent || $index % 5 !== 4)
                     ? 'Enrolled'
                     : $workflowStatuses[$index % count($workflowStatuses)];

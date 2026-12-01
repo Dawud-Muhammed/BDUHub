@@ -60,7 +60,7 @@ final class CampusKnowledgeSearchTool implements Tool
             'status' => ($unavailableTopics === [] && ($wantsEnrollment || $gradingFacts !== null)) ? 'partial' : 'unavailable',
             'available' => $unavailableTopics === [] && ($wantsEnrollment || $gradingFacts !== null),
             'reason' => 'handbook_corpus_not_configured',
-            'message' => 'No general student handbook, attendance rulebook, or clearance policy corpus is stored in KoAkademy. Only the recorded academic period and configured school grading policy (when present) are returned.',
+            'message' => 'No general student handbook, attendance rulebook, or clearance policy corpus is stored in BDUHub. Only the recorded academic period and configured school grading policy (when present) are returned.',
             'academic_period' => [
                 'school_year' => $schoolYear,
                 'semester' => $semester,

@@ -92,7 +92,7 @@ final class AiDocumentGeneratorService
 
             // Institution Branding Header
             $setting = GeneralSetting::query()->first();
-            $appName = $setting?->site_name ?? 'KoAkademy Education';
+            $appName = $setting?->site_name ?? 'BDUHub';
 
             $pdf->SetFont('Helvetica', 'B', 16);
             $pdf->SetTextColor(30, 41, 59);
@@ -177,7 +177,7 @@ final class AiDocumentGeneratorService
             $pdf->SetY(-18);
             $pdf->SetFont('Helvetica', 'I', 8);
             $pdf->SetTextColor(148, 163, 184);
-            $pdf->Cell(0, 6, $this->sanitize('Generated electronically by KoAkademy AI Intelligence. Official institutional copy.'), 0, 0, 'C');
+            $pdf->Cell(0, 6, $this->sanitize('Generated electronically by BDUHub AI Intelligence. Official institutional copy.'), 0, 0, 'C');
 
             $pdfOutput = $pdf->Output('S');
 

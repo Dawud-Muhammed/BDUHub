@@ -18,6 +18,7 @@ use App\Providers\EnrollmentServiceProvider;
 use App\Rules\PreviousSemesterCleared;
 use App\Services\GeneralSettingsService;
 use App\Services\StudentService;
+use App\Settings\SiteSettings;
 use Exception;
 use Filament\Actions\Action;
 use Filament\Forms\Components\DatePicker;
@@ -1121,7 +1122,7 @@ final class StudentEnrollmentForm
                         TextInput::make('lecture')
                             ->label('Lecture Fee')
                             ->columnSpan(1)
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live()
                             ->numeric()
                             ->afterStateUpdated(
@@ -1138,7 +1139,7 @@ final class StudentEnrollmentForm
                         TextInput::make('laboratory')
                             ->label('Laboratory Fee')
                             ->columnSpan(1)
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live()
                             ->numeric()
                             ->afterStateUpdated(
@@ -1946,7 +1947,7 @@ final class StudentEnrollmentForm
                         ),
                         TextInput::make('total_lectures')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live(onBlur: true)
                             ->default(
                                 fn ($record) => $record &&
@@ -1973,7 +1974,7 @@ final class StudentEnrollmentForm
                             ->label('Total Lecture'),
                         TextInput::make('total_laboratory')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live(onBlur: true)
                             ->default(
                                 fn ($record) => $record &&
@@ -1996,12 +1997,12 @@ final class StudentEnrollmentForm
                             ->label('Total Laboratory'),
                         TextInput::make('Total_Tuition')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live()
                             ->label('Total Tuition'),
                         TextInput::make('miscellaneous')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live(onBlur: true)
                             ->default(function (Get $get, $record) {
                                 // For existing records, use the tuition record value
@@ -2041,7 +2042,7 @@ final class StudentEnrollmentForm
                                         TextInput::make('amount')
                                             ->label('Amount')
                                             ->numeric()
-                                            ->prefix('₱')
+                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                             ->minValue(0)
                                             ->step(0.01)
                                             ->live(onBlur: true)
@@ -2112,7 +2113,7 @@ final class StudentEnrollmentForm
 
                                 $calculatedTotal = $totalTuition + $miscellaneous + $additionalFees;
 
-                                return '₱ '.number_format($calculatedTotal, 2);
+                                return app(SiteSettings::class)->getCurrencySymbol().' '.number_format($calculatedTotal, 2);
                             })
                             ->live()
                             ->columnSpanFull(),
@@ -2121,7 +2122,7 @@ final class StudentEnrollmentForm
                             ->numeric()
                             ->live()
                             ->reactive()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->default(function (Get $get, $record) {
                                 if ($record && $record->studentTuition) {
                                     return $record->studentTuition->overall_tuition;
@@ -2198,7 +2199,7 @@ final class StudentEnrollmentForm
                             ->label('Overall Total'),
                         TextInput::make('downpayment')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->live(onBlur: true)
                             ->minValue(0)
                             ->default(fn (Get $get, $record) => app(EnrollmentFormPricing::class)->configuration(self::pricingState($get), self::enrollmentRecord($record))['default_downpayment'])
@@ -2216,7 +2217,7 @@ final class StudentEnrollmentForm
                             ->numeric()
                             ->readOnly()
                             ->live()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->label('Balance Due'),
                     ]),
 

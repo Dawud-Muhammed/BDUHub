@@ -168,6 +168,7 @@
     <link rel="icon" href="{{ $faviconUrl }}">
     <link rel="apple-touch-icon" href="{{ $appleTouchIconUrl }}">
     <link rel="manifest" href="{{ url('/app.webmanifest') }}">
+    <meta name="currency" content="{{ $siteSettings->getCurrency() }}">
     <meta name="theme-color" content="{{ $themeColor }}">
     <meta name="application-name" content="{{ $resolvedAppName }}">
     <meta name="apple-mobile-web-app-title" content="{{ $resolvedAppName }}">

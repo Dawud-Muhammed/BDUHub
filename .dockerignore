@@ -1,5 +1,5 @@
 # =============================================================================
-# .dockerignore for KoAcademy Multi-Stage Build
+# .dockerignore for BDUHub Multi-Stage Build
 # =============================================================================
 # Optimized for the nginx + PHP-FPM multi-stage build
 # Excludes unnecessary files to speed up builds and reduce image sizes

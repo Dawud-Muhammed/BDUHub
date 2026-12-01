@@ -8,7 +8,7 @@ use App\Http\Requests\StoreCurriculumProgramRequest;
 use App\Http\Requests\StoreCurriculumSubjectRequest;
 use App\Http\Requests\UpdateCurriculumProgramRequest;
 use App\Http\Requests\UpdateCurriculumSubjectRequest;
-use App\Mcp\Servers\KoAkademyServer;
+use App\Mcp\Servers\BDUHubServer;
 use App\Mcp\Tools\ManageStudentTool;
 use App\Models\Course;
 use App\Models\CourseType;
@@ -479,7 +479,7 @@ it('scopes student lookup to authenticated school in ManageStudentTool', functio
 
     app(TenantContext::class)->setCurrentSchool($schoolA);
 
-    $response = KoAkademyServer::actingAs($userA)
+    $response = BDUHubServer::actingAs($userA)
         ->tool(ManageStudentTool::class, [
             'action' => 'get',
             'student_id' => 'STU-SAME-01',

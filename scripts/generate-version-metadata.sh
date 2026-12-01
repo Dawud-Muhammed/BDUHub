@@ -93,12 +93,12 @@ jq --null-input \
         version: $version,
         image: $image,
         commit: $commit,
-        branch: "master",
+        branch: "main",
         timestamp: $timestamp,
         build_url: $build_url,
         release_type: $release_type,
         changelog: {
-            current: ("KoAkademy " + $version + " (" + $channel + ")"),
+            current: ("BDUHub " + $version + " (" + $channel + ")"),
             previous: ""
         },
         metadata: {

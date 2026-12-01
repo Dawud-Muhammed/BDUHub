@@ -1,7 +1,7 @@
 {
-    "name": "koakademy/school-notes-starter",
+    "name": "bduhub/school-notes-starter",
     "version": "0.1.0",
-    "description": "A working community extension starter for Koakademy.",
+    "description": "A working community extension starter for BDUHub.",
     "type": "library",
     "license": "AGPL-3.0-or-later",
     "require": {
@@ -13,13 +13,13 @@
     },
     "autoload": {
         "psr-4": {
-            "Koakademy\\SchoolNotes\\": "app/"
+            "BDUHub\\SchoolNotes\\": "app/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Koakademy\\SchoolNotes\\Providers\\SchoolNotesServiceProvider"
+                "BDUHub\\SchoolNotes\\Providers\\SchoolNotesServiceProvider"
             ]
         }
     }

@@ -6,7 +6,7 @@ use App\Services\SettingsShareService;
 use App\Settings\SiteSettings;
 use Illuminate\Http\Request;
 
-it('uses koakademy defaults when site branding settings are empty', function (): void {
+it('uses bduhub defaults when site branding settings are empty', function (): void {
     $settings = app(SiteSettings::class);
     $settings->name = null;
     $settings->app_name = null;
@@ -14,10 +14,10 @@ it('uses koakademy defaults when site branding settings are empty', function ():
     $settings->organization_name = null;
     $settings->organization_short_name = null;
 
-    expect($settings->getAppName())->toBe('KoAkademy')
-        ->and($settings->getAppShortName())->toBe('KOAK')
-        ->and($settings->getOrganizationName())->toBe('KoAkademy')
-        ->and($settings->getOrganizationShortName())->toBe('KOAK');
+    expect($settings->getAppName())->toBe('BDUHub')
+        ->and($settings->getAppShortName())->toBe('BDUHub')
+        ->and($settings->getOrganizationName())->toBe('Bahir Dar University')
+        ->and($settings->getOrganizationShortName())->toBe('BDU');
 });
 
 it('shares normalized branding values for frontend consumers', function (): void {
@@ -52,40 +52,40 @@ it('detects the configured portal host and ignores legacy portal names on that d
     config(['app.portal_host' => 'localhost']);
 
     $settings = app(SiteSettings::class);
-    $settings->app_name = 'KoAkademy';
-    $settings->portal_name = 'KoAkademy';
+    $settings->app_name = 'BDUHub';
+    $settings->portal_name = 'BDUHub';
 
     $service = app(SettingsShareService::class);
     $portalRequest = Request::create('https://localhost/login');
     $adminRequest = Request::create('https://127.0.0.1/login');
 
     expect($service->isPortalDomain($portalRequest))->toBeTrue()
-        ->and($service->getAppName($portalRequest))->toBe('KoAkademy')
+        ->and($service->getAppName($portalRequest))->toBe('BDUHub')
         ->and($service->isPortalDomain($adminRequest))->toBeFalse()
-        ->and($service->getAppName($adminRequest))->toBe('KoAkademy');
+        ->and($service->getAppName($adminRequest))->toBe('BDUHub');
 });
 
 it('keeps a custom portal name on the portal domain', function (): void {
     config(['app.portal_host' => 'localhost']);
 
     $settings = app(SiteSettings::class);
-    $settings->app_name = 'KoAkademy';
-    $settings->portal_name = 'KoAkademy Faculty Portal';
+    $settings->app_name = 'BDUHub';
+    $settings->portal_name = 'BDUHub Faculty Portal';
 
     $service = app(SettingsShareService::class);
     $portalRequest = Request::create('https://localhost/login');
 
-    expect($service->getAppName($portalRequest))->toBe('KoAkademy Faculty Portal');
+    expect($service->getAppName($portalRequest))->toBe('BDUHub Faculty Portal');
 });
 
 it('resolves relative branding asset paths to storage URLs and preserves absolute URLs', function (): void {
     $defaultDisk = config('filesystems.default');
-    config(["filesystems.disks.{$defaultDisk}.url" => 'https://storage.koakademy.edu.ph']);
+    config(["filesystems.disks.{$defaultDisk}.url" => 'https://storage.bduhub.test']);
 
     $settings = app(SiteSettings::class);
     $settings->logo = 'branding/logo.png';
     $settings->favicon = 'https://cdn.example.com/favicon.png';
 
-    expect($settings->getLogo())->toBe('https://storage.koakademy.edu.ph/branding/logo.png')
+    expect($settings->getLogo())->toBe('https://storage.bduhub.test/branding/logo.png')
         ->and($settings->getFavicon())->toBe('https://cdn.example.com/favicon.png');
 });

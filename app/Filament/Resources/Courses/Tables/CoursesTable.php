@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Courses\Tables;
 
+use App\Settings\SiteSettings;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -66,13 +67,13 @@ final class CoursesTable
                     ->color('primary'),
                 TextColumn::make('lec_per_unit')
                     ->label('Lec / unit')
-                    ->money('PHP')
+                    ->money(app(SiteSettings::class)->getCurrency())
                     ->sortable()
                     ->alignEnd()
                     ->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('lab_per_unit')
                     ->label('Lab / unit')
-                    ->money('PHP')
+                    ->money(app(SiteSettings::class)->getCurrency())
                     ->sortable()
                     ->alignEnd()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -93,7 +94,7 @@ final class CoursesTable
                     ->toggleable(),
                 TextColumn::make('miscelaneous')
                     ->label('Misc. fee')
-                    ->money('PHP')
+                    ->money(app(SiteSettings::class)->getCurrency())
                     ->sortable()
                     ->alignEnd()
                     ->placeholder('—')

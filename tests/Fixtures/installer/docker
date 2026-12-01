@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-: "${KOAKADEMY_INSTALLER_TEST_STATE:?}"
+: "${BDUHUB_INSTALLER_TEST_STATE:?}"
 
-state="$KOAKADEMY_INSTALLER_TEST_STATE"
+state="$BDUHUB_INSTALLER_TEST_STATE"
 mkdir -p "$state/services" "$state/secrets" "$state/configs" "$state/networks"
-if [[ -n "${KOAKADEMY_INSTALLER_TEST_LEGACY_SERVICE:-}" ]]; then
-    : >"$state/services/${KOAKADEMY_INSTALLER_TEST_LEGACY_SERVICE}"
+if [[ -n "${BDUHUB_INSTALLER_TEST_LEGACY_SERVICE:-}" ]]; then
+    : >"$state/services/${BDUHUB_INSTALLER_TEST_LEGACY_SERVICE}"
 fi
 printf '%s\n' "$*" >>"$state/docker.log"
 
@@ -22,10 +22,10 @@ case "$command_name" in
     info)
         case "$*" in
             *'{{.OSType}}'*) printf 'linux\n' ;;
-            *'{{.Architecture}}'*) printf '%s\n' "${KOAKADEMY_INSTALLER_TEST_ARCHITECTURE:-amd64}" ;;
-            *'{{.Swarm.LocalNodeState}}'*) printf '%s\n' "${KOAKADEMY_INSTALLER_TEST_SWARM_STATE:-active}" ;;
-            *'{{.Swarm.ControlAvailable}}'*) printf '%s\n' "${KOAKADEMY_INSTALLER_TEST_SWARM_MANAGER:-true}" ;;
-            *'{{.Swarm.NodeAddr}}'*) printf '%s\n' "${KOAKADEMY_INSTALLER_TEST_NODE_ADDR:-192.0.2.10}" ;;
+            *'{{.Architecture}}'*) printf '%s\n' "${BDUHUB_INSTALLER_TEST_ARCHITECTURE:-amd64}" ;;
+            *'{{.Swarm.LocalNodeState}}'*) printf '%s\n' "${BDUHUB_INSTALLER_TEST_SWARM_STATE:-active}" ;;
+            *'{{.Swarm.ControlAvailable}}'*) printf '%s\n' "${BDUHUB_INSTALLER_TEST_SWARM_MANAGER:-true}" ;;
+            *'{{.Swarm.NodeAddr}}'*) printf '%s\n' "${BDUHUB_INSTALLER_TEST_NODE_ADDR:-192.0.2.10}" ;;
             *'{{.Name}}'*) printf 'installer-test-manager\n' ;;
             *) exit 1 ;;
         esac
@@ -81,23 +81,23 @@ case "$command_name" in
     stack)
         case "${1:-}" in
             deploy)
-                if [[ -n "${KOAKADEMY_INSTALLER_TEST_FAIL_FIRST_STACK:-}" && \
+                if [[ -n "${BDUHUB_INSTALLER_TEST_FAIL_FIRST_STACK:-}" && \
                     ! -f "$state/first-stack-deploy-failed" ]]; then
                     : >"$state/first-stack-deploy-failed"
                     exit 1
                 fi
-                create services koakademy_postgres
-                create services koakademy_redis
-                create services koakademy_gotenberg
-                create services koakademy_caddy
+                create services bduhub_postgres
+                create services bduhub_redis
+                create services bduhub_gotenberg
+                create services bduhub_caddy
                 if [[ "${APP_REPLICAS:-1}" != 0 ]]; then
-                    create services koakademy_app
-                    create services koakademy_scheduler
-                    printf '%s\n' "${KOAKADEMY_IMAGE:-}" >"$state/services/koakademy_app_image"
+                    create services bduhub_app
+                    create services bduhub_scheduler
+                    printf '%s\n' "${BDUHUB_IMAGE:-}" >"$state/services/bduhub_app_image"
                 fi
                 ;;
             rm)
-                rm -f "$state"/services/koakademy_*
+                rm -f "$state"/services/bduhub_*
                 ;;
             *) exit 1 ;;
         esac
@@ -135,7 +135,7 @@ case "$command_name" in
             ps)
                 name="$1"
                 exists services "$name" || exit 1
-                if [[ "$name" == koakademy-migrate-* || "$name" == koakademy-scout-* || "$name" == koakademy-setup-* ]]; then
+                if [[ "$name" == bduhub-migrate-* || "$name" == bduhub-scout-* || "$name" == bduhub-setup-* ]]; then
                     printf 'Complete\n'
                 else
                     printf 'Running\n'
@@ -148,7 +148,7 @@ case "$command_name" in
                     # Like real Swarm, the spec image carries the resolved
                     # digest suffix; the operator must compare digest-free.
                     printf '%s@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n' \
-                        "$(cat "$state/services/koakademy_app_image")"
+                        "$(cat "$state/services/bduhub_app_image")"
                 fi
                 ;;
             *) exit 1 ;;

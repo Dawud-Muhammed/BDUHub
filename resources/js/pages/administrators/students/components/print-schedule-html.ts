@@ -5,6 +5,7 @@ import type { ChecklistHistoryRecord, ChecklistSemesterGroup, ChecklistSubject, 
 export interface GeneratePrintDocumentHtmlOptions {
     student: StudentDetail;
     orgName?: string;
+    orgAddress?: string | null;
     gradingConfig?: Parameters<typeof isPassingGrade>[1];
     printOption: PrintOption;
     now?: Date;
@@ -73,7 +74,8 @@ export function sanitizeColor(color: unknown): string {
 
 export function generatePrintDocumentHtml({
     student,
-    orgName = "KoAkademy",
+    orgName = "Bahir Dar University",
+    orgAddress,
     gradingConfig,
     printOption,
     now = new Date(),
@@ -501,7 +503,7 @@ tfoot td{background:#f0f0f0;font-weight:700}
 <div class="page">
   <div class="header">
     <h1>${escapeHtml(orgName)}</h1>
-    <p>Sample City, Example Province</p>
+    ${orgAddress ? `<p>${escapeHtml(orgAddress)}</p>` : ""}
     <div class="title">Certificate of Enrollment</div>
   </div>
   <div class="info">
@@ -559,7 +561,7 @@ tfoot td{background:#f0f0f0;font-weight:700}
           ? `
   <div class="header">
     <h1>${escapeHtml(orgName)}</h1>
-    <p>Sample City, Example Province</p>
+    ${orgAddress ? `<p>${escapeHtml(orgAddress)}</p>` : ""}
     <div class="title">Class Schedule</div>
   </div>
   <div class="info">
@@ -637,7 +639,7 @@ tfoot td{background:#f0f0f0;font-weight:700}
 <div class="page">
   <div class="header">
     <h1>${escapeHtml(orgName)}</h1>
-    <p>Sample City, Example Province</p>
+    ${orgAddress ? `<p>${escapeHtml(orgAddress)}</p>` : ""}
     <div class="title">${escapeHtml(documentTitle)}</div>
   </div>
   <div class="info">

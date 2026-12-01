@@ -4,7 +4,7 @@ student_id_display, student_email, signup_url, and pdfAttached. This shared temp
 enrollment confirmation emails and assessment resend notifications.
 --}}
 @php
-    $themeColor = $siteSettings['themeColor'] ?? '#0f172a';
+    $themeColor = $siteSettings['themeColor'] ?? '#164B80';
     $organizationName = $siteSettings['organizationName'] ?? config('app.name');
     $surfaceColor = '#ffffff';
     $softSurfaceColor = '#f8fafc';

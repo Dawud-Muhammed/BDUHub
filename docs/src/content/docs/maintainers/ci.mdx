@@ -5,7 +5,7 @@ description: Required pull request validation for application, documentation, an
 
 # CI Pipeline
 
-`.github/workflows/ci.yml` runs for pull requests into `master`, explicit manual dispatches, and reusable calls from Delivery. Delivery passes the selected immutable source commit and requires the full suite before Release Please or container publication. This covers direct pushes, administrator merges, manual release requests, and tag recovery without relying on branch protection alone.
+`.github/workflows/ci.yml` runs for pull requests into `main`, explicit manual dispatches, and reusable calls from Delivery. Delivery passes the selected immutable source commit and requires the full suite before Release Please or container publication. This covers direct pushes, administrator merges, manual release requests, and tag recovery without relying on branch protection alone.
 
 CI is intentionally secret-free and fork-safe. Actions are commit-SHA pinned, checkout credentials are not persisted, permissions are scoped per job, event values are passed to shells through environment variables, and every job has a timeout.
 
@@ -25,12 +25,12 @@ CI is intentionally secret-free and fork-safe. Actions are commit-SHA pinned, ch
 
 Application boot uses SQLite, array cache/session/mail, sync queues, null broadcasting, and disabled optional observability. Pest then uses its isolated SQLite file and test-specific overrides from `phpunit.xml` and `tests/Pest.php`. Composer downloads and both npm lockfiles have separate caches. The application Node runtime matches both production Dockerfiles; documentation retains its own patched Node 22 toolchain.
 
-Delivery owns the multi-architecture container build and registry credentials. CI builds the frontend/SSR bundle for tests; Delivery builds production images only after validation. The frontend build precedes both Pest and extension lifecycle tests because HTTP tests render Vite-backed views. The path-filtered Pages workflow rebuilds the same documentation source, checks generated docs/links, and publishes only from `master`.
+Delivery owns the multi-architecture container build and registry credentials. CI builds the frontend/SSR bundle for tests; Delivery builds production images only after validation. The frontend build precedes both Pest and extension lifecycle tests because HTTP tests render Vite-backed views. The path-filtered Pages workflow rebuilds the same documentation source, checks generated docs/links, and publishes only from `main`.
 
 Standalone module registry validation runs in the separate
-[KoAkademy module registry](https://github.com/yukazakiri/koakademy-modules)
+[upstream module registry](https://github.com/yukazakiri/koakademy-modules)
 repository. Its CI checks `registry.json` and `packages.json` consistency on
-pull requests, while pushes to `master` additionally verify the Ed25519
+pull requests, while pushes to `main` additionally verify the Ed25519
 signature. The Pages workflow repeats both checks before publishing. Registry
 contributors never need access to the private signing key.
 
@@ -57,18 +57,18 @@ php artisan test --parallel --compact
 npm run docs:check
 npm --prefix docs ci
 npm --prefix docs run build
-KOAKADEMY_ENV_FILE=.env.production.example \
+BDUHUB_ENV_FILE=.env.production.example \
   docker compose --env-file .env.production.example -f compose.production.yaml config --quiet
 for script in docker/start-container docker/healthcheck docker/pulse-process \
   docker/nightwatch-process docker/run-scripts.sh docker/docker-scripts/*.sh; do
   sh -n "$script"
 done
-for script in scripts/install.sh scripts/koakademy scripts/check-release-assets.sh \
+for script in scripts/install.sh scripts/bduhub scripts/check-release-assets.sh \
   scripts/generate-version-metadata.sh scripts/audit-production-deps.sh \
   tests/installer-release.sh tests/ci-required.sh; do
   bash -n "$script"
 done
-shellcheck scripts/install.sh scripts/koakademy scripts/koakademy-app-entrypoint.sh \
+shellcheck scripts/install.sh scripts/bduhub scripts/bduhub-app-entrypoint.sh \
   scripts/check-release-assets.sh scripts/generate-version-metadata.sh \
   scripts/audit-production-deps.sh tests/installer-release.sh tests/ci-required.sh \
   tests/Fixtures/installer/docker tests/Fixtures/installer/curl tests/Fixtures/installer/ss
@@ -98,6 +98,6 @@ php artisan test --compact --filter="shows the setup screen"
 - **PR titles:** the metadata-only `pull_request_target` workflow may read the title, description, labels, and changed-file names to infer a Conventional Commit type and scope. It never checks out or executes contributor code. Maintainers should review the inferred title because it controls release notes and SemVer.
 - **Release ordering:** Delivery reruns the full suite on the exact source commit before maintaining Release Please or publishing edge/stable images. Builds, replication, and promotion all depend on this gate.
 - **Production approval:** stable finalization uses the `production` environment; edge finalization uses `container-publishing`. Configure required reviewers and protected-branch restrictions on `production` in GitHub. Delivery verifies those rules before stable publication and fails closed if they are absent or unreadable.
-- **Repository setup:** require `CI / required` for `master`, require PR reviews, and review administrator bypass policy in GitHub. These settings are not controlled by workflow YAML.
+- **Repository setup:** require `CI / required` for `main`, require PR reviews, and review administrator bypass policy in GitHub. These settings are not controlled by workflow YAML.
 - **Existing quality debt:** repository-wide ESLint/Prettier, PHPStan, and strict Composer validation are not introduced as new blocking checks here. Production npm audit is blocking at high/critical severity; resolve unrelated lint/static-analysis debt before adding those gates.
 - **Docker runtime audit:** `scripts/audit-production-deps.sh` audits the same `--omit=dev --omit=optional` dependency tree shipped by the production Dockerfiles. It retries registry failures and fails closed for high or critical findings. This does not cover build-time or optional dependencies, or installations that retain them. `picomatch` remains vulnerable to [CVE-2026-112366](https://github.com/advisories/GHSA-fc5q-39xc-vjpf) during builds; no patched version is available. Do not pass untrusted glob patterns to build tooling, and upgrade once a fix is released.

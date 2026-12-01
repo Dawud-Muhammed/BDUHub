@@ -12,6 +12,7 @@ use App\Models\Student;
 use App\Services\EnrollmentBillingService;
 use App\Services\StudentIdUpdateService;
 use App\Services\TuitionAdjustmentRecalculationService;
+use App\Settings\SiteSettings;
 use Exception;
 use Filament\Actions\Action;
 use Filament\Actions\ActionGroup;
@@ -445,7 +446,7 @@ final class ViewStudent extends ViewRecord
                                 TextInput::make('total_lectures')
                                     ->label('Lecture Fees')
                                     ->numeric()
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->default(0)
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function ($state, $set, $get): void {
@@ -454,7 +455,7 @@ final class ViewStudent extends ViewRecord
                                 TextInput::make('total_laboratory')
                                     ->label('Laboratory Fees')
                                     ->numeric()
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->default(0)
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function ($state, $set, $get): void {
@@ -463,7 +464,7 @@ final class ViewStudent extends ViewRecord
                                 TextInput::make('total_miscelaneous_fees')
                                     ->label('Miscellaneous Fees')
                                     ->numeric()
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->default(3500)
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function ($state, $set, $get): void {
@@ -476,7 +477,7 @@ final class ViewStudent extends ViewRecord
                                 TextInput::make('downpayment')
                                     ->label('Downpayment')
                                     ->numeric()
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->default(0)
                                     ->live(onBlur: true)
                                     ->afterStateUpdated(function ($state, $set, $get): void {
@@ -497,17 +498,17 @@ final class ViewStudent extends ViewRecord
                             ->schema([
                                 TextInput::make('total_tuition')
                                     ->label('Total Tuition (Lectures + Laboratory)')
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->disabled()
                                     ->dehydrated(false),
                                 TextInput::make('overall_tuition')
                                     ->label('Overall Tuition (Including Misc Fees)')
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->disabled()
                                     ->dehydrated(false),
                                 TextInput::make('total_balance')
                                     ->label('Total Balance')
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->disabled()
                                     ->dehydrated(false),
                             ])->columns(3),

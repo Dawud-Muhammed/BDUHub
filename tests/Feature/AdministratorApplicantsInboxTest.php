@@ -127,7 +127,7 @@ it('filters applicants by stage, program, student type, scholarship and search t
     ], [
         'first_name' => 'Juan',
         'last_name' => 'Delacruz',
-        'email' => 'juan.delacruz@koakademy.test',
+        'email' => 'juan.delacruz@bduhub.test',
         'course_id' => $course->id,
         'student_type' => 'shs',
         'scholarship_type' => 'tes',
@@ -136,7 +136,7 @@ it('filters applicants by stage, program, student type, scholarship and search t
     makeApplicant([], [
         'first_name' => 'Maria',
         'last_name' => 'Santos',
-        'email' => 'maria.santos@koakademy.test',
+        'email' => 'maria.santos@bduhub.test',
         'course_id' => $otherCourse->id,
     ]);
 

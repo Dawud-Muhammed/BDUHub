@@ -5,9 +5,7 @@ description: Comprehensive overview of the enrollment pipeline, automated eligib
 
 # Enrollment Management & Policy Engine
 
-Koakademy replaces rigid, hardcoded enrollment rules with **Enrollment Blueprints**—a declarative, visual policy compiler that gives institutions complete flexibility over admission windows, academic eligibility, fee structures, and approval workflows.
-
-![Enrollment Management and Blueprint Studio](../../../assets/screenshots/enrollments.png)
+BDUHub replaces rigid, hardcoded enrollment rules with **Enrollment Blueprints**—a declarative, visual policy compiler that gives institutions complete flexibility over admission windows, academic eligibility, fee structures, and approval workflows.
 
 ---
 
@@ -37,7 +35,7 @@ Koakademy replaces rigid, hardcoded enrollment rules with **Enrollment Blueprint
 
 ## Automated Eligibility & Prerequisite Engine
 
-During enrollment, Koakademy's rule engine evaluates every student journey against active policy criteria in real time:
+During enrollment, BDUHub's rule engine evaluates every student journey against active policy criteria in real time:
 
 - **Academic Standing Verification:** Evaluates cumulative GWA against program retention policies. Students on academic probation are automatically redirected to academic advising before subject registration.
 - **Automated Prerequisite Checks:** Prevents subject selection if the required prerequisite course has not received a passing grade in the student's historical transcript.
@@ -62,7 +60,7 @@ Total Assessment = (Lecture Units × Rate_lec) + (Lab Units × Rate_lab) + Asses
 
 ## Acyclic Approval Timelines
 
-Koakademy guarantees that enrollment workflows are strictly acyclic—preventing infinite approval loops or deadlock states:
+BDUHub guarantees that enrollment workflows are strictly acyclic—preventing infinite approval loops or deadlock states:
 
 ```
 ┌─────────────────┐
@@ -103,7 +101,7 @@ Koakademy guarantees that enrollment workflows are strictly acyclic—preventing
 
 ## Rollout States & Snapshot Safety
 
-To protect operational integrity during active semesters, Koakademy enforces an immutable versioning contract:
+To protect operational integrity during active semesters, BDUHub enforces an immutable versioning contract:
 
 - **Policy Snapshots (`EnrollmentPolicySnapshot`):** When a student completes enrollment, their assessment and subject line-up are pinned to a permanent snapshot.
 - **Non-Destructive Adjustments:** Adjusting tuition rates or curriculum rules mid-semester generates a new policy version for future terms without mutating existing enrolled students' historical financial obligations.

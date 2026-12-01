@@ -46,7 +46,7 @@ export default function SystemManagementIntegrationsPage({
             enabled: Boolean(application_integrations?.calendar_feed?.enabled ?? true),
             students_enabled: Boolean(application_integrations?.calendar_feed?.students_enabled ?? true),
             faculty_enabled: Boolean(application_integrations?.calendar_feed?.faculty_enabled ?? true),
-            title_prefix: application_integrations?.calendar_feed?.title_prefix || "KoAkademy",
+            title_prefix: application_integrations?.calendar_feed?.title_prefix || "BDUHub",
             rrule_weeks: application_integrations?.calendar_feed?.rrule_weeks || 18,
         },
         microsoft: {
@@ -325,7 +325,7 @@ export default function SystemManagementIntegrationsPage({
                                         <div className="space-y-1.5">
                                             <Label className="text-xs font-medium">Calendar Display Name Prefix</Label>
                                             <Input
-                                                placeholder="e.g. KoAkademy or My University"
+                                                placeholder="e.g. BDUHub or My University"
                                                 value={integrationsForm.data.calendar_feed.title_prefix || ""}
                                                 onChange={(e) =>
                                                     integrationsForm.setData("calendar_feed", {

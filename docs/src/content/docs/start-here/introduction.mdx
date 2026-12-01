@@ -1,13 +1,13 @@
 ---
 title: Introduction
-description: What KoAkademy is, the stack it runs on, and where to go next.
+description: What BDUHub is, the stack it runs on, and where to go next.
 ---
 
 import { Card, CardGrid } from "@astrojs/starlight/components";
 
-# KoAkademy Platform Documentation
+# BDUHub Platform Documentation
 
-KoAkademy is an open-source, self-hosted school administration and learning management platform. It gives educational institutions complete ownership of student records, grades, enrollment workflows, and academic data without vendor lock-in or recurring per-seat fees.
+BDUHub is the self-hosted management platform for Bahir Dar University. The registrar, colleges, departments, instructors, and students use it to manage enrollment, academic records, schedules, and tuition.
 
 <CardGrid stagger>
     <Card title="Understand the Architecture" icon="open-book">
@@ -28,8 +28,8 @@ KoAkademy is an open-source, self-hosted school administration and learning mana
 
 - **Are you a new contributor?** Head to the [Contributing Guide](../start-here/contributing/) to set up your environment, learn about our testing requirements, and see sample code. Check the [Architecture Overview](../start-here/architecture/) for an overview of data boundaries.
 - **Are you building a feature or extension?** Explore the [Frontend Guide](../system/frontend/), [Auth & Authorization](../system/auth-authorization/), [Modules & Feature Flags](../system/modules-flags/), and [Enrollment Policy Extensions](../development/enrollment-policy-extensions/).
-- **Are you deploying KoAkademy?** Read the [Installation Guide](../self-hosting/installation/), followed by [Configuration](../self-hosting/configuration/) and [Deployment & Backups](../self-hosting/deployment/).
-- **Are you operating a school?** The [User Guide](../user-guide/introduction/) covers daily administrative and faculty routines, while [Enrollment Blueprints](../enrollment-policies/overview/) explains no-code policy configuration.
+- **Are you deploying BDUHub?** Read the [Installation Guide](../self-hosting/installation/), followed by [Configuration](../self-hosting/configuration/) and [Deployment & Backups](../self-hosting/deployment/).
+- **Are you administering the university?** The [User Guide](../user-guide/introduction/) covers daily administrative and faculty routines, while [Enrollment Blueprints](../enrollment-policies/overview/) explains no-code policy configuration.
 
 ## Technology Stack
 
@@ -48,6 +48,6 @@ KoAkademy is an open-source, self-hosted school administration and learning mana
 
 ## Open Source & Licensing
 
-KoAkademy is licensed under **[GNU AGPL-3.0-or-later](https://github.com/yukazakiri/koakademy/blob/master/LICENSE.md)**. Commercial restrictions, artificial telemetry, or hidden paywalls are not included. All institutional data remains strictly on your chosen infrastructure.
+BDUHub is licensed under **[GNU AGPL-3.0-or-later](https://github.com/Dawud-Muhammed/BDUHub/blob/main/LICENSE.md)**. Commercial restrictions, artificial telemetry, or hidden paywalls are not included. All institutional data remains strictly on your chosen infrastructure.
 
 A stock installation makes **no outbound analytics or error-reporting calls**. Analytics providers are opt-in per instance from System Management → Analytics, and Sentry, Nightwatch, and SimpleStats are all disabled by default — each needs an explicit environment variable or setting to activate. See [Admin Portal](/user-guide/admin-portal#analytics-providers) for the provider list.

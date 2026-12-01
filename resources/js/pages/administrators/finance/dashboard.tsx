@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Area, AreaChart, Bar, BarChart, BarXAxis, ChartTooltip, Gauge, Grid, XAxis, chartCssVars } from "@/components/charts";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/reui/alert";
@@ -297,10 +298,10 @@ export default function FinanceDashboard({
     current_period,
 }: FinanceDashboardProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
 
     const formatCurrency = (amount: number) =>
-        new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+        new Intl.NumberFormat("en", {
             style: "currency",
             currency,
             maximumFractionDigits: 2,

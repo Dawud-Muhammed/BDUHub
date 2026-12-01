@@ -58,4 +58,4 @@ docker/traefik/certs/*
 docker/traefik/dynamic/tls.yml
 public/css/filament/**
 public/js/filament/**
-koakademy_admin_testing
+bduhub_admin_testing

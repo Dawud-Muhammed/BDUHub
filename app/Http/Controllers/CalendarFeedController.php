@@ -36,7 +36,7 @@ final class CalendarFeedController extends Controller
 
         return response($icsContent, 200, [
             'Content-Type' => 'text/calendar; charset=utf-8',
-            'Content-Disposition' => 'inline; filename="koakademy-schedule.ics"',
+            'Content-Disposition' => 'inline; filename="bduhub-schedule.ics"',
             'Cache-Control' => 'no-cache, no-store, must-revalidate',
             'Pragma' => 'no-cache',
             'Expires' => '0',
@@ -59,7 +59,7 @@ final class CalendarFeedController extends Controller
 
         return response($icsContent, 200, [
             'Content-Type' => 'text/calendar; charset=utf-8',
-            'Content-Disposition' => 'attachment; filename="koakademy-schedule.ics"',
+            'Content-Disposition' => 'attachment; filename="bduhub-schedule.ics"',
         ]);
     }
 }

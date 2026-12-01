@@ -288,8 +288,6 @@ final class StudentTuition extends Model
 
     private function getCurrencySymbol(): string
     {
-        $currency = app(\App\Settings\SiteSettings::class)->getCurrency();
-
-        return $currency === 'USD' ? '$' : '₱';
+        return app(\App\Settings\SiteSettings::class)->getCurrencySymbol();
     }
 }

@@ -242,7 +242,7 @@ export default function McpServersSection({ servers, canUpdate }: { servers: Mcp
 
                 {servers.length === 0 && editingId === null && (
                     <p className="text-sm text-muted-foreground">
-                        No external MCP servers are configured. The assistants currently use only KoAkademy's own tools.
+                        No external MCP servers are configured. The assistants currently use only BDUHub's own tools.
                     </p>
                 )}
 

@@ -1,10 +1,10 @@
 ---
 title: Installation
-description: Install KoAkademy with the supported production topology.
+description: Install BDUHub with the supported production topology.
 ---
 
 
-KoAkademy runs as a self-managed Linux service with flexible deployment targets.
+BDUHub runs as a self-managed Linux service with flexible deployment targets.
 
 ## Deployment Options Matrix
 
@@ -21,7 +21,7 @@ Choose the self-hosting method that best aligns with your infrastructure:
 | **Red Hat OpenShift** | Tier 2 (Manifest-Validated Reference) | Enterprise OCP / OKD / ROSA | OpenShift Route (TLS) | Native Multi-node | [OpenShift Guide](./openshift/) |
 | **Standalone VPS (No Docker)** | Tier 2 (Reference Runbook) | Native systemd / PHP 8.5 host | External Caddy / Nginx | Single host | [Bare VPS Runbook](#standalone-vps-deployment-without-docker) |
 
-KoAkademy is beta software. Use staging first, review release notes, and keep a tested recovery path for institutional data.
+BDUHub is beta software. Use staging first, review release notes, and keep a tested recovery path for institutional data.
 
 ## Prerequisites
 
@@ -35,17 +35,17 @@ Docker does not need to be preinstalled. The installer uses Docker's official in
 
 ## Quickstart (One-line Installer)
 
-The fastest and officially supported production path is the automated one-line installer from the latest verified GitHub Release:
+The installer requires a BDUHub GitHub release with the matching container image and release assets. For an unpublished checkout, use the [native development guide](/BDUHub/start-here/development/). Once the maintainers publish a release, the installer URL is:
 
 ```sh
-curl -fsSL https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/install.sh | bash
 ```
 
 For non-interactive automation (e.g. cloud-init or CI), pass the target domain directly:
 
 ```sh
-curl -fsSL https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh \
-  | env KOAKADEMY_DOMAIN=school.example.com bash
+curl -fsSL https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/install.sh \
+  | env BDUHUB_DOMAIN=school.example.com bash
 ```
 
 ### What `install.sh` Does Under the Hood
@@ -55,25 +55,25 @@ The installer bootstrap executes with zero unnecessary assumptions and performs:
 1. **Host Verification**: Validates a supported Linux host (`amd64` / `arm64`). Installs Docker Engine automatically via Docker's official script if missing.
 2. **Docker Swarm Setup**: Initializes or preserves an active single-node Docker Swarm manager.
 3. **Secret Generation**: Securely generates cryptographic Docker Secrets for `APP_KEY`, PostgreSQL credentials, and Redis passwords.
-4. **Private Overlay Network**: Creates an isolated `koakademy_private` Swarm overlay network.
+4. **Private Overlay Network**: Creates an isolated `bduhub_private` Swarm overlay network.
 5. **Caddy Edge Proxy**: Starts Caddy on ports 80 and 443 with automatic TLS/HTTPS certificates.
 6. **Isolated Services**: Spawns FrankenPHP (Laravel Octane on port 8000), PostgreSQL 18, Redis 8, and Gotenberg 8 (PDF rendering) on the private overlay network.
 7. **Database Migrations**: Automatically runs database migrations before routing live traffic.
-8. **CLI Installation**: Installs the `koakademy` management CLI to `/usr/local/bin/koakademy` (or `/opt/koakademy/koakademy`).
+8. **CLI Installation**: Installs the `bduhub` management CLI to `/usr/local/bin/bduhub` (or `/opt/bduhub/bduhub`).
 9. **User Permissions**: Configures the invoking user into the `docker` group for rootless Docker commands.
 
 Once complete, open `https://school.example.com/setup` to finish the web setup wizard and register your school's initial super administrator.
 
 ---
 
-## Operating KoAkademy via CLI
+## Operating BDUHub via CLI
 
-The installer provisions the `koakademy` CLI binary for day-two operations, updates, backups, rollbacks, and service configuration.
+The installer provisions the `bduhub` CLI binary for day-two operations, updates, backups, rollbacks, and service configuration.
 
 ### CLI Syntax & Command Overview
 
 ```sh
-koakademy <command> [subcommand] [flags]
+bduhub <command> [subcommand] [flags]
 ```
 
 ### Core CLI Commands
@@ -83,22 +83,22 @@ koakademy <command> [subcommand] [flags]
 Inspect running containers, image versions, replica counts, and Swarm health:
 
 ```sh
-koakademy status
+bduhub status
 ```
 
 #### 2. Upgrades & Release Updates
 
-Update to the latest stable release. This command automatically takes a PostgreSQL snapshot under `/opt/koakademy/backups/`, updates the immutable image digest, runs database migrations, and performs a zero-downtime rolling restart:
+Update to the latest stable release. This command automatically takes a PostgreSQL snapshot under `/opt/bduhub/backups/`, updates the immutable image digest, runs database migrations, and performs a zero-downtime rolling restart:
 
 ```sh
 # Update to latest stable release
-koakademy update
+bduhub update
 
 # Explicitly pin a specific release version
-koakademy update --release v1.2.0
+bduhub update --release v1.2.0
 
-# Switch/Update to the edge channel (master branch)
-koakademy update --edge
+# Switch/Update to the edge channel (main branch)
+bduhub update --edge
 ```
 
 #### 3. Image Rollback
@@ -106,11 +106,11 @@ koakademy update --edge
 If a newly deployed image experiences issues, rollback to the previous container image:
 
 ```sh
-koakademy rollback
+bduhub rollback
 ```
 
 :::caution[Database Migrations]
-`koakademy rollback` rolls back the application container image only. It never rolls back database schema migrations automatically. If schema changes are breaking, restore the database backup taken during the update step from `/opt/koakademy/backups/`.
+`bduhub rollback` rolls back the application container image only. It never rolls back database schema migrations automatically. If schema changes are breaking, restore the database backup taken during the update step from `/opt/bduhub/backups/`.
 :::
 
 #### 4. Configure Object Storage (S3 / Cloudflare R2)
@@ -119,16 +119,16 @@ Configure durable object storage for uploads, institutional branding, and studen
 
 ```sh
 # Cloudflare R2
-koakademy configure storage r2
+bduhub configure storage r2
 
 # Amazon S3 or S3-compatible storage (MinIO, Wasabi, DigitalOcean Spaces)
-koakademy configure storage s3
+bduhub configure storage s3
 
 # Digital Library private bucket
-koakademy configure storage library-r2
+bduhub configure storage library-r2
 
 # Revert to local container volume storage
-koakademy configure storage local
+bduhub configure storage local
 ```
 
 #### 5. Configure Transactional Email (SMTP / Sequenzy)
@@ -137,13 +137,13 @@ Set up outbound transactional notifications, email verification, and password re
 
 ```sh
 # Configure SMTP
-koakademy configure mail smtp
+bduhub configure mail smtp
 
 # Configure Sequenzy transactional provider
-koakademy configure mail sequenzy
+bduhub configure mail sequenzy
 
 # Set mailer to local logs (development/testing)
-koakademy configure mail log
+bduhub configure mail log
 ```
 
 #### 6. Configure Search Engine (Meilisearch)
@@ -152,10 +152,10 @@ Enable or disable Laravel Scout full-text search indexing:
 
 ```sh
 # Enable and connect external Meilisearch instance
-koakademy configure search enable
+bduhub configure search enable
 
 # Disable Scout search (fallback to database search)
-koakademy configure search disable
+bduhub configure search disable
 ```
 
 ---
@@ -165,9 +165,9 @@ koakademy configure search disable
 Running remote privileged code is a trust decision. Download the matching stable release asset to inspect it:
 
 ```sh
-curl -fSLO https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh
+curl -fSLO https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/install.sh
 less install.sh
-env KOAKADEMY_DOMAIN=school.example bash install.sh
+env BDUHUB_DOMAIN=school.example bash install.sh
 ```
 
 Each stable release contains the bootstrap, operator command, Swarm bundle,
@@ -176,17 +176,17 @@ the release assets before changing the host.
 
 ## Existing Swarm installation
 
-The new installer deliberately refuses a host that still has legacy `koakademy-*` services. It makes no changes and points to the [legacy Swarm migration guide](./deployment/#legacy-swarm-migration). Back up PostgreSQL and storage, migrate during a maintenance window, and do not run the two topologies against the same data volumes.
+The new installer deliberately refuses a host that still has legacy `bduhub-*` services. It makes no changes and points to the [legacy Swarm migration guide](./deployment/#legacy-swarm-migration). Back up PostgreSQL and storage, migrate during a maintenance window, and do not run the two topologies against the same data volumes.
 
 ## Manual Docker Compose installation
 
 Compose remains supported for operators who manage their own reverse proxy and environment file. Download the published Compose manifest and production `.env` template directly from the latest GitHub Release (no full source clone required):
 
 ```sh
-mkdir -p /opt/koakademy
-cd /opt/koakademy
-curl -fsSLO https://github.com/yukazakiri/koakademy/releases/latest/download/compose.production.yaml
-curl -fsSL https://github.com/yukazakiri/koakademy/releases/latest/download/default.env.production.example -o .env
+mkdir -p /opt/bduhub
+cd /opt/bduhub
+curl -fsSLO https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/compose.production.yaml
+curl -fsSL https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/default.env.production.example -o .env
 chmod 600 .env
 # Edit .env to set APP_URL, DB_PASSWORD, and REDIS_PASSWORD, then generate APP_KEY:
 docker compose --env-file .env -f compose.production.yaml config --quiet
@@ -201,7 +201,7 @@ Configure HTTPS in front of the Compose loopback port and complete `/setup`. Rev
 
 ## Standalone VPS Deployment (Without Docker)
 
-For operators running on dedicated bare metal, standard Linux VPS, or hardened operating environments that do not run container runtimes, KoAkademy can run directly on the host using **PHP 8.5**, **FrankenPHP**, and **systemd**.
+For operators running on dedicated bare metal, standard Linux VPS, or hardened operating environments that do not run container runtimes, BDUHub can run directly on the host using **PHP 8.5**, **FrankenPHP**, and **systemd**.
 
 ### System Prerequisites
 
@@ -247,10 +247,10 @@ curl -fsSL https://github.com/php/frankenphp/releases/latest/download/frankenphp
 ### 2. Clone & Build Application
 
 ```sh
-sudo mkdir -p /var/www/koakademy
-sudo chown -R $USER:$USER /var/www/koakademy
-git clone https://github.com/yukazakiri/koakademy.git /var/www/koakademy
-cd /var/www/koakademy
+sudo mkdir -p /var/www/bduhub
+sudo chown -R $USER:$USER /var/www/bduhub
+git clone https://github.com/Dawud-Muhammed/BDUHub.git /var/www/bduhub
+cd /var/www/bduhub
 
 # Install production dependencies & build frontend assets
 composer install --no-dev --optimize-autoloader
@@ -275,8 +275,8 @@ APP_URL=https://school.example.com
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
-DB_DATABASE=koakademy
-DB_USERNAME=koakademy
+DB_DATABASE=bduhub
+DB_USERNAME=bduhub
 DB_PASSWORD=YourSecurePassword
 CACHE_STORE=redis
 QUEUE_CONNECTION=redis
@@ -295,24 +295,24 @@ php artisan optimize
 
 ### 4. Install Systemd Services
 
-The repository includes production-oriented unit files in [`deploy/systemd/`](https://github.com/yukazakiri/koakademy/tree/master/deploy/systemd) for the FrankenPHP Octane web server, Horizon queue worker, Inertia SSR server, and per-minute scheduler timer. Install them after building the application:
+The repository includes production-oriented unit files in [`deploy/systemd/`](https://github.com/Dawud-Muhammed/BDUHub/tree/main/deploy/systemd) for the FrankenPHP Octane web server, Horizon queue worker, Inertia SSR server, and per-minute scheduler timer. Install them after building the application:
 
 ```sh
-sudo install -m 0644 deploy/systemd/koakademy-web.service /etc/systemd/system/koakademy-web.service
-sudo install -m 0644 deploy/systemd/koakademy-worker.service /etc/systemd/system/koakademy-worker.service
-sudo install -m 0644 deploy/systemd/koakademy-ssr.service /etc/systemd/system/koakademy-ssr.service
-sudo install -m 0644 deploy/systemd/koakademy-scheduler.service /etc/systemd/system/koakademy-scheduler.service
-sudo install -m 0644 deploy/systemd/koakademy-scheduler.timer /etc/systemd/system/koakademy-scheduler.timer
+sudo install -m 0644 deploy/systemd/bduhub-web.service /etc/systemd/system/bduhub-web.service
+sudo install -m 0644 deploy/systemd/bduhub-worker.service /etc/systemd/system/bduhub-worker.service
+sudo install -m 0644 deploy/systemd/bduhub-ssr.service /etc/systemd/system/bduhub-ssr.service
+sudo install -m 0644 deploy/systemd/bduhub-scheduler.service /etc/systemd/system/bduhub-scheduler.service
+sudo install -m 0644 deploy/systemd/bduhub-scheduler.timer /etc/systemd/system/bduhub-scheduler.timer
 ```
 
-The units expect the application at `/var/www/koakademy`, load `/var/www/koakademy/.env`, run as `www-data`, and protect the rest of the filesystem. The web unit starts Laravel Octane, which renders the FrankenPHP Caddy configuration and applies `OCTANE_WORKERS` and `OCTANE_MAX_REQUESTS` from `.env`. If you use another installation path, update `WorkingDirectory`, `EnvironmentFile`, `ExecStart`, and `ReadWritePaths` in the units before installing them.
+The units expect the application at `/var/www/bduhub`, load `/var/www/bduhub/.env`, run as `www-data`, and protect the rest of the filesystem. The web unit starts Laravel Octane, which renders the FrankenPHP Caddy configuration and applies `OCTANE_WORKERS` and `OCTANE_MAX_REQUESTS` from `.env`. If you use another installation path, update `WorkingDirectory`, `EnvironmentFile`, `ExecStart`, and `ReadWritePaths` in the units before installing them.
 
 Enable and start services:
 
 ```sh
-sudo chown -R www-data:www-data /var/www/koakademy/storage /var/www/koakademy/bootstrap/cache
+sudo chown -R www-data:www-data /var/www/bduhub/storage /var/www/bduhub/bootstrap/cache
 sudo systemctl daemon-reload
-sudo systemctl enable --now koakademy-web.service koakademy-worker.service koakademy-ssr.service koakademy-scheduler.timer
+sudo systemctl enable --now bduhub-web.service bduhub-worker.service bduhub-ssr.service bduhub-scheduler.timer
 ```
 
 Point your reverse proxy (Caddy or Nginx) to `127.0.0.1:8000`.

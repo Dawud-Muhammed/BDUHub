@@ -24,13 +24,13 @@ $_SERVER['APP_BASE_PATH'] = dirname(__DIR__);
 $_ENV['APP_BASE_PATH'] = dirname(__DIR__);
 putenv('APP_BASE_PATH='.dirname(__DIR__));
 
-putenv('APP_CONFIG_CACHE='.sys_get_temp_dir().'/koakademy_testing_config.php');
-$_ENV['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/koakademy_testing_config.php';
-$_SERVER['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/koakademy_testing_config.php';
+putenv('APP_CONFIG_CACHE='.sys_get_temp_dir().'/bduhub_testing_config.php');
+$_ENV['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/bduhub_testing_config.php';
+$_SERVER['APP_CONFIG_CACHE'] = sys_get_temp_dir().'/bduhub_testing_config.php';
 
-putenv('APP_ROUTES_CACHE='.sys_get_temp_dir().'/koakademy_testing_routes.php');
-$_ENV['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/koakademy_testing_routes.php';
-$_SERVER['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/koakademy_testing_routes.php';
+putenv('APP_ROUTES_CACHE='.sys_get_temp_dir().'/bduhub_testing_routes.php');
+$_ENV['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/bduhub_testing_routes.php';
+$_SERVER['APP_ROUTES_CACHE'] = sys_get_temp_dir().'/bduhub_testing_routes.php';
 
 spl_autoload_register(function (string $class): bool {
     $base = getcwd() ?: dirname(__DIR__);

@@ -23,7 +23,11 @@ export function PolicyHelpDrawer({
     onOpenChange: (open: boolean) => void;
     documentationUrl: string;
 }) {
-    const docsUrl = topic?.docsAnchor ? `${documentationUrl.replace(/\/$/, "")}/${topic.docsAnchor.replace(/^\//, "")}/` : documentationUrl;
+    const docsBase = documentationUrl.replace(/\/$/, "");
+    const article = (topic?.docsAnchor || "enrollment-policies/overview").replace(/^\/+|\/+$/g, "");
+    const publishedPath = article.includes("/") ? article : `enrollment-policies/${article}`;
+    const articlePath = docsBase === "/docs/v1" ? publishedPath.split("/").pop() : publishedPath;
+    const docsUrl = `${docsBase}/${articlePath}`;
 
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>

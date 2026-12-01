@@ -5,7 +5,7 @@ description: Bundled and standalone modules, the Pennant feature-flag system, an
 
 # Modules & Feature Flags
 
-KoAkademy provides modular extensibility and runtime configurability through three distinct mechanisms:
+BDUHub provides modular extensibility and runtime configurability through three distinct mechanisms:
 
 1. **Modules (Code level):** Optional domain features with dedicated models, controllers, migrations, and UI.
 2. **Feature Flags (Runtime level):** Class-based toggles powered by **Laravel Pennant** for gradual feature rollouts.
@@ -17,7 +17,7 @@ Modules are managed via `nwidart/laravel-modules` and integrated with Filament t
 
 ### Installed domain extensions
 
-The six community extensions below are installed into `vendor/koakademy/` from
+The six community extensions below are installed into `vendor/bduhub/` from
 their dedicated repositories. Their existing PHP namespaces remain stable.
 EnterpriseReporting currently remains bundled under `Modules/`; paid reporting
 requires a school license and explicit school activation:
@@ -34,12 +34,12 @@ requires a school license and explicit school activation:
 
 Enterprise capabilities use signed school entitlements in addition to module
 status, feature-release policy, and user permissions. See
-[Enterprise Extensions](/koakademy/development/enterprise-extensions/) for
+[Enterprise Extensions](/BDUHub/development/enterprise-extensions/) for
 activation, packaging, and offline license issuance.
 
 ### Standalone Composer Modules
 
-Standalone modules (like the [Forms Module](https://github.com/yukazakiri/koakademy-module-forms)) are published as separate Composer packages on [Packagist](https://packagist.org/). The [KoAkademy Module Registry](https://github.com/yukazakiri/koakademy-modules) publishes the separately reviewed Marketplace catalog.
+Standalone modules (like the [Forms Module](https://github.com/yukazakiri/koakademy-module-forms)) are published as separate Composer packages on [Packagist](https://packagist.org/). The [upstream module registry](https://github.com/yukazakiri/koakademy-modules) publishes the separately reviewed Marketplace catalog.
 
 Installation is performed at the Composer level:
 
@@ -57,7 +57,7 @@ The catalog under **Administrators → Extensions & licenses** displays availabl
 
 ## Feature Flags (Laravel Pennant)
 
-KoAkademy uses class-based feature flags located in `app/Features/Toggles/`. Feature flags are defined in `AppServiceProvider` and mapped in `FeatureToggleRegistry`.
+BDUHub uses class-based feature flags located in `app/Features/Toggles/`. Feature flags are defined in `AppServiceProvider` and mapped in `FeatureToggleRegistry`.
 
 ### Creating a New Feature Flag
 

@@ -1,33 +1,34 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 import type { BadgeProps } from "@/components/reui/badge";
 import type { EnrollmentRow } from "./columns";
 import type { EnrollmentPipeline } from "./types";
 
 export type ReuiBadgeVariant = NonNullable<BadgeProps["variant"]>;
 
-export function formatMoney(value: number | null | undefined, currency: string = "PHP"): string {
+export function formatMoney(value: number | null | undefined, currency: string = campusCurrency()): string {
     if (value === null || value === undefined || Number.isNaN(value)) {
         return "—";
     }
 
-    return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+    return new Intl.NumberFormat("en", {
         style: "currency",
         currency,
         maximumFractionDigits: 2,
     }).format(value);
 }
 
-export function formatCompactMoney(value: number | null | undefined, currency: string = "PHP"): string {
+export function formatCompactMoney(value: number | null | undefined, currency: string = campusCurrency()): string {
     if (value === null || value === undefined || Number.isNaN(value)) {
         return "—";
     }
 
     if (Math.abs(value) >= 1_000_000) {
-        const symbol = currency === "USD" ? "$" : "₱";
+        const symbol = currencyLabel(currency);
         return `${symbol}${(value / 1_000_000).toFixed(1)}M`;
     }
 
     if (Math.abs(value) >= 10_000) {
-        const symbol = currency === "USD" ? "$" : "₱";
+        const symbol = currencyLabel(currency);
         return `${symbol}${(value / 1_000).toFixed(1)}k`;
     }
 

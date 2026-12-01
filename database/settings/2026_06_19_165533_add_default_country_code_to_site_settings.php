@@ -10,7 +10,7 @@ return new class extends SettingsMigration
     public function up(): void
     {
         try {
-            $this->migrator->add('site.default_country_code', '+63');
+            $this->migrator->add('site.default_country_code', '+251');
         } catch (SettingAlreadyExists) {
             // Already present from schema dump or earlier run.
         }

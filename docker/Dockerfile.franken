@@ -1,4 +1,4 @@
-ARG APP_NAME=KoAkademy
+ARG APP_NAME=BDUHub
 ARG APP_ENV=production
 ARG APP_DEBUG=false
 ARG APP_URL=http://localhost
@@ -108,10 +108,10 @@ RUN npm prune --omit=dev --omit=optional
 # it at or above the version octane requires.
 FROM dunglas/frankenphp:1.13.3-php8.5@sha256:73053ec45f0ad33c8e6f71f60ec3a11133899eecc73d7aa577b6d3a1ff5649c2
 
-LABEL maintainer="Yuka <128908897+yukazakiri@users.noreply.github.com>"
-LABEL org.opencontainers.image.title="KoAkademy"
+LABEL maintainer="Dawud-Muhammed"
+LABEL org.opencontainers.image.title="BDUHub"
 LABEL org.opencontainers.image.description="Self-hosted school administration and learning platform"
-LABEL org.opencontainers.image.source=https://github.com/yukazakiri/koakademy
+LABEL org.opencontainers.image.source=https://github.com/Dawud-Muhammed/BDUHub
 LABEL org.opencontainers.image.licenses=AGPL-3.0-or-later
 
 ARG TARGETARCH

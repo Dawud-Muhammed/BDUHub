@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { confirmSpreadsheetImport, index } from "@/actions/App/Http/Controllers/AdministratorTuitionAdjustmentController";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -39,7 +40,7 @@ type Props = {
     can_confirm: boolean;
 };
 
-const money = (value: unknown) => new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(Number(value) || 0);
+const money = (value: unknown) => new Intl.NumberFormat("en", { style: "currency", currency: campusCurrency() }).format(Number(value) || 0);
 
 export default function TuitionAdjustmentSpreadsheetImportPage({ user, import: spreadsheetImport, can_confirm }: Props) {
     const validRows = spreadsheetImport.rows.filter((row) => row.status === "ready");

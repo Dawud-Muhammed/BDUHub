@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Filament\Clusters\SeniorHighSchool\Resources\ShsStudents\Schemas;
 
 use App\Models\ShsStrand;
+use App\Services\StudentConfigurationService;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
@@ -58,7 +59,7 @@ final class ShsStudentForm
                                                 ->maxLength(100),
                                             TextInput::make('nationality')
                                                 ->maxLength(100)
-                                                ->default('Filipino'),
+                                                ->default(fn (): ?string => app(StudentConfigurationService::class)->get()['defaults']['nationality'] ?: null),
                                         ]),
                                     ]),
                             ]),
@@ -71,12 +72,12 @@ final class ShsStudentForm
                                             TextInput::make('email')
                                                 ->email()
                                                 ->maxLength(255)
-                                                ->placeholder('student@email.com'),
+                                                ->placeholder('student@bduhub.test'),
                                             TextInput::make('student_contact')
                                                 ->label('Contact Number')
                                                 ->tel()
                                                 ->maxLength(20)
-                                                ->placeholder('+63 9XX XXX XXXX'),
+                                                ->placeholder('+251 9XX XXX XXX'),
                                             Textarea::make('complete_address')
                                                 ->label('Complete Address')
                                                 ->maxLength(500)

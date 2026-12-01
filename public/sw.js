@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "offline-cache-v2";
+const CACHE_NAME = "bduhub-offline-v3";
 const OFFLINE_URL = "/offline.html";
 
 const filesToCache = [OFFLINE_URL];

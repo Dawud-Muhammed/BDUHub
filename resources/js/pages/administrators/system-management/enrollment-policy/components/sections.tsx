@@ -1238,7 +1238,7 @@ export function PublishSection({
                 </summary>
                 <div className="border-border/40 space-y-3.5 border-t p-4">
                     <p className="text-muted-foreground text-xs leading-relaxed">
-                        JSON is never edited here. Upload a trusted KoAkademy backup, review its plain-language summary, and import it as a separate
+                        JSON is never edited here. Upload a trusted BDUHub backup, review its plain-language summary, and import it as a separate
                         draft.
                     </p>
                     <Input

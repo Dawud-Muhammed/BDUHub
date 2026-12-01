@@ -10,8 +10,8 @@ return new class extends SettingsMigration
     public function up(): void
     {
         $defaults = [
-            'portal_name' => 'KoAkademy',
-            'portal_description' => 'KoAkademy portal - manage your classes, students, and schedules',
+            'portal_name' => 'BDUHub',
+            'portal_description' => 'BDUHub connects students, faculty, and staff at Bahir Dar University.',
             'portal_og_image' => '',
         ];
 

@@ -3,7 +3,7 @@ Expected data: studentName, studentEmail, schoolYear, semester, classChanges, ch
 siteSettings, logoUrl, organizationName, pdfAttached.
 --}}
 @php
-    $themeColor = $siteSettings['themeColor'] ?? '#0f172a';
+    $themeColor = $siteSettings['themeColor'] ?? '#164B80';
     $organizationName = $siteSettings['organizationName'] ?? config('app.name');
     $surfaceColor = '#ffffff';
     $softSurfaceColor = '#f8fafc';

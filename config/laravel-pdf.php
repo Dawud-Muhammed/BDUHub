@@ -7,7 +7,7 @@ use Spatie\LaravelPdf\Jobs\GeneratePdfJob;
 return [
     /*
      * The default driver to use for PDF generation.
-     * KoAkademy's supported self-hosted driver is Gotenberg.
+     * BDUHub's supported self-hosted driver is Gotenberg.
      */
     'driver' => env('LARAVEL_PDF_DRIVER', 'gotenberg'),
 

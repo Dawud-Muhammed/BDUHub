@@ -301,11 +301,11 @@ function formatGrade(value: number | null): string {
 }
 
 const SAMPLE_SCHOOL = {
-    name: "KoAkademy Institute",
+    name: "Bahir Dar University",
     logo: "",
-    contact: "(074) 444-5389",
-    email: "registrar@koakademy.edu",
-    address: "123 Example Street · Sample City",
+    contact: "",
+    email: "registrar@bduhub.test",
+    address: "Bahir Dar, Amhara, Ethiopia",
 };
 
 const SAMPLE_SUBJECTS = [
@@ -319,7 +319,7 @@ function buildSampleStudentDocument(template: TemplateKey, variant: string, sele
     const definition = getTemplateDefinition(template);
     const student = {
         student_number: selectedStudent?.student_id ?? "2024-0017",
-        full_name: selectedStudent?.full_name ?? "Alexandra Santos",
+        full_name: selectedStudent?.full_name ?? "Selam Bekele",
         course_code: selectedStudent?.course_code ?? "BSIT",
         course_title: "Bachelor of Science in Information Technology",
         department: "Information Technology",
@@ -396,7 +396,7 @@ function buildSampleOperationalReport(template: TemplateKey, variant: string): R
                             {
                                 no: 1,
                                 student_id: "2024-0017",
-                                full_name: "Alexandra Santos",
+                                full_name: "Selam Bekele",
                                 course: "BSIT",
                                 year_level: 2,
                                 section: "BSIT 2A",
@@ -469,7 +469,7 @@ function buildSampleOperationalReport(template: TemplateKey, variant: string): R
                 {
                     no: 1,
                     student_id: "2024-0017",
-                    full_name: "Alexandra Santos",
+                    full_name: "Selam Bekele",
                     course: "BSIT",
                     department: "IT",
                     year_level: 2,
@@ -2170,7 +2170,7 @@ function TemplateVariantPreview({ template, variant }: { template: TemplateDefin
                     </div>
                 )}
                 <div className="text-muted-foreground flex items-center justify-between border-t pt-2 text-[8px]">
-                    <span>Alexandra Santos · 2025–2026</span>
+                    <span>Selam Bekele · 2025–2026</span>
                     <span>{isCertificate ? "Certificate" : isRegistration ? "Registration" : isGradeReport ? "Grades" : "Report"}</span>
                 </div>
             </div>

@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Support\Analytics;
 
 /**
- * Single source of truth for every analytics provider Koakademy can inject.
+ * Single source of truth for every analytics provider BDUHub can inject.
  *
  * Adding a provider means adding one entry here. The admin UI renders its
  * fields, the controller derives its validation rules, and the service derives

@@ -54,13 +54,13 @@ before(
                     response.end(JSON.stringify({ errors: { "configuration.subject": ["This preview could not be validated."] } }));
                     return;
                 }
-                const tokens = { student_name: "Santos, Maria", status: "Interview Scheduled" };
+                const tokens = { student_name: "Tesfaye, Selam", status: "Interview Scheduled" };
                 const interpolate = (copy) => copy.replace(/\{\{ ([a-z_]+) \}\}/g, (match, key) => tokens[key] ?? match);
                 const escape = (copy) =>
                     copy.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
                 const subject = interpolate(configuration.subject);
                 const intro = configuration.custom_body || "First paragraph for {{ student_name }}.\n\nSecond paragraph with next steps.";
-                const html = `<!doctype html><html><body><h1>${escape(subject)}</h1><p>Dear Santos, Maria,</p><p>${escape(interpolate(intro)).replaceAll("\n", "<br>")}</p><p>System-rendered sample details</p><script>window.previewScriptRan = true</script></body></html>`;
+                const html = `<!doctype html><html><body><h1>${escape(subject)}</h1><p>Dear Tesfaye, Selam,</p><p>${escape(interpolate(intro)).replaceAll("\n", "<br>")}</p><p>System-rendered sample details</p><script>window.previewScriptRan = true</script></body></html>`;
                 const send = () => {
                     response.end(JSON.stringify({ subject, html }));
                     previewResponses.emit(configuration.subject);
@@ -282,8 +282,8 @@ test("assessment exposes only real editable fields and keeps data and attachment
             assert.equal(await page.$('input[placeholder="/student"]'), null);
             assert.ok(await page.$('[aria-label="System-managed portal action"]'));
             assert.equal(await page.$$eval("[data-email-paragraph]", (elements) => elements.length), 2);
-            assert.match(await page.$eval('[aria-label="Editable email canvas"]', (element) => element.textContent), /Dear Santos, Maria,/);
-            assert.doesNotMatch(await page.$eval('[aria-label="Editable email canvas"]', (element) => element.textContent), /Hello Santos/);
+            assert.match(await page.$eval('[aria-label="Editable email canvas"]', (element) => element.textContent), /Dear Tesfaye, Selam,/);
+            assert.doesNotMatch(await page.$eval('[aria-label="Editable email canvas"]', (element) => element.textContent), /Hello Tesfaye/);
             assert.ok(await page.$("::-p-text(Representative attachment)"));
         },
         { query: "?template=assessment" },

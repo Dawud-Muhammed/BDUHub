@@ -288,7 +288,7 @@ export default function TuitionPaymentSchedulePage({
                                                     className="font-mono text-sm"
                                                 />
                                                 <p className="text-[11px] text-muted-foreground">
-                                                    E.g. 100 rounds amounts to even hundreds (₱1,500.00).
+                                                    E.g. 100 rounds amounts to even hundreds (1,500.00).
                                                 </p>
                                             </div>
 

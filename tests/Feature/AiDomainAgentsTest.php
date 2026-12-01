@@ -417,7 +417,7 @@ it('reports recorded academic period and marks unstored handbook topics as unava
 
 /**
  * Every agent the /administrators/ai page offers must be able to reach the
- * KoAkademy MCP tools.
+ * BDUHub MCP tools.
  *
  * AdminExecutiveAgent bridged MCP tools while registrar_auditor,
  * bursar_finance and campus_support exposed built-in tools only, so 34 of the

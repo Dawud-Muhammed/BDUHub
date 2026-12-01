@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'KoAkademy'),
+    'name' => env('APP_NAME', 'BDUHub'),
 
     /*
     |--------------------------------------------------------------------------
@@ -125,7 +125,7 @@ return [
     |
     */
 
-    'timezone' => env('APP_TIMEZONE', 'UTC'),
+    'timezone' => env('APP_TIMEZONE', 'Africa/Addis_Ababa'),
 
     /*
     |--------------------------------------------------------------------------
@@ -165,7 +165,7 @@ return [
         ),
     ],
 
-    'documentation_url' => env('DOCUMENTATION_URL', 'https://koakademy.github.io/koakademy'),
+    'documentation_url' => env('DOCUMENTATION_URL', '/docs/v1'),
 
     'public_changelog_enabled' => (bool) env('PUBLIC_CHANGELOG_ENABLED', true),
 

@@ -13,7 +13,7 @@ use RuntimeException;
 
 final class ComposerPatchState
 {
-    public const string STATE_RELATIVE_PATH = 'composer/koakademy-applied-patches.json';
+    public const string STATE_RELATIVE_PATH = 'composer/bduhub-applied-patches.json';
 
     /**
      * @return array<string, string>

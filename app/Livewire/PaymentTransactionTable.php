@@ -6,6 +6,7 @@ namespace App\Livewire;
 
 use App\Models\StudentTransaction;
 use App\Models\StudentTuition;
+use App\Settings\SiteSettings;
 use Filament\Actions\Concerns\InteractsWithActions;
 use Filament\Actions\Contracts\HasActions;
 use Filament\Support\Contracts\TranslatableContentDriver;
@@ -47,7 +48,7 @@ final class PaymentTransactionTable extends Component implements HasActions, Has
                     ->searchable(),
                 TextColumn::make('amount')
                     ->label('Amount Paid')
-                    ->money('PHP'),
+                    ->money(app(SiteSettings::class)->getCurrency()),
                 TextColumn::make('status')
                     ->badge()
                     ->color(fn (string $state): string => match ($state) {

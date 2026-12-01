@@ -1,12 +1,12 @@
 name: Delivery
 
 run-name: >-
-  Delivery / ${{ github.event_name == 'workflow_dispatch' && (inputs.tag || inputs.version) || format('master / {0}', github.sha) }}
+  Delivery / ${{ github.event_name == 'workflow_dispatch' && (inputs.tag || inputs.version) || format('main / {0}', github.sha) }}
 
 on:
   push:
     branches:
-      - master
+      - main
   workflow_dispatch:
     inputs:
       tag:
@@ -31,7 +31,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (
         github.event_name == 'push' &&
-        github.ref == 'refs/heads/master' &&
+        github.ref == 'refs/heads/main' &&
         github.event.repository.full_name == github.repository
       )
     runs-on: ubuntu-24.04
@@ -45,7 +45,7 @@ jobs:
       manual_version: ${{ steps.source.outputs.manual_version }}
 
     steps:
-      - name: Accept trusted master push source
+      - name: Accept trusted main push source
         id: automatic
         if: github.event_name == 'push'
         env:
@@ -55,7 +55,7 @@ jobs:
           SOURCE_REPOSITORY: ${{ github.event.repository.full_name }}
           SOURCE_SHA: ${{ github.event.after }}
         run: |
-          [[ "${SOURCE_REF}" == "refs/heads/master" ]]
+          [[ "${SOURCE_REF}" == "refs/heads/main" ]]
           [[ "${SOURCE_REPOSITORY}" == "${EXPECTED_REPOSITORY}" ]]
           [[ "${SOURCE_SHA}" =~ ^[0-9a-f]{40}$ ]]
           [[ "${SOURCE_SHA}" == "${EXPECTED_SHA}" ]]
@@ -70,7 +70,7 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: master
+          ref: main
           fetch-depth: 1
           persist-credentials: false
 
@@ -83,8 +83,8 @@ jobs:
           MANUAL_VERSION: ${{ inputs.version }}
           SOURCE_REF: ${{ github.ref }}
         run: |
-          if [[ "${SOURCE_REF}" != "refs/heads/master" ]]; then
-            printf 'Manual delivery must run from the master branch.\n' >&2
+          if [[ "${SOURCE_REF}" != "refs/heads/main" ]]; then
+            printf 'Manual delivery must run from the main branch.\n' >&2
             exit 1
           fi
 
@@ -122,20 +122,20 @@ jobs:
               exit 1
             fi
 
-            # Verify the tag commit is reachable from the current master branch
-            master_sha="$(git ls-remote "${remote}" refs/heads/master | awk '{print $1}')"
-            if [[ ! "${master_sha}" =~ ^[0-9a-f]{40}$ ]]; then
-              printf 'Unable to resolve the current master commit.\n' >&2
+            # Verify the tag commit is reachable from the current main branch
+            main_sha="$(git ls-remote "${remote}" refs/heads/main | awk '{print $1}')"
+            if [[ ! "${main_sha}" =~ ^[0-9a-f]{40}$ ]]; then
+              printf 'Unable to resolve the current main commit.\n' >&2
               exit 1
             fi
 
-            # Fetch both the tag commit and master with full history to check ancestry
+            # Fetch both the tag commit and main with full history to check ancestry
             git fetch --unshallow "${remote}" 2>/dev/null || true
             git fetch "${remote}" "refs/tags/${RECOVERY_TAG}:refs/tags/${RECOVERY_TAG}" 2>/dev/null || true
-            git fetch "${remote}" refs/heads/master 2>/dev/null || true
+            git fetch "${remote}" refs/heads/main 2>/dev/null || true
             
-            if ! git merge-base --is-ancestor "${source_sha}" "${master_sha}"; then
-              printf 'Recovery tag %s commit must be an ancestor of master.\n' \
+            if ! git merge-base --is-ancestor "${source_sha}" "${main_sha}"; then
+              printf 'Recovery tag %s commit must be an ancestor of main.\n' \
                 "${RECOVERY_TAG}" >&2
               exit 1
             fi
@@ -171,9 +171,9 @@ jobs:
               exit 1
             fi
 
-            source_sha="$(git ls-remote "${remote}" refs/heads/master | awk '{print $1}')"
+            source_sha="$(git ls-remote "${remote}" refs/heads/main | awk '{print $1}')"
             if [[ ! "${source_sha}" =~ ^[0-9a-f]{40}$ ]]; then
-              printf 'Unable to resolve the current master commit.\n' >&2
+              printf 'Unable to resolve the current main commit.\n' >&2
               exit 1
             fi
 
@@ -249,7 +249,7 @@ jobs:
         uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
-          target-branch: master
+          target-branch: main
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
           release-as: ${{ needs.trust.outputs.manual_version }}
@@ -376,6 +376,7 @@ jobs:
       version: ${{ needs.prepare.outputs.version }}
       tag: ${{ needs.prepare.outputs.tag }}
       source_sha: ${{ needs.prepare.outputs.source_sha }}
+      ghcr_image: ${{ steps.image.outputs.name }}
       build_required: ${{ steps.existing.outputs.build_required }}
       build_required_franken: ${{ steps.existing-franken.outputs.build_required }}
       replication_required: ${{ steps.existing.outputs.replication_required }}
@@ -390,6 +391,10 @@ jobs:
           ref: ${{ needs.prepare.outputs.source_sha }}
           fetch-depth: 0
           persist-credentials: false
+
+      - name: Resolve lowercase GHCR image name
+        id: image
+        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "${GITHUB_OUTPUT}"
 
       - name: Validate registry contract
         env:
@@ -439,7 +444,7 @@ jobs:
           SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          ghcr_ref="ghcr.io/${GITHUB_REPOSITORY}:sha-${SOURCE_SHA}"
+          ghcr_ref="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${SOURCE_SHA}"
           dockerhub_ref="${DOCKERHUB_IMAGE}:sha-${SOURCE_SHA}"
 
           remote_digest() {
@@ -466,7 +471,7 @@ jobs:
               "oci://${subject_name}@${subject_digest}" \
               --repo "${GITHUB_REPOSITORY}" \
               --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/delivery.yml" \
-              --source-ref refs/heads/master \
+              --source-ref refs/heads/main \
               --deny-self-hosted-runners
           }
 
@@ -478,7 +483,7 @@ jobs:
             replication_required=true
             digest=
           elif [[ -n "${ghcr_digest}" && "${ghcr_digest}" == "${dockerhub_digest}" ]]; then
-            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY}" "${ghcr_digest}"; then
+            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY,,}" "${ghcr_digest}"; then
               printf 'Reusing immutable image %s with verified provenance.\n' "${ghcr_digest}"
               build_required=false
               replication_required=false
@@ -488,7 +493,7 @@ jobs:
               exit 1
             fi
           elif [[ -n "${ghcr_digest}" && -z "${dockerhub_digest}" ]]; then
-            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY}" "${ghcr_digest}"; then
+            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY,,}" "${ghcr_digest}"; then
               printf 'Repairing the missing Docker Hub copy from immutable GHCR image %s with verified provenance.\n' "${ghcr_digest}"
               build_required=false
               replication_required=true
@@ -515,7 +520,7 @@ jobs:
           SOURCE_SHA: ${{ needs.prepare.outputs.source_sha }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          ghcr_ref="ghcr.io/${GITHUB_REPOSITORY}:sha-${SOURCE_SHA}-franken"
+          ghcr_ref="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${SOURCE_SHA}-franken"
           dockerhub_ref="${DOCKERHUB_IMAGE}:sha-${SOURCE_SHA}-franken"
 
           remote_digest() {
@@ -540,7 +545,7 @@ jobs:
               "oci://${subject_name}@${subject_digest}" \
               --repo "${GITHUB_REPOSITORY}" \
               --signer-workflow "${GITHUB_REPOSITORY}/.github/workflows/delivery.yml" \
-              --source-ref refs/heads/master \
+              --source-ref refs/heads/main \
               --deny-self-hosted-runners
           }
 
@@ -552,7 +557,7 @@ jobs:
             replication_required=true
             digest=
           elif [[ -n "${ghcr_digest}" && "${ghcr_digest}" == "${dockerhub_digest}" ]]; then
-            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY}" "${ghcr_digest}"; then
+            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY,,}" "${ghcr_digest}"; then
               printf 'Reusing immutable FrankenPHP image %s with verified provenance.\n' "${ghcr_digest}"
               build_required=false
               replication_required=false
@@ -562,7 +567,7 @@ jobs:
               exit 1
             fi
           elif [[ -n "${ghcr_digest}" && -z "${dockerhub_digest}" ]]; then
-            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY}" "${ghcr_digest}"; then
+            if verify_provenance "ghcr.io/${GITHUB_REPOSITORY,,}" "${ghcr_digest}"; then
               printf 'Repairing the missing Docker Hub copy from immutable GHCR FrankenPHP image %s with verified provenance.\n' "${ghcr_digest}"
               build_required=false
               replication_required=true
@@ -675,7 +680,7 @@ jobs:
           TAG_SUFFIX: ${{ matrix.tag_suffix }}
           METADATA_OUTPUT: ${{ matrix.metadata_output }}
         run: |
-          immutable_ref="ghcr.io/${GITHUB_REPOSITORY}:sha-${SOURCE_SHA}${TAG_SUFFIX}"
+          immutable_ref="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${SOURCE_SHA}${TAG_SUFFIX}"
           "${RUNNER_TEMP}/generate-version-metadata.sh" \
             --channel "${CHANNEL}" \
             --version "${VERSION}" \
@@ -716,7 +721,7 @@ jobs:
           file: ${{ matrix.dockerfile }}
           platforms: linux/${{ matrix.platform }}
           push: true
-          tags: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}${{ matrix.tag_suffix }}-${{ matrix.platform }}
+          tags: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}${{ matrix.tag_suffix }}-${{ matrix.platform }}
           labels: |
             org.opencontainers.image.created=${{ steps.metadata.outputs.created }}
             org.opencontainers.image.revision=${{ needs.publish.outputs.source_sha }}
@@ -773,9 +778,9 @@ jobs:
         id: merge
         if: needs.publish.outputs.build_required == 'true'
         env:
-          AMD64_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-amd64
-          ARM64_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-arm64
-          TARGET_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}
+          AMD64_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-amd64
+          ARM64_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-arm64
+          TARGET_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}
         run: |
           docker buildx imagetools create \
             --tag "${TARGET_REF}" \
@@ -792,9 +797,9 @@ jobs:
         id: merge-franken
         if: needs.publish.outputs.build_required_franken == 'true'
         env:
-          AMD64_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken-amd64
-          ARM64_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken-arm64
-          TARGET_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken
+          AMD64_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken-amd64
+          ARM64_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken-arm64
+          TARGET_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken
         run: |
           docker buildx imagetools create \
             --tag "${TARGET_REF}" \
@@ -884,21 +889,21 @@ jobs:
       - name: Replicate immutable image to Docker Hub
         if: needs.publish.outputs.replication_required == 'true'
         env:
-          GHCR_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}
+          GHCR_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}
           DOCKERHUB_REF: ${{ vars.DOCKERHUB_IMAGE }}:sha-${{ needs.publish.outputs.source_sha }}
         run: '"${RUNNER_TEMP}/crane" copy "${GHCR_REF}" "${DOCKERHUB_REF}"'
 
       - name: Replicate immutable FrankenPHP image to Docker Hub
         if: needs.publish.outputs.replication_required_franken == 'true'
         env:
-          GHCR_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken
+          GHCR_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken
           DOCKERHUB_REF: ${{ vars.DOCKERHUB_IMAGE }}:sha-${{ needs.publish.outputs.source_sha }}-franken
         run: '"${RUNNER_TEMP}/crane" copy "${GHCR_REF}" "${DOCKERHUB_REF}"'
 
       - name: Restore metadata from immutable image
         env:
           CHANNEL: ${{ needs.publish.outputs.channel }}
-          EXPECTED_IMAGE: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}
+          EXPECTED_IMAGE: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}
           SOURCE_SHA: ${{ needs.publish.outputs.source_sha }}
           VERSION: ${{ needs.publish.outputs.version }}
         run: |
@@ -934,7 +939,7 @@ jobs:
       - name: Restore metadata from immutable FrankenPHP image
         env:
           CHANNEL: ${{ needs.publish.outputs.channel }}
-          EXPECTED_IMAGE: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken
+          EXPECTED_IMAGE: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken
           SOURCE_SHA: ${{ needs.publish.outputs.source_sha }}
           VERSION: ${{ needs.publish.outputs.version }}
         run: |
@@ -997,7 +1002,7 @@ jobs:
         if: needs.publish.outputs.build_required == 'true'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-name: ghcr.io/${{ github.repository }}
+          subject-name: ${{ needs.publish.outputs.ghcr_image }}
           subject-digest: ${{ steps.digest.outputs.digest }}
           push-to-registry: true
 
@@ -1013,7 +1018,7 @@ jobs:
         if: needs.publish.outputs.build_required_franken == 'true'
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
         with:
-          subject-name: ghcr.io/${{ github.repository }}
+          subject-name: ${{ needs.publish.outputs.ghcr_image }}
           subject-digest: ${{ steps.digest-franken.outputs.digest }}
           push-to-registry: true
 
@@ -1028,10 +1033,10 @@ jobs:
       - name: Verify registries, architectures, SBOM, and provenance
         env:
           EXPECTED_DIGEST: ${{ steps.digest.outputs.digest }}
-          GHCR_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}
+          GHCR_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}
           DOCKERHUB_REF: ${{ vars.DOCKERHUB_IMAGE }}:sha-${{ needs.publish.outputs.source_sha }}
           FRANKEN_EXPECTED_DIGEST: ${{ steps.digest-franken.outputs.digest }}
-          FRANKEN_GHCR_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken
+          FRANKEN_GHCR_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken
           FRANKEN_DOCKERHUB_REF: ${{ vars.DOCKERHUB_IMAGE }}:sha-${{ needs.publish.outputs.source_sha }}-franken
         run: |
           verify_manifest() {
@@ -1069,12 +1074,12 @@ jobs:
           RELEASE_TAG: ${{ needs.publish.outputs.tag }}
           SOURCE_SHA: ${{ needs.publish.outputs.source_sha }}
           EXPECTED_DIGEST: ${{ steps.digest.outputs.digest }}
-          GHCR_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}
+          GHCR_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}
           DOCKERHUB_REF: ${{ vars.DOCKERHUB_IMAGE }}:sha-${{ needs.publish.outputs.source_sha }}
           FRANKEN_EXPECTED_DIGEST: ${{ steps.digest-franken.outputs.digest }}
-          FRANKEN_GHCR_REF: ghcr.io/${{ github.repository }}:sha-${{ needs.publish.outputs.source_sha }}-franken
+          FRANKEN_GHCR_REF: ${{ needs.publish.outputs.ghcr_image }}:sha-${{ needs.publish.outputs.source_sha }}-franken
           FRANKEN_DOCKERHUB_REF: ${{ vars.DOCKERHUB_IMAGE }}:sha-${{ needs.publish.outputs.source_sha }}-franken
-          GHCR_IMAGE: ghcr.io/${{ github.repository }}
+          GHCR_IMAGE: ${{ needs.publish.outputs.ghcr_image }}
           DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE }}
         run: |
           remote_digest() {
@@ -1140,9 +1145,9 @@ jobs:
           release_latest=false
 
           if [[ "${MODE}" == "automatic" ]]; then
-            master_sha="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/master | awk '{print $1}')"
-            if [[ "${master_sha}" != "${SOURCE_SHA}" ]]; then
-              printf 'A newer master commit exists; immutable images remain available but edge will not move.\n'
+            main_sha="$(git ls-remote "https://github.com/${GITHUB_REPOSITORY}.git" refs/heads/main | awk '{print $1}')"
+            if [[ "${main_sha}" != "${SOURCE_SHA}" ]]; then
+              printf 'A newer main commit exists; immutable images remain available but edge will not move.\n'
             else
               promote_mutable_pair edge
               promote_mutable_franken_pair edge-frankenphp
@@ -1197,15 +1202,15 @@ jobs:
         run: |
           mkdir -p release-assets
           cp version.json compose.production.yaml \
-            scripts/install.sh scripts/koakademy scripts/swarm-stack.yml \
+            scripts/install.sh scripts/bduhub scripts/swarm-stack.yml \
             scripts/swarm-stack-direct.yml scripts/Caddyfile \
-            scripts/koakademy-app-entrypoint.sh release-assets/
+            scripts/bduhub-app-entrypoint.sh release-assets/
           cp .env.production.example release-assets/default.env.production.example
           (
             cd release-assets
             LC_ALL=C sha256sum default.env.production.example compose.production.yaml \
-              install.sh koakademy swarm-stack.yml Caddyfile \
-              swarm-stack-direct.yml koakademy-app-entrypoint.sh version.json > SHA256SUMS
+              install.sh bduhub swarm-stack.yml Caddyfile \
+              swarm-stack-direct.yml bduhub-app-entrypoint.sh version.json > SHA256SUMS
           )
           bash scripts/check-release-assets.sh release-assets
 
@@ -1219,7 +1224,7 @@ jobs:
             gh release create "${RELEASE_TAG}" \
               --verify-tag \
               --draft \
-              --title "KoAkademy ${RELEASE_TAG}" \
+              --title "BDUHub ${RELEASE_TAG}" \
               --generate-notes
           fi
 
@@ -1234,11 +1239,11 @@ jobs:
             release-assets/compose.production.yaml \
             release-assets/default.env.production.example \
             release-assets/install.sh \
-            release-assets/koakademy \
+            release-assets/bduhub \
             release-assets/swarm-stack.yml \
             release-assets/swarm-stack-direct.yml \
             release-assets/Caddyfile \
-            release-assets/koakademy-app-entrypoint.sh \
+            release-assets/bduhub-app-entrypoint.sh \
             release-assets/SHA256SUMS \
             --clobber
 

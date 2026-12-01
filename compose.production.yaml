@@ -1,10 +1,10 @@
-name: koakademy
+name: bduhub
 
 services:
   app:
-    image: ${KOAKADEMY_IMAGE:-ghcr.io/yukazakiri/koakademy:${KOAKADEMY_VERSION:?Set KOAKADEMY_VERSION to a stable FrankenPHP release tag (e.g. v1.30.0-franken)}}
+    image: ${BDUHUB_IMAGE:-ghcr.io/dawud-muhammed/bduhub:${BDUHUB_VERSION:?Set BDUHUB_VERSION to a stable FrankenPHP release tag (e.g. v1.30.0-franken)}}
     env_file:
-      - ${KOAKADEMY_ENV_FILE:-.env}
+      - ${BDUHUB_ENV_FILE:-.env}
     environment:
       HORIZON_IN_HTTP_CONTAINER: "false"
     ports:
@@ -28,9 +28,9 @@ services:
     restart: unless-stopped
 
   horizon:
-    image: ${KOAKADEMY_IMAGE:-ghcr.io/yukazakiri/koakademy:${KOAKADEMY_VERSION:?Set KOAKADEMY_VERSION to a stable FrankenPHP release tag (e.g. v1.30.0-franken)}}
+    image: ${BDUHUB_IMAGE:-ghcr.io/dawud-muhammed/bduhub:${BDUHUB_VERSION:?Set BDUHUB_VERSION to a stable FrankenPHP release tag (e.g. v1.30.0-franken)}}
     env_file:
-      - ${KOAKADEMY_ENV_FILE:-.env}
+      - ${BDUHUB_ENV_FILE:-.env}
     environment:
       CONTAINER_MODE: horizon
       AUTO_MIGRATE: "false"
@@ -56,9 +56,9 @@ services:
     restart: unless-stopped
 
   scheduler:
-    image: ${KOAKADEMY_IMAGE:-ghcr.io/yukazakiri/koakademy:${KOAKADEMY_VERSION:?Set KOAKADEMY_VERSION to a stable FrankenPHP release tag (e.g. v1.30.0-franken)}}
+    image: ${BDUHUB_IMAGE:-ghcr.io/dawud-muhammed/bduhub:${BDUHUB_VERSION:?Set BDUHUB_VERSION to a stable FrankenPHP release tag (e.g. v1.30.0-franken)}}
     env_file:
-      - ${KOAKADEMY_ENV_FILE:-.env}
+      - ${BDUHUB_ENV_FILE:-.env}
     environment:
       CONTAINER_MODE: scheduler
       AUTO_MIGRATE: "false"
@@ -83,8 +83,8 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: ${DB_DATABASE:-koakademy}
-      POSTGRES_USER: ${DB_USERNAME:-koakademy}
+      POSTGRES_DB: ${DB_DATABASE:-bduhub}
+      POSTGRES_USER: ${DB_USERNAME:-bduhub}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - postgres-data:/var/lib/postgresql

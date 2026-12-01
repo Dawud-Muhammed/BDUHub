@@ -68,7 +68,7 @@ final class AccountSeeder extends Seeder
             [
                 'name' => 'Guest User 1',
                 'username' => 'guest1',
-                'email' => 'guest1@koakademy.edu',
+                'email' => 'guest1@bduhub.test',
                 'password' => $passwordHash,
                 'role' => 'guest',
                 'is_active' => true,
@@ -76,7 +76,7 @@ final class AccountSeeder extends Seeder
             [
                 'name' => 'Guest User 2',
                 'username' => 'guest2',
-                'email' => 'guest2@koakademy.edu',
+                'email' => 'guest2@bduhub.test',
                 'password' => $passwordHash,
                 'role' => 'guest',
                 'is_active' => false, // Inactive for testing

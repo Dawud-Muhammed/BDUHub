@@ -20,7 +20,7 @@ use Throwable;
  *
  * The override exists because the AI SDK re-throws any exception a tool throws
  * (`InvokesTools::executeTool`), so an `AuthorizationException` from a tool's
- * own permission check would fail the whole chat turn. The KoAkademy MCP tools
+ * own permission check would fail the whole chat turn. The BDUHub MCP tools
  * deliberately deny by throwing, since that is correct for the MCP protocol
  * surface, so the denial has to be translated back into tool output the model
  * can read and explain: the agent instructions promise it will say the account

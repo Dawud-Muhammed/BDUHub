@@ -11,7 +11,7 @@ import { RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import { toast } from "sonner";
 
-const UPDATE_TOAST_ID = "koakademy-app-update";
+const UPDATE_TOAST_ID = "bduhub-app-update";
 const MIN_VISIBILITY_CHECK_INTERVAL_MS = 60_000;
 
 interface UpdatePromptContentProps {
@@ -29,8 +29,8 @@ function UpdatePromptContent({ requiresRefreshForView, onRefresh, onLater }: Upd
             </div>
             <p className="text-muted-foreground text-xs">
                 {requiresRefreshForView
-                    ? "KoAkademy was updated while this tab was open. Save your current work, then refresh to load the updated page."
-                    : "A newer version of KoAkademy is available. Finish what you are doing, then refresh when ready."}
+                    ? "BDUHub was updated while this tab was open. Save your current work, then refresh to load the updated page."
+                    : "A newer version of BDUHub is available. Finish what you are doing, then refresh when ready."}
             </p>
             <div className="flex items-center gap-2">
                 <button

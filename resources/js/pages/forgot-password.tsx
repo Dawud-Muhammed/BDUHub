@@ -62,7 +62,7 @@ export default function ForgotPasswordPage() {
                                 id="email"
                                 type="email"
                                 autoComplete="email"
-                                placeholder="name@school.edu"
+                                placeholder="name@bduhub.test"
                                 required
                                 autoFocus
                                 value={data.email}

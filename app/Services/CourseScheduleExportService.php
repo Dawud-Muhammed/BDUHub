@@ -138,7 +138,7 @@ final readonly class CourseScheduleExportService
             'school' => [
                 'name' => $branding['name'],
                 'address' => $branding['address'],
-                'logo' => $this->printableLogo($branding['logo_embedded'] ?: $branding['logo']),
+                'logo' => $branding['logo_embedded'],
                 'email' => $branding['email'],
                 'phone' => $branding['phone'],
             ],
@@ -422,33 +422,5 @@ final readonly class CourseScheduleExportService
     private function sectionSortValue(string $section): string
     {
         return $section === '—' ? 'ZZZZZZ' : Str::upper($section);
-    }
-
-    private function printableLogo(string $logo): string
-    {
-        if (! str_starts_with($logo, '/')) {
-            return $logo;
-        }
-
-        $publicRoot = realpath(public_path());
-        $path = realpath(public_path(mb_ltrim($logo, '/')));
-
-        if (
-            $publicRoot === false
-            || $path === false
-            || ! str_starts_with($path, $publicRoot.DIRECTORY_SEPARATOR)
-            || ! is_file($path)
-        ) {
-            return $logo;
-        }
-
-        $mimeType = mime_content_type($path);
-        $contents = file_get_contents($path);
-
-        if (! is_string($mimeType) || ! str_starts_with($mimeType, 'image/') || $contents === false) {
-            return $logo;
-        }
-
-        return 'data:'.$mimeType.';base64,'.base64_encode($contents);
     }
 }

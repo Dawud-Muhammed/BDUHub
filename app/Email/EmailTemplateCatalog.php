@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Email;
 
 /**
- * The single source of truth for every template-driven email in Koakademy.
+ * The single source of truth for every template-driven email in BDUHub.
  *
  * Each entry owns the built-in default subject and intro copy plus the tokens that
  * may be interpolated. Templates only ever replace the subject line and the prose
@@ -174,14 +174,14 @@ final class EmailTemplateCatalog
     private static function enrollmentTokens(): array
     {
         return [
-            'student_name' => 'Maria Santos',
+            'student_name' => 'Hana Alemu',
             'status' => 'Interview Scheduled',
             'step_name' => 'Interview Stage',
             'school_year' => '2026-2027',
             'semester' => '1',
             'program' => 'BSCS',
             'portal_url' => '/student',
-            'organization_name' => 'KoAkademy',
+            'organization_name' => 'Bahir Dar University',
         ];
     }
 
@@ -194,61 +194,61 @@ final class EmailTemplateCatalog
             'applicant_approved_for_requirements' => [
                 'subject' => 'Online Application Approved - Visit the Registrar | {{ organization_name }}',
                 'intro' => 'Good news — your application for {{ program }} has been reviewed and approved for the next step of the admission process.',
-                'tokens' => ['applicant_name' => 'Maria Santos', 'program' => 'BSCS', 'department' => 'CS', 'organization_name' => 'KoAkademy', 'sender_name' => 'Registrar Office'],
+                'tokens' => ['applicant_name' => 'Hana Alemu', 'program' => 'BSCS', 'department' => 'CS', 'organization_name' => 'Bahir Dar University', 'sender_name' => 'Registrar Office'],
                 'protected' => false,
             ],
             'applicant_cancelled' => [
                 'subject' => 'Update on your application to {{ program }} | {{ organization_name }}',
                 'intro' => 'We are writing about your application for {{ program }}. After reviewing it, the Registrar\'s Office was not able to continue with it.\n\n{{ reason_detail }}',
-                'tokens' => ['applicant_name' => 'Maria Santos', 'program' => 'BSCS', 'department' => 'CS', 'reason' => 'Incomplete or missing documents', 'reason_detail' => 'The birth certificate was not uploaded.', 'organization_name' => 'KoAkademy', 'sender_name' => 'Registrar Office'],
+                'tokens' => ['applicant_name' => 'Hana Alemu', 'program' => 'BSCS', 'department' => 'CS', 'reason' => 'Incomplete or missing documents', 'reason_detail' => 'The birth certificate was not uploaded.', 'organization_name' => 'Bahir Dar University', 'sender_name' => 'Registrar Office'],
                 'protected' => false,
             ],
             'class_schedule_changed' => [
                 'subject' => 'Schedule Update: {{ class_title }}',
                 'intro' => "Hello {{ student_name }},\n\nYour class schedule has been updated.\n\nPlease review the update and adjust your plans accordingly. If you have any questions or conflicts with the new schedule, contact your instructor or the registrar as soon as possible.",
-                'tokens' => ['student_name' => 'Maria Santos', 'class_title' => 'BSCS 101', 'changed_by' => 'Registrar', 'portal_url' => '/student'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'class_title' => 'BSCS 101', 'changed_by' => 'Registrar', 'portal_url' => '/student'],
                 'protected' => false,
             ],
             'student_tuition_adjusted' => [
                 'subject' => 'Your student tuition was adjusted',
                 'intro' => "Hello {{ student_name }},\n\nYour tuition assessment for {{ school_year }}, Semester {{ semester }} was updated.\n\nIf anything looks incorrect, please contact the Finance Office.",
-                'tokens' => ['student_name' => 'Maria Santos', 'school_year' => '2026-2027', 'semester' => '1', 'reason' => 'Scholarship applied', 'actor_name' => 'Registrar'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'school_year' => '2026-2027', 'semester' => '1', 'reason' => 'Scholarship applied', 'actor_name' => 'Registrar'],
                 'protected' => false,
             ],
             'statement_of_account_adjusted' => [
                 'subject' => 'Your Statement of Account has been adjusted',
                 'intro' => "Hello {{ student_name }},\n\nThe registrar has adjusted your Statement of Account.\n\n{{ adjustment_note }}\n\nIf you believe this adjustment was made in error, please contact the registrar or accounting office as soon as possible.",
-                'tokens' => ['student_name' => 'Maria Santos', 'adjustment_note' => 'Lab fee corrected.', 'changed_by' => 'Registrar'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'adjustment_note' => 'Lab fee corrected.', 'changed_by' => 'Registrar'],
                 'protected' => false,
             ],
             'timetable_pdf_generated' => [
                 'subject' => 'Timetable PDF Generated Successfully',
                 'intro' => "The timetable PDF for {{ student_name }} has been generated successfully.\n\nYou can download the PDF using the link below. This link will be available for 24 hours.",
-                'tokens' => ['student_name' => 'Maria Santos', 'download_url' => '/student/timetable'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'download_url' => '/student/timetable'],
                 'protected' => false,
             ],
             'timetable_pdf_failed' => [
                 'subject' => 'Timetable PDF Generation Failed',
                 'intro' => "There was an error generating the timetable PDF for {{ student_name }}.\n\nError details: {{ error_message }}\n\nPlease try again or contact support if the problem persists.",
-                'tokens' => ['student_name' => 'Maria Santos', 'error_message' => 'Template not found'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'error_message' => 'Template not found'],
                 'protected' => false,
             ],
             'financial_document' => [
                 'subject' => 'Your {{ document_type }} is available',
                 'intro' => "Hello {{ recipient_name }},\n\nYour **{{ document_type }}** ({{ document_reference }}) has been issued and is ready to download.",
-                'tokens' => ['recipient_name' => 'Maria Santos', 'document_type' => 'Statement of Account', 'document_reference' => 'SOA-2026-0001', 'amount' => '0.00', 'download_url' => '/student/documents'],
+                'tokens' => ['recipient_name' => 'Hana Alemu', 'document_type' => 'Statement of Account', 'document_reference' => 'SOA-2026-0001', 'amount' => '0.00', 'download_url' => '/student/documents'],
                 'protected' => false,
             ],
             'transaction_receipt' => [
                 'subject' => 'Receipt for your payment | {{ organization_name }}',
                 'intro' => "Hello {{ payer_name }},\n\nThank you for your payment of **{{ amount }}**.\n\nYour official receipt is attached to this email.",
-                'tokens' => ['payer_name' => 'Maria Santos', 'amount' => '15,000.00', 'receipt_number' => 'RCPT-2026-0001', 'payment_method' => 'Cash', 'organization_name' => 'KoAkademy'],
+                'tokens' => ['payer_name' => 'Hana Alemu', 'amount' => '15,000.00', 'receipt_number' => 'RCPT-2026-0001', 'payment_method' => 'Cash', 'organization_name' => 'Bahir Dar University'],
                 'protected' => false,
             ],
             'class_change' => [
                 'subject' => 'Class change for {{ class_title }}',
                 'intro' => "Hello {{ student_name }},\n\nA class you are enrolled in has changed.\n\n{{ context }}\n\nPlease check the updated details below.",
-                'tokens' => ['student_name' => 'Maria Santos', 'class_title' => 'BSCS 101', 'context' => 'The room assignment changed.', 'portal_url' => '/student'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'class_title' => 'BSCS 101', 'context' => 'The room assignment changed.', 'portal_url' => '/student'],
                 'protected' => false,
             ],
             'faculty_section_transfer' => [
@@ -260,7 +260,7 @@ final class EmailTemplateCatalog
             'student_section_transfer' => [
                 'subject' => 'Section transfer approved | {{ section_name }}',
                 'intro' => "Hello {{ student_name }},\n\nYour request to transfer **{{ section_name }}** has been approved.\n\n{{ context }}",
-                'tokens' => ['student_name' => 'Maria Santos', 'section_name' => 'BSCS 302', 'context' => 'Effective next term.', 'portal_url' => '/student'],
+                'tokens' => ['student_name' => 'Hana Alemu', 'section_name' => 'BSCS 302', 'context' => 'Effective next term.', 'portal_url' => '/student'],
                 'protected' => false,
             ],
         ];

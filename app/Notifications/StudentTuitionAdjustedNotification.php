@@ -6,6 +6,7 @@ namespace App\Notifications;
 
 use App\Email\EmailTemplateRenderer;
 use App\Models\User;
+use App\Settings\SiteSettings;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
@@ -103,7 +104,7 @@ final class StudentTuitionAdjustedNotification extends Notification implements S
 
     private function money(float $amount): string
     {
-        return '₱'.number_format($amount, 2);
+        return app(SiteSettings::class)->getCurrencySymbol().' '.number_format($amount, 2);
     }
 
     private function changeLine(string $label, string $key): string

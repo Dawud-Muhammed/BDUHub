@@ -31,7 +31,7 @@ final class McpServerAccess implements FeatureToggle
 
     public function summary(): string
     {
-        return 'Allow authenticated users to connect agents to the KoAkademy MCP server. Token abilities and permissions still apply.';
+        return 'Allow authenticated users to connect agents to the BDUHub MCP server. Token abilities and permissions still apply.';
     }
 
     public function audience(): string

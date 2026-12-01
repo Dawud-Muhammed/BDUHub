@@ -2,8 +2,8 @@ services:
   postgres:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: koakademy
-      POSTGRES_USER: koakademy
+      POSTGRES_DB: bduhub
+      POSTGRES_USER: bduhub
       POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
     secrets:
       - source: postgres_password
@@ -13,7 +13,7 @@ services:
     networks:
       - private
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U koakademy -d koakademy"]
+      test: ["CMD-SHELL", "pg_isready -U bduhub -d bduhub"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -22,7 +22,7 @@ services:
       endpoint_mode: ${ENDPOINT_MODE:-vip}
       placement:
         constraints:
-          - node.hostname == ${KOAKADEMY_NODE}
+          - node.hostname == ${BDUHUB_NODE}
       restart_policy:
         condition: any
 
@@ -46,7 +46,7 @@ services:
       endpoint_mode: ${ENDPOINT_MODE:-vip}
       placement:
         constraints:
-          - node.hostname == ${KOAKADEMY_NODE}
+          - node.hostname == ${BDUHUB_NODE}
       restart_policy:
         condition: any
 
@@ -64,13 +64,13 @@ services:
       endpoint_mode: ${ENDPOINT_MODE:-vip}
       placement:
         constraints:
-          - node.hostname == ${KOAKADEMY_NODE}
+          - node.hostname == ${BDUHUB_NODE}
       restart_policy:
         condition: any
 
   app:
-    image: ${KOAKADEMY_IMAGE}
-    entrypoint: ["/bin/sh", "/run/configs/koakademy-app-entrypoint"]
+    image: ${BDUHUB_IMAGE}
+    entrypoint: ["/bin/sh", "/run/configs/bduhub-app-entrypoint"]
     environment:
       APP_NAME: ${APP_NAME}
       APP_ENV: production
@@ -92,8 +92,8 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: "5432"
-      DB_DATABASE: koakademy
-      DB_USERNAME: koakademy
+      DB_DATABASE: bduhub
+      DB_USERNAME: bduhub
       REDIS_CLIENT: phpredis
       REDIS_HOST: redis
       REDIS_PORT: "6379"
@@ -163,34 +163,34 @@ services:
       LOG_LEVEL: info
     ports:
       - target: 8000
-        published: ${KOAKADEMY_PUBLIC_PORT}
+        published: ${BDUHUB_PUBLIC_PORT}
         protocol: tcp
         mode: host
     configs:
       - source: app_entrypoint
-        target: /run/configs/koakademy-app-entrypoint
+        target: /run/configs/bduhub-app-entrypoint
         mode: 0555
     secrets:
       - source: app_key
-        target: koakademy-app-key
+        target: bduhub-app-key
       - source: postgres_password
-        target: koakademy-db-password
+        target: bduhub-db-password
       - source: redis_password
-        target: koakademy-redis-password
+        target: bduhub-redis-password
       - source: s3_access_key
-        target: koakademy-s3-access-key
+        target: bduhub-s3-access-key
       - source: s3_secret_key
-        target: koakademy-s3-secret-key
+        target: bduhub-s3-secret-key
       - source: library_access_key
-        target: koakademy-library-access-key
+        target: bduhub-library-access-key
       - source: library_secret_key
-        target: koakademy-library-secret-key
+        target: bduhub-library-secret-key
       - source: smtp_password
-        target: koakademy-smtp-password
+        target: bduhub-smtp-password
       - source: sequenzy_api_key
-        target: koakademy-sequenzy-api-key
+        target: bduhub-sequenzy-api-key
       - source: meilisearch_key
-        target: koakademy-meilisearch-key
+        target: bduhub-meilisearch-key
     volumes:
       - app-storage:/app/storage
     networks:
@@ -206,7 +206,7 @@ services:
       replicas: ${APP_REPLICAS}
       placement:
         constraints:
-          - node.hostname == ${KOAKADEMY_NODE}
+          - node.hostname == ${BDUHUB_NODE}
       update_config:
         parallelism: 1
         order: start-first
@@ -218,8 +218,8 @@ services:
         condition: any
 
   horizon:
-    image: ${KOAKADEMY_IMAGE}
-    entrypoint: ["/bin/sh", "/run/configs/koakademy-app-entrypoint"]
+    image: ${BDUHUB_IMAGE}
+    entrypoint: ["/bin/sh", "/run/configs/bduhub-app-entrypoint"]
     environment:
       CONTAINER_MODE: horizon
       APP_NAME: ${APP_NAME}
@@ -237,8 +237,8 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: "5432"
-      DB_DATABASE: koakademy
-      DB_USERNAME: koakademy
+      DB_DATABASE: bduhub
+      DB_USERNAME: bduhub
       REDIS_CLIENT: phpredis
       REDIS_HOST: redis
       REDIS_PORT: "6379"
@@ -301,29 +301,29 @@ services:
       LOG_LEVEL: info
     configs:
       - source: app_entrypoint
-        target: /run/configs/koakademy-app-entrypoint
+        target: /run/configs/bduhub-app-entrypoint
         mode: 0555
     secrets:
       - source: app_key
-        target: koakademy-app-key
+        target: bduhub-app-key
       - source: postgres_password
-        target: koakademy-db-password
+        target: bduhub-db-password
       - source: redis_password
-        target: koakademy-redis-password
+        target: bduhub-redis-password
       - source: s3_access_key
-        target: koakademy-s3-access-key
+        target: bduhub-s3-access-key
       - source: s3_secret_key
-        target: koakademy-s3-secret-key
+        target: bduhub-s3-secret-key
       - source: library_access_key
-        target: koakademy-library-access-key
+        target: bduhub-library-access-key
       - source: library_secret_key
-        target: koakademy-library-secret-key
+        target: bduhub-library-secret-key
       - source: smtp_password
-        target: koakademy-smtp-password
+        target: bduhub-smtp-password
       - source: sequenzy_api_key
-        target: koakademy-sequenzy-api-key
+        target: bduhub-sequenzy-api-key
       - source: meilisearch_key
-        target: koakademy-meilisearch-key
+        target: bduhub-meilisearch-key
     volumes:
       - app-storage:/app/storage
     networks:
@@ -340,13 +340,13 @@ services:
       endpoint_mode: ${ENDPOINT_MODE:-vip}
       placement:
         constraints:
-          - node.hostname == ${KOAKADEMY_NODE}
+          - node.hostname == ${BDUHUB_NODE}
       restart_policy:
         condition: any
 
   scheduler:
-    image: ${KOAKADEMY_IMAGE}
-    entrypoint: ["/bin/sh", "/run/configs/koakademy-app-entrypoint"]
+    image: ${BDUHUB_IMAGE}
+    entrypoint: ["/bin/sh", "/run/configs/bduhub-app-entrypoint"]
     environment:
       CONTAINER_MODE: scheduler
       APP_NAME: ${APP_NAME}
@@ -364,8 +364,8 @@ services:
       DB_CONNECTION: pgsql
       DB_HOST: postgres
       DB_PORT: "5432"
-      DB_DATABASE: koakademy
-      DB_USERNAME: koakademy
+      DB_DATABASE: bduhub
+      DB_USERNAME: bduhub
       REDIS_CLIENT: phpredis
       REDIS_HOST: redis
       REDIS_PORT: "6379"
@@ -428,29 +428,29 @@ services:
       LOG_LEVEL: info
     configs:
       - source: app_entrypoint
-        target: /run/configs/koakademy-app-entrypoint
+        target: /run/configs/bduhub-app-entrypoint
         mode: 0555
     secrets:
       - source: app_key
-        target: koakademy-app-key
+        target: bduhub-app-key
       - source: postgres_password
-        target: koakademy-db-password
+        target: bduhub-db-password
       - source: redis_password
-        target: koakademy-redis-password
+        target: bduhub-redis-password
       - source: s3_access_key
-        target: koakademy-s3-access-key
+        target: bduhub-s3-access-key
       - source: s3_secret_key
-        target: koakademy-s3-secret-key
+        target: bduhub-s3-secret-key
       - source: library_access_key
-        target: koakademy-library-access-key
+        target: bduhub-library-access-key
       - source: library_secret_key
-        target: koakademy-library-secret-key
+        target: bduhub-library-secret-key
       - source: smtp_password
-        target: koakademy-smtp-password
+        target: bduhub-smtp-password
       - source: sequenzy_api_key
-        target: koakademy-sequenzy-api-key
+        target: bduhub-sequenzy-api-key
       - source: meilisearch_key
-        target: koakademy-meilisearch-key
+        target: bduhub-meilisearch-key
     volumes:
       - app-storage:/app/storage
     networks:
@@ -466,7 +466,7 @@ services:
       endpoint_mode: ${ENDPOINT_MODE:-vip}
       placement:
         constraints:
-          - node.hostname == ${KOAKADEMY_NODE}
+          - node.hostname == ${BDUHUB_NODE}
       restart_policy:
         condition: any
 
@@ -515,4 +515,4 @@ volumes:
 networks:
   private:
     external: true
-    name: ${KOAKADEMY_NETWORK}
+    name: ${BDUHUB_NETWORK}

@@ -1,4 +1,4 @@
-import { store } from "@/actions/Koakademy/SchoolNotes/Http/Controllers/SchoolNoteController";
+import { store } from "@/actions/BDUHub/SchoolNotes/Http/Controllers/SchoolNoteController";
 import AdminLayout from "@/components/administrators/admin-layout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";

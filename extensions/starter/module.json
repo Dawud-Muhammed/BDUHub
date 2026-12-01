@@ -1,10 +1,10 @@
 {
     "name": "SchoolNotes",
     "alias": "school-notes",
-    "composer_package": "koakademy/school-notes-starter",
+    "composer_package": "bduhub/school-notes-starter",
     "version": "0.1.0",
-    "description": "School-scoped notes demonstrating the Koakademy extension contract.",
-    "author": "Koakademy contributors",
+    "description": "School-scoped notes demonstrating the BDUHub extension contract.",
+    "author": "BDUHub contributors",
     "license": "AGPL-3.0-or-later",
     "requires": {
         "core": ">=1.22.0",
@@ -16,5 +16,5 @@
         "filament": "^5.0"
     },
     "permissions": ["school-notes.view", "school-notes.create"],
-    "providers": ["Koakademy\\SchoolNotes\\Providers\\SchoolNotesServiceProvider"]
+    "providers": ["BDUHub\\SchoolNotes\\Providers\\SchoolNotesServiceProvider"]
 }

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\UserRole;
-use App\Mcp\Servers\KoAkademyServer;
+use App\Mcp\Servers\BDUHubServer;
 use App\Models\ClassEnrollment;
 use App\Models\Classes;
 use App\Models\ClassScheduleChange;
@@ -654,7 +654,7 @@ it('prevents MCP room assignment from bypassing the online invariant', function 
     $class = deliveryModeClass(['delivery_mode' => 'online']);
     $schedule = deliveryModeBlock($class);
 
-    KoAkademyServer::actingAs($admin)->tool(App\Mcp\Tools\ManageClassScheduleTool::class, [
+    BDUHubServer::actingAs($admin)->tool(App\Mcp\Tools\ManageClassScheduleTool::class, [
         'action' => 'assign_room', 'class_id' => $class->id, 'room_id' => $room->id,
     ])->assertOk()->assertStructuredContent(fn ($json) => $json
         ->where('error', true)->where('message', 'Online classes cannot be assigned a room.'));
@@ -690,7 +690,7 @@ it('normalizes stale online rooms before MCP rescheduling conflict checks', func
     $class = deliveryModeClass(['delivery_mode' => 'online']);
     $schedule = deliveryModeBlock($class, ['day_of_week' => 'Tuesday']);
 
-    KoAkademyServer::actingAs($admin)->tool(App\Mcp\Tools\ManageClassScheduleTool::class, [
+    BDUHubServer::actingAs($admin)->tool(App\Mcp\Tools\ManageClassScheduleTool::class, [
         'action' => 'reschedule', 'class_id' => $class->id, 'day_of_week' => 'Monday',
         'start_time' => '08:00', 'end_time' => '09:00', 'room_id' => $room->id,
     ])->assertOk()->assertStructuredContent(fn ($json) => $json

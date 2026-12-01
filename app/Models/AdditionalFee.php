@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Settings\SiteSettings;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -44,7 +45,7 @@ final class AdditionalFee extends Model
      */
     protected function formattedAmount(): Attribute
     {
-        return Attribute::make(get: fn (): string => '₱ '.number_format((float) $this->amount, 2));
+        return Attribute::make(get: fn (): string => app(SiteSettings::class)->getCurrencySymbol().' '.number_format((float) $this->amount, 2));
     }
 
     protected function casts(): array

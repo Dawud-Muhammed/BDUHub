@@ -1,6 +1,6 @@
 # Theme management
 
-Koakademy uses `yukazakiri/laravel-shadebridge` for build-time theme imports, removal, and system defaults. The custom profile personalization UI stays in Koakademy; theme-management Artisan commands belong to the package.
+BDUHub uses `yukazakiri/laravel-shadebridge` for build-time theme imports, removal, and system defaults. The custom profile personalization UI stays in BDUHub; theme-management Artisan commands belong to the package.
 
 ## Installation and updates
 
@@ -32,7 +32,7 @@ php artisan theme:default --reset
 
 The default is stored as `defaultColorTheme` in `resources/js/conf/themes.ts`. It applies to visitors without a valid saved color choice. Existing browser selections (`ui-color-theme`) take precedence. Removed or invalid selections fall back to the system default; the fallback is not saved as a user preference. The original `default` palette remains available and protected.
 
-The package's `theme-tools::initialize` Blade view applies the same choice before hydration. Koakademy's React provider validates stored IDs again and removes stale `theme-*` classes. Light/dark appearance remains independent (`ui-theme`).
+The package's `theme-tools::initialize` Blade view applies the same choice before hydration. BDUHub's React provider validates stored IDs again and removes stale `theme-*` classes. Light/dark appearance remains independent (`ui-theme`).
 
 ## Remove old themes
 
@@ -46,4 +46,4 @@ npm run build
 
 Removal cleans files, CSS imports, catalog entries, and type IDs. Removing the system-default theme resets the system default to the original `default` palette. The old application-specific `theme:default --update=URL` command is replaced by importing a named theme and selecting it with `theme:default ID`.
 
-Do not run `theme:setup --force` or overwrite Koakademy's customized profile and theme provider during package upgrades.
+Do not run `theme:setup --force` or overwrite BDUHub's customized profile and theme provider during package upgrades.

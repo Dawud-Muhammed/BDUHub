@@ -1,3 +1,4 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 import { DigitalIdCard, type IdCardData } from "@/components/digital-id-card";
 import { OnboardingChecklistWidget } from "@/components/onboarding-checklist";
 import { OnboardingProvider, type OnboardingChecklistItem } from "@/components/onboarding-context";
@@ -295,7 +296,7 @@ function getShortName(name: string): string {
 }
 
 function formatMoney(value: number, currency: string): string {
-    const currencyPrefix = currency === "USD" ? "$" : "PHP ";
+    const currencyPrefix = currencyLabel(currency) + " ";
 
     return `${currencyPrefix}${value.toLocaleString(undefined, {
         minimumFractionDigits: value % 1 === 0 ? 0 : 2,
@@ -1091,7 +1092,7 @@ export default function StudentDashboard({ user, is_new_user, student_data, id_c
             features?: unknown[];
         };
     }>();
-    const currency = props.branding?.currency || "PHP";
+    const currency = props.branding?.currency || campusCurrency();
     const currentSemester = props.settings?.currentSemester ?? student_data.semester;
     const currentSchoolYear = props.settings?.currentSchoolYear ?? parseInt(student_data.school_year.split("-")[0]);
     const currentSchoolYearLabel =

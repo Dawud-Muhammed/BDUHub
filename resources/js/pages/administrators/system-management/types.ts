@@ -651,7 +651,7 @@ export interface SystemManagementPageProps {
     mcp_servers?: McpServerConfig[];
     trail_dashboard_url?: string | null;
     analytics: AnalyticsConfig;
-    /** Every provider Koakademy knows how to render, for the dynamic UI. */
+    /** Every provider BDUHub knows how to render, for the dynamic UI. */
     analytics_catalog: AnalyticsProviderDefinition[];
     /** The rows currently saved for this installation. */
     analytics_providers: AnalyticsProviderInstance[];

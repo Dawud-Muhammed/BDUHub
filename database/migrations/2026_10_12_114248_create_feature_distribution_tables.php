@@ -67,7 +67,7 @@ return new class extends Migration
         foreach (FeatureToggleRegistry::allKeys() as $key) {
             DB::table('feature_definitions')->insert([
                 'key' => $key, 'enabled' => true, 'mode' => $existing ? 'legacy' : 'enforced',
-                'strategy' => 'defaults', 'percentage' => 0, 'rollout_seed' => hash('sha256', 'koakademy:'.$key),
+                'strategy' => 'defaults', 'percentage' => 0, 'rollout_seed' => hash('sha256', 'bduhub:'.$key),
                 'allow_opt_in' => false, 'revision' => 1, 'created_at' => now(), 'updated_at' => now(),
             ]);
         }

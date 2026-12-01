@@ -21,16 +21,16 @@ return [
     */
 
     'manifest' => [
-        'name' => env('APP_NAME', 'KoAkademy'),
-        'short_name' => 'KOA',
-        'background_color' => '#0f172a',
+        'name' => env('APP_NAME', 'BDUHub'),
+        'short_name' => 'BDUHub',
+        'background_color' => '#164B80',
         'display' => 'standalone',
-        'description' => 'KoAkademy administrative portal progressive web application',
-        'theme_color' => '#0f172a',
+        'description' => 'University management portal for Bahir Dar University',
+        'theme_color' => '#164B80',
         'icons' => [
             [
                 'src' => 'logo.png',
-                'sizes' => 'any',
+                'sizes' => '512x512',
                 'type' => 'image/png',
             ],
         ],

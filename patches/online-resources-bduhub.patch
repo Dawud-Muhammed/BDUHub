@@ -1,0 +1,93 @@
+--- a/app/Enums/OnlineResourceVisibility.php
++++ b/app/Enums/OnlineResourceVisibility.php
+@@ -42,7 +42,7 @@
+     {
+         return match ($this) {
+             self::Public => 'Anyone who scans the QR code can view and open links immediately without signing in.',
+-            self::Authenticated => 'Requires a Koakademy account from this school before viewing links.',
++            self::Authenticated => 'Requires a BDUHub account at this institution to view links.',
+             self::EnrolledOnly => 'Restricted to students enrolled in this class, its instructor, and school administrators.',
+         };
+     }
+--- a/app/Scopes/ClassResourceScope.php
++++ b/app/Scopes/ClassResourceScope.php
+@@ -142,7 +142,7 @@
+         ]));
+
+         $school = $owner->school ?? School::query()->find($owner->school_id);
+-        $schoolName = $school instanceof School ? $school->name : (string) config('app.name', 'Koakademy');
++        $schoolName = $school instanceof School ? $school->name : (string) config('app.name', 'BDUHub');
+         $schoolCode = $school instanceof School ? $school->code : null;
+
+         return [
+--- a/app/Services/OnlineResourceMetadataService.php
++++ b/app/Services/OnlineResourceMetadataService.php
+@@ -300,7 +300,7 @@
+                 $response = Http::withHeaders([
+                     'Accept' => 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.1',
+                     'Accept-Language' => 'en-US,en;q=0.9',
+-                    'User-Agent' => 'Mozilla/5.0 (compatible; KoAkademy-ResourceBot/1.0)',
++                    'User-Agent' => 'Mozilla/5.0 (compatible; BDUHub-ResourceBot/1.0)',
+                 ])
+                     ->withOptions($options)
+                     ->connectTimeout(2)
+--- a/app/Services/OnlineResourceSeoService.php
++++ b/app/Services/OnlineResourceSeoService.php
+@@ -34,7 +34,7 @@
+     ): array {
+         $seoConfig = is_array($serializedHub['seo_config'] ?? null) ? $serializedHub['seo_config'] : [];
+
+-        $schoolName = (string) ($headerMeta['school_name'] ?? config('app.name', 'KoAkademy'));
++        $schoolName = (string) ($headerMeta['school_name'] ?? config('app.name', 'BDUHub'));
+         $headline = (string) ($serializedHub['effective_headline'] ?? $headerMeta['title'] ?? $schoolName);
+         $tagline = is_string($serializedHub['effective_tagline'] ?? null) ? $serializedHub['effective_tagline'] : null;
+
+@@ -131,7 +131,7 @@
+         $hubSeo = is_array($serializedHub['seo_config'] ?? null) ? $serializedHub['seo_config'] : [];
+         $catSeo = is_array($category->seo_config) ? $category->seo_config : [];
+
+-        $schoolName = (string) ($headerMeta['school_name'] ?? config('app.name', 'KoAkademy'));
++        $schoolName = (string) ($headerMeta['school_name'] ?? config('app.name', 'BDUHub'));
+         $hubTitle = (string) ($serializedHub['effective_headline'] ?? $headerMeta['title'] ?? $schoolName);
+         $defaultTitle = "{$category->name} — {$hubTitle}";
+         $defaultDescription = $category->hero_tagline
+--- a/resources/assets/js/components/public-hub-renderer.tsx
++++ b/resources/assets/js/components/public-hub-renderer.tsx
+@@ -63,7 +63,7 @@
+     }
+
+     try {
+-        const raw = window.localStorage.getItem(`koakademy:online-resources:v1:${key}`);
++        const raw = window.localStorage.getItem(`bduhub:online-resources:v1:${key}`) ?? window.localStorage.getItem(`koakademy:online-resources:v1:${key}`);
+         if (!raw) return { pinned: [], recent: [] };
+         const parsed = JSON.parse(raw) as Partial<StoredPreferences>;
+         return {
+@@ -78,7 +78,7 @@
+ function writeStoredPreferences(key: string | undefined, value: StoredPreferences): void {
+     if (!key || typeof window === "undefined") return;
+     try {
+-        window.localStorage.setItem(`koakademy:online-resources:v1:${key}`, JSON.stringify(value));
++        window.localStorage.setItem(`bduhub:online-resources:v1:${key}`, JSON.stringify(value));
+     } catch {
+         // Ignore storage errors in private browsing.
+     }
+--- a/resources/assets/js/components/resource-directory-view.tsx
++++ b/resources/assets/js/components/resource-directory-view.tsx
+@@ -30,7 +30,7 @@
+     }
+
+     try {
+-        const raw = window.localStorage.getItem(`koakademy:online-resources:v1:${key}`);
++        const raw = window.localStorage.getItem(`bduhub:online-resources:v1:${key}`) ?? window.localStorage.getItem(`koakademy:online-resources:v1:${key}`);
+         if (!raw) return { pinned: [], recent: [] };
+         const parsed = JSON.parse(raw) as Partial<StoredPreferences>;
+         return {
+@@ -45,7 +45,7 @@
+ function writeStoredPreferences(key: string | undefined, value: StoredPreferences): void {
+     if (!key || typeof window === "undefined") return;
+     try {
+-        window.localStorage.setItem(`koakademy:online-resources:v1:${key}`, JSON.stringify(value));
++        window.localStorage.setItem(`bduhub:online-resources:v1:${key}`, JSON.stringify(value));
+     } catch {
+         // Ignore storage quota or private browsing errors.
+     }

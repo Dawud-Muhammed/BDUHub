@@ -141,7 +141,7 @@ final class ExternalMcpTool implements Approvable, Tool
      * Read-only calls clear automatically; a mutating call produces the same
      * approval card the copilot already shows for its own bulk operations, so
      * an administrator confirms a write to an external system the same way
-     * they confirm a write to KoAkademy.
+     * they confirm a write to BDUHub.
      */
     public function shouldRequestApproval(Request $request): ?Approval
     {

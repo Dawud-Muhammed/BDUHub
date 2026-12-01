@@ -26,7 +26,7 @@ export function PrintScheduleDialog({
     initialOption?: PrintOption;
 }) {
     const { props } = usePage<{ branding?: Branding }>();
-    const orgName = props.branding?.organizationName || "KoAkademy";
+    const orgName = props.branding?.organizationName || "Bahir Dar University";
     const gradingConfig = useGradingConfig();
     const [printOption, setPrintOption] = useState<PrintOption>(initialOption);
 
@@ -57,6 +57,7 @@ export function PrintScheduleDialog({
             const html = generatePrintDocumentHtml({
                 student,
                 orgName,
+                orgAddress: props.branding?.organizationAddress,
                 gradingConfig,
                 printOption,
             });

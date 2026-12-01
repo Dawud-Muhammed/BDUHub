@@ -147,7 +147,7 @@ export default function MagicLinkPage() {
                                     id="email"
                                     type="email"
                                     autoComplete="email"
-                                    placeholder="name@school.edu"
+                                    placeholder="name@bduhub.test"
                                     required
                                     autoFocus
                                     value={data.email}

@@ -144,7 +144,7 @@ final readonly class EnrollmentEmailTemplatePreviewService
 
         return [
             ...$default['tokens'],
-            'student_name' => 'Santos, Maria',
+            'student_name' => 'Tesfaye, Selam',
             'status' => $status,
             'step_name' => ucwords(str_replace(['_', '-'], ' ', $stepKey)),
             'portal_url' => Config::string('app.url'),
@@ -156,7 +156,7 @@ final readonly class EnrollmentEmailTemplatePreviewService
     private function sampleEnrollment(array $tokens): StudentEnrollment
     {
         $student = new Student;
-        $student->setRawAttributes(['first_name' => 'Maria', 'last_name' => 'Santos']);
+        $student->setRawAttributes(['first_name' => 'Selam', 'last_name' => 'Tesfaye']);
         $course = new Course;
         $course->setRawAttributes(['code' => $tokens['program'], 'title' => 'Sample Computer Science Program']);
         $tuition = new StudentTuition;

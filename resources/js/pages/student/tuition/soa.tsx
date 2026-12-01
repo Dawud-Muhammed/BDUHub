@@ -13,7 +13,7 @@ interface School { name: string; address: string; logo: string; tagline: string;
 interface Issuance { uuid: string; document_number: string; status: "pending" | "ready" | "failed"; issued_at: string; download_url: string | null }
 interface Props { student: Student | null; tuition: Tuition | null; transactions: Transaction[]; filters: { semester: number; school_year: string }; school: School; generated_at: string; currency_code: string; error?: string }
 
-const money = (value: number, currency: string) => new Intl.NumberFormat(currency === "PHP" ? "en-PH" : "en-US", { style: "currency", currency }).format(value || 0);
+const money = (value: number, currency: string) => new Intl.NumberFormat("en", { style: "currency", currency }).format(value || 0);
 
 export default function StatementOfAccount({ student, tuition, transactions, filters, school, generated_at, currency_code, error }: Props) {
     const [issuance, setIssuance] = useState<Issuance | null>(null);
@@ -73,7 +73,6 @@ export default function StatementOfAccount({ student, tuition, transactions, fil
                 <header className="relative grid grid-cols-[74px_1fr_74px] items-center border-b-[3px] border-[#1c3557] pb-4 text-center">
                     <img src={school.logo} alt={`${school.name} logo`} className="h-[66px] w-[66px] object-contain" />
                     <div>
-                        <p className="text-[8px] tracking-[0.22em] uppercase">Republic of the Philippines</p>
                         <h1 className="mt-1 font-serif text-[17px] leading-tight font-bold uppercase">{school.name}</h1>
                         <p className="mt-1 text-[9px] text-slate-600">{school.address}</p>
                         {(school.email || school.phone) && <p className="text-[8px] text-slate-500">{[school.email, school.phone].filter(Boolean).join(" • ")}</p>}

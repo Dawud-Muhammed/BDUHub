@@ -1,9 +1,9 @@
 <x-mail::message>
-<div style="text-align: center; padding: 20px 0; border-bottom: 2px solid {{ $siteSettings['themeColor'] ?? '#0f172a' }}; margin-bottom: 24px;">
+<div style="text-align: center; padding: 20px 0; border-bottom: 2px solid {{ $siteSettings['themeColor'] ?? '#164B80' }}; margin-bottom: 24px;">
     @if(!empty($logoUrl))
         <img src="{{ $logoUrl }}" alt="{{ $siteSettings['organizationName'] ?? config('app.name') }}" style="max-height: 60px; margin-bottom: 10px; display: inline-block;">
     @endif
-    <h2 style="margin: 0; color: {{ $siteSettings['themeColor'] ?? '#0f172a' }}; font-size: 20px; font-family: system-ui, -apple-system, sans-serif;">
+    <h2 style="margin: 0; color: {{ $siteSettings['themeColor'] ?? '#164B80' }}; font-size: 20px; font-family: system-ui, -apple-system, sans-serif;">
         {{ $siteSettings['organizationName'] ?? config('app.name') }}
     </h2>
     @if(!empty($siteSettings['tagline']))
@@ -33,9 +33,9 @@ Dear {{ $student_name }},
 Please proceed to the Cashier's Office to settle your downpayment.
 
 <x-mail::panel>
-**Total Tuition:** ₱{{ number_format($tuition->overall_tuition ?? 0, 2) }}
+**Total Tuition:** {{ $siteSettings['currency'] ?? 'ETB' }} {{ number_format($tuition->overall_tuition ?? 0, 2) }}
 <br>
-**Downpayment Due:** ₱{{ number_format($tuition->downpayment ?? 0, 2) }}
+**Downpayment Due:** {{ $siteSettings['currency'] ?? 'ETB' }} {{ number_format($tuition->downpayment ?? 0, 2) }}
 </x-mail::panel>
 
 Please visit the school within **3 to 5 days** to complete your payment.

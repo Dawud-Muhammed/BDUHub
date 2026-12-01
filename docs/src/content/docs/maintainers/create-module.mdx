@@ -1,11 +1,11 @@
 ---
 title: Create a Module
-description: Build, test, and publish a Composer extension using Koakademy’s working starter.
+description: Build, test, and publish a Composer extension using BDUHub’s working starter.
 ---
 
 # Create a Module
 
-Koakademy extensions are Composer packages delivered in a tested application image. The marketplace lists releases and manages installed module availability. School licenses apply only to paid capabilities.
+BDUHub extensions are Composer packages delivered in a tested application image. The marketplace lists releases and manages installed module availability. School licenses apply only to paid capabilities.
 
 The working starter is in `extensions/starter`. It demonstrates school notes with tenant isolation, policies, validation, permissions, migrations, an Inertia page, a Filament plugin, a Livewire component, and class-based queue work.
 
@@ -27,7 +27,7 @@ npm run build
 
 The extension suite also includes tests under `Modules/*/tests`, so bundled modules' own tests run alongside the Composer package lifecycle checks.
 
-The starter is a development-only Composer path dependency installed at `vendor/koakademy/school-notes-starter`. Production `--no-dev` builds omit it. The integration suite deliberately enables vendor discovery instead of copying the example into `Modules/`.
+The starter is a development-only Composer path dependency installed at `vendor/bduhub/school-notes-starter`. Production `--no-dev` builds omit it. The integration suite deliberately enables vendor discovery instead of copying the example into `Modules/`.
 
 To manage module switches, set `MODULE_MARKETPLACE_ENABLED=true`; the registry URL can remain blank for local work. To explore the screen, run migrations and `php artisan modules:sync-permissions`, enable **SchoolNotes** in **Extensions & licenses**, and assign its two permissions to the intended staff. Select an active school. The page is under `/administrators/school-notes`.
 
@@ -89,7 +89,7 @@ The starter uses `TenantContext` and `BelongsToSchool`, and explicitly sets the 
 
 Declare custom permission names in `module.json`. Run `modules:sync-permissions` during a release. It creates permissions idempotently without assigning them to staff roles. Role grants are a separate administrator decision. The existing role seeder also discovers policies from installed package paths.
 
-For paid functionality, also apply the [enterprise capability checks](/koakademy/development/enterprise-extensions/). A valid license does not replace permission or tenant authorization.
+For paid functionality, also apply the [enterprise capability checks](/BDUHub/development/enterprise-extensions/). A valid license does not replace permission or tenant authorization.
 
 ## Frontend and navigation
 
@@ -115,7 +115,7 @@ Disabling blocks guarded work even if an older worker still has routes registere
 
 The included tests use the host’s existing Pest dependencies and `Tests\\TestCase` as a workbench. They verify permissions, validation, cross-school access, school assignment on writes, and disabled routes. The host lifecycle suite adds discovery, migrations, Filament, navigation, Livewire, and queue checks.
 
-Copy the starter’s workflow into the new repository. It checks out Koakademy, installs the contributed package as a path dependency, tests it, and builds browser/SSR assets. Pin a compatible host tag or commit before publishing. The workflow does not need a registry signing key or production secrets.
+Copy the starter’s workflow into the new repository. It checks out BDUHub, installs the contributed package as a path dependency, tests it, and builds browser/SSR assets. Pin a compatible host tag or commit before publishing. The workflow does not need a registry signing key or production secrets.
 
 ## Publish and contribute
 
@@ -126,7 +126,7 @@ Copy the starter’s workflow into the new repository. It checks out Koakademy, 
 5. Maintainers manually verify the Packagist release and review the generated catalog and legacy index before signing with the existing key. Publication to Packagist does not automatically list or approve a module in the Marketplace.
 6. An operator adopts the package in an application lockfile, builds a tested image, applies migrations, provisions permissions, and completes deployment/activation.
 
-See [Module Registry](/koakademy/maintainers/module-registry/) for registry and rollout commands. Catalog publication alone does not install a package on a school’s server.
+See [Module Registry](/BDUHub/maintainers/module-registry/) for registry and rollout commands. Catalog publication alone does not install a package on a school’s server.
 
 ## Migrate an older bundled module
 

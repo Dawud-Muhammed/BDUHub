@@ -4,93 +4,61 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
-use App\Enums\UserRole;
-use App\Models\Account;
-use App\Models\Classes;
-use App\Models\Faculty;
-use App\Models\Student;
-use App\Models\Subject;
-use App\Models\User;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Role;
+use Illuminate\Support\Facades\DB;
+use RuntimeException;
 
 final class DatabaseSeeder extends Seeder
 {
-    /**
-     * Seed the application's database.
-     *
-     * IMPORTANT: Run seeders in the correct order to maintain referential integrity
-     */
     public function run(): void
     {
-        $this->command->info('🌱 Starting comprehensive database seeding...');
+        DB::transaction(function (): void {
+            // All demo rows and their marker commit together, including on a retry.
+            $created = DB::table('settings')->insertOrIgnore([
+                'group' => 'demo',
+                'name' => 'university_sample_data',
+                'locked' => false,
+                'payload' => 'true',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
 
-        // Phase 1: Foundation Data (Independent tables)
-        $this->command->info('📊 Phase 1: Seeding foundation data...');
-        $this->call([
-            BrandingSettingsSeeder::class,   // Branding defaults
-            GeneralSettingSeeder::class,     // General settings (system configuration)
-            SchoolDepartmentSeeder::class,   // Schools and departments (must run first for school_id)
-            StemCurriculumSeeder::class,     // SHS STEM Curriculum (foundational academic data)
-            ABMCurriculumSeeder::class,      // SHS ABM Curriculum (foundational academic data)
-            HUMSSCurriculumSeeder::class,    // SHS HUMSS Curriculum (foundational academic data)
-            HECurriculumSeeder::class,       // SHS Home Economics Curriculum (foundational academic data)
-            ICTCurriculumSeeder::class,      // SHS ICT Curriculum (foundational academic data)
-            CGCurriculumSeeder::class,       // SHS Caregiving Curriculum (foundational academic data)
-            RolesSeeder::class,              // Sync UserRole enum with Spatie roles
-            UserSeeder::class,               // Users (admins, staff)
-            CourseSeeder::class,             // Courses
-            RoomSeeder::class,               // Rooms
-            FacultySeeder::class,            // faculty members
-            SubjectSeeder::class,            // Subjects (depends on courses)
-        ]);
+            if ($created === 0) {
+                $this->command?->info('The BDUHub sample data has already been seeded.');
 
-        // Phase 2: Student Data (Depends on courses and supporting tables)
-        $this->command->info('👥 Phase 2: Seeding student-related data...');
-        $this->call([
-            StudentRelatedTablesSeeder::class,  // Document locations, contacts, etc.
-            StudentSeeder::class,              // Students (depends on courses and related tables)
-            AccountSeeder::class,              // Accounts (depends on students and faculty)
-        ]);
+                return;
+            }
 
-        // // Phase 3: Academic Structure (Depends on subjects, faculty, rooms)
-        $this->command->info('🏫 Phase 3: Seeding academic structure...');
-        $this->call([
-            ClassSeeder::class,         // Classes (depends on subjects, faculty, rooms)
-            ScheduleSeeder::class,      // Schedules (depends on classes and rooms)
-        ]);
+            // The sample enrollments reference fixed IDs and must never attach to existing records.
+            foreach (['schools', 'users', 'students', 'faculty', 'courses', 'rooms'] as $table) {
+                if (DB::table($table)->exists()) {
+                    throw new RuntimeException('The BDUHub demo requires an empty application database. Existing records were preserved.');
+                }
+            }
 
-        // Phase 4: Enrollments (Depends on students, courses, subjects, classes)
-        $this->command->info('📝 Phase 4: Seeding enrollment data...');
-        $this->call([
-            StudentEnrollmentSeeder::class,    // Student enrollments
-            StudentEnrollmentCurrentSemesterSeeder::class, // Student Enrollment in current sem
-            SubjectEnrollmentSeeder::class,    // Subject enrollments (depends on student enrollments)
-            ClassEnrollmentSeeder::class,      // Class enrollments (depends on classes and students)
-        ]);
-
-        // // Phase 5: Financial Data (Depends on enrollments)
-        $this->command->info('💰 Phase 5: Seeding financial data...');
-        $this->call([
-            StudentTuitionSeeder::class,       // Student tuition records
-            TransactionSeeder::class,          // Transactions and payments
-        ]);
-
-        // // Phase 6: Administrative Data (Depends on students)
-        $this->command->info('📋 Phase 6: Seeding administrative data...');
-        $this->call([
-            StudentClearanceSeeder::class,     // Student clearances
-        ]);
-
-        // // Create the original developer account
-        $developer = User::factory()->create([
-            'name' => 'Achyut Neupane',
-            'email' => 'achyutkneupane@gmail.com',
-            'role' => UserRole::Developer,
-            'password' => bcrypt('Achyut@123'),
-        ]);
-        $developer->assignRole(Role::findByName(UserRole::Developer->value, 'web'));
-
-        $this->command->info('✅ Database seeding completed successfully!');
+            $this->call([
+                BrandingSettingsSeeder::class,
+                GeneralSettingSeeder::class,
+                SchoolDepartmentSeeder::class,
+                RolesSeeder::class,
+                UserSeeder::class,
+                CourseSeeder::class,
+                RoomSeeder::class,
+                FacultySeeder::class,
+                SubjectSeeder::class,
+                StudentRelatedTablesSeeder::class,
+                StudentSeeder::class,
+                AccountSeeder::class,
+                ClassSeeder::class,
+                ScheduleSeeder::class,
+                StudentEnrollmentSeeder::class,
+                StudentEnrollmentCurrentSemesterSeeder::class,
+                SubjectEnrollmentSeeder::class,
+                ClassEnrollmentSeeder::class,
+                StudentTuitionSeeder::class,
+                TransactionSeeder::class,
+                StudentClearanceSeeder::class,
+            ]);
+        });
     }
 }

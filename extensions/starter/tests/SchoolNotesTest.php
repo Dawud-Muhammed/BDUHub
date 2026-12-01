@@ -11,7 +11,7 @@ use App\Modules\ModuleStateRepository;
 use App\Services\TenantContext;
 use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia;
-use Koakademy\SchoolNotes\Models\SchoolNote;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 
 uses(Tests\TestCase::class);
 
@@ -25,7 +25,7 @@ beforeEach(function (): void {
     app()->forgetInstance(App\Modules\ModuleAccessService::class);
     app(ModulePermissionService::class)->sync();
     Illuminate\Support\Facades\Http::preventStrayRequests();
-    Illuminate\Support\Facades\Http::fake(['https://api.github.com/repos/yukazakiri/koakademy/*' => Illuminate\Support\Facades\Http::response([])]);
+    Illuminate\Support\Facades\Http::fake(['https://api.github.com/repos/Dawud-Muhammed/BDUHub/*' => Illuminate\Support\Facades\Http::response([])]);
 });
 
 afterEach(function (): void {

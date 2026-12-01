@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 export type InventoryItem = {
     id: number;
     name: string;
@@ -95,8 +96,8 @@ export const defaultPaymentWorkspace: PaymentWorkspacePreference = {
     default_payment_method: "Cash",
 };
 
-export function formatCurrency(amount: number, currency = "PHP"): string {
-    return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+export function formatCurrency(amount: number, currency = campusCurrency()): string {
+    return new Intl.NumberFormat("en", {
         style: "currency",
         currency,
         minimumFractionDigits: 2,

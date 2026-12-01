@@ -137,11 +137,11 @@ const ADMIN_AGENTS: {
 
 export function AdminAiFloatingWidget({ user }: AdminAiFloatingWidgetProps) {
     const userId = user?.id ? String(user.id) : "guest";
-    const preferredModelKey = `koakademy_ai_preferred_model_${userId}`;
-    const widgetOpenKey = `koakademy_ai_widget_open_${userId}`;
-    const widgetExpandedKey = `koakademy_ai_widget_expanded_${userId}`;
-    const widgetAgentKey = `koakademy_ai_widget_agent_${userId}`;
-    const widgetPersistenceKey = `koakademy_ai_widget_${userId}`;
+    const preferredModelKey = `bduhub_ai_preferred_model_${userId}`;
+    const widgetOpenKey = `bduhub_ai_widget_open_${userId}`;
+    const widgetExpandedKey = `bduhub_ai_widget_expanded_${userId}`;
+    const widgetAgentKey = `bduhub_ai_widget_agent_${userId}`;
+    const widgetPersistenceKey = `bduhub_ai_widget_${userId}`;
     const page = usePage<{ featureFlags?: FeatureFlags }>();
     const { featureFlags } = page.props;
     const pageUrl = page.url;

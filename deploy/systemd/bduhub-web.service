@@ -1,0 +1,26 @@
+[Unit]
+Description=BDUHub FrankenPHP Web Server
+Wants=network-online.target
+After=network-online.target postgresql.service redis-server.service
+
+[Service]
+Type=exec
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/bduhub
+EnvironmentFile=/var/www/bduhub/.env
+Environment=APP_ENV=production
+Environment=PORT=8000
+ExecStart=/usr/bin/php /var/www/bduhub/artisan octane:start --server=frankenphp --host=127.0.0.1 --port=8000 --admin-port=2019
+Restart=always
+RestartSec=3
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/var/www/bduhub/storage /var/www/bduhub/bootstrap/cache
+
+[Install]
+WantedBy=multi-user.target

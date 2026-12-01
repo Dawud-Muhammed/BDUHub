@@ -8,8 +8,6 @@ use App\Enums\CivilStatus;
 use App\Enums\ClearanceStatus;
 use App\Enums\Gender;
 use App\Enums\Nationality;
-use App\Enums\Religion;
-use App\Enums\StudentData;
 use App\Enums\StudentStatus;
 use App\Models\Course;
 use App\Models\School;
@@ -31,15 +29,16 @@ final class StudentFactory extends Factory
         $schoolId = $school?->id ?? School::factory()->create()->id;
         $course = Course::query()->inRandomOrder()->first();
         $courseId = $course?->id ?? Course::factory()->create()->id;
+        $origin = StudentData::randomOrigin();
         $gender = Gender::random();
         $academicYear = $this->faker->numberBetween(1, 4);
         $birthDate = StudentData::randomBirthDate(16 + ($academicYear - 1), 25 + ($academicYear - 1));
 
         $firstName = $gender === Gender::Male
-            ? $this->faker->randomElement(StudentData::filipinoFirstNamesMale())
-            : $this->faker->randomElement(StudentData::filipinoFirstNamesFemale());
+            ? $this->faker->randomElement(StudentData::MALE_NAMES)
+            : $this->faker->randomElement(StudentData::FEMALE_NAMES);
 
-        $lastName = $this->faker->randomElement(StudentData::filipinoLastNames());
+        $lastName = $this->faker->randomElement(StudentData::MALE_NAMES);
 
         return [
             'institution_id' => $schoolId,
@@ -48,16 +47,16 @@ final class StudentFactory extends Factory
             'lrn' => StudentData::randomLrn(),
             'student_type' => 'college',
             'first_name' => $firstName,
-            'middle_name' => $this->faker->randomElement(StudentData::filipinoMiddleNames()),
+            'middle_name' => $this->faker->randomElement(StudentData::MALE_NAMES),
             'last_name' => $lastName,
-            'suffix' => $this->faker->randomElement(StudentData::filipinoSuffixes()),
-            'email' => mb_strtolower((string) $firstName).'.'.mb_strtolower((string) $lastName).$this->faker->numerify('#').'@student.koakademy.edu',
+            'suffix' => null,
+            'email' => mb_strtolower((string) $firstName).'.'.mb_strtolower((string) $lastName).$this->faker->unique()->numerify('######').'@student.bduhub.test',
             'phone' => StudentData::randomPhoneNumber(),
             'birth_date' => $birthDate,
             'gender' => $gender->value,
             'civil_status' => CivilStatus::forStudents()->value,
-            'nationality' => Nationality::forPhilippines()->value,
-            'religion' => Religion::commonPhilippines()->value,
+            'nationality' => Nationality::Ethiopian->value,
+            'religion' => null,
             'address' => StudentData::randomAddress(),
             'emergency_contact' => StudentData::emergencyContact(),
             'status' => StudentStatus::Enrolled->value,
@@ -66,19 +65,11 @@ final class StudentFactory extends Factory
             'academic_year' => $academicYear,
             'clearance_status' => ClearanceStatus::CLEARED->value,
             'contacts' => json_encode(StudentData::randomContacts()),
-            'region_of_origin' => $this->faker->randomElement(StudentData::sampleRegions()),
-            'province_of_origin' => $this->faker->randomElement(StudentData::sampleProvinces()),
-            'city_of_origin' => $this->faker->randomElement(StudentData::sampleCities()),
-            'is_indigenous_person' => $this->faker->boolean(10),
-            'indigenous_group' => $this->faker->boolean(10) ? $this->faker->randomElement([
-                'Igorot',
-                'Mangyan',
-                'Tao',
-                'Badjao',
-                'Moro',
-                'Lumad',
-                'IP',
-            ]) : null,
+            'region_of_origin' => $origin['region'],
+            'province_of_origin' => null,
+            'city_of_origin' => $origin['city'],
+            'is_indigenous_person' => false,
+            'indigenous_group' => null,
         ];
     }
 
@@ -133,7 +124,7 @@ final class StudentFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'gender' => Gender::Male->value,
-            'first_name' => $this->faker->randomElement(StudentData::filipinoFirstNamesMale()),
+            'first_name' => $this->faker->randomElement(StudentData::MALE_NAMES),
         ]);
     }
 
@@ -141,7 +132,7 @@ final class StudentFactory extends Factory
     {
         return $this->state(fn (array $attributes): array => [
             'gender' => Gender::Female->value,
-            'first_name' => $this->faker->randomElement(StudentData::filipinoFirstNamesFemale()),
+            'first_name' => $this->faker->randomElement(StudentData::FEMALE_NAMES),
         ]);
     }
 

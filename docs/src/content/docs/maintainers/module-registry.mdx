@@ -1,6 +1,6 @@
 ---
 title: Module Registry
-description: Publish, install, update, and operate standalone KoAkademy modules.
+description: Publish, install, update, and operate standalone BDUHub modules.
 ---
 
 # Module Registry
@@ -17,7 +17,7 @@ package installer. Composer and the application image remain the code delivery
 boundary.
 
 If you are creating a new module from the beginning, follow the complete
-[Create a Module guide](/koakademy/maintainers/create-module/). This page
+[Create a Module guide](/BDUHub/maintainers/create-module/). This page
 focuses on the registry, signing, installation, and update boundary.
 
 ## How the pieces fit together
@@ -38,16 +38,16 @@ migrations, or restart Swarm.
 
 The Marketplace fetches the signed catalog at runtime, using the configured
 cache TTL. Contributors can therefore publish new catalog entries without
-changing the KoAkademy core repository. A catalog entry describes an available
+changing the BDUHub core repository. A catalog entry describes an available
 release; it does not mean that the PHP package is installed in a particular
 image.
 
-See [Module ownership and migration](/koakademy/maintainers/module-ownership/) for the existing domain packages and the safe replacement of a bundled copy.
+See [Module ownership and migration](/BDUHub/maintainers/module-ownership/) for the existing domain packages and the safe replacement of a bundled copy.
 
 ## Install a standalone module
 
 Once a public package and its desired release are available on Packagist,
-require it from the KoAkademy application repository:
+require it from the BDUHub application repository:
 
 ```sh
 composer require koakademy/forms:^1.10
@@ -56,9 +56,9 @@ composer require koakademy/forms:^1.10
 A Marketplace entry and Packagist publication are separate: confirm both when
 appropriate. The six migrated packages temporarily use direct Git fallbacks until their
 `v1.1.0` releases are registered. Packagist has priority when a package is available; see the
-[handoff](/koakademy/maintainers/module-ownership/) before removing the fallbacks.
+[handoff](/BDUHub/maintainers/module-ownership/) before removing the fallbacks.
 
-Commit `composer.json` and `composer.lock`, then build the normal KoAkademy
+Commit `composer.json` and `composer.lock`, then build the normal BDUHub
 image. Run migrations and `php artisan modules:sync-permissions` in the release container,
 validate with `php artisan modules:validate --all`, clear/rebuild application caches, and roll the Swarm
 service. Only after the package is in the image should a super administrator
@@ -73,7 +73,7 @@ the completed rollout explicitly with
 
 The current Forms package supports authenticated, guest-identifier, anonymous,
 and record-bound invitation forms, protected submissions, reusable templates,
-safe suggestions, and KoAkademy student-model mappings. Its built-in Student
+safe suggestions, and BDUHub student-model mappings. Its built-in Student
 Profile Completion template renders only missing fields and applies answers
 with blank-only concurrency protection. Sparse fields use the host
 `students.profile_details` JSON column while existing normalized columns remain
@@ -82,7 +82,7 @@ the first storage target.
 When a newer catalog release is available, Marketplace shows an **Update**
 button. For Composer-installed modules it displays and can copy the exact
 `composer require` command for the release. For legacy source-tree modules it
-explains that the source must be updated or migrated in the KoAkademy
+explains that the source must be updated or migrated in the BDUHub
 repository. In both cases, updating still requires a new image build and a
 rollout; the button never changes PHP code inside a running container.
 See the [Forms module repository](https://github.com/yukazakiri/koakademy-module-forms)
@@ -129,7 +129,7 @@ registry key from protected storage:
 
 ```sh
 php scripts/validate-registry.php
-php /path/to/koakademy/scripts/validate-module-catalog.php registry.json
+php /path/to/bduhub/scripts/validate-module-catalog.php registry.json
 php scripts/sign-registry.php registry.json /secure/registry-private.key registry.json
 php scripts/validate-registry.php
 php scripts/verify-registry.php
@@ -150,7 +150,7 @@ For a future Announcement release:
 
 1. Tag the release in the Announcement module repository.
 2. Verify the release and source commit on Packagist, then have maintainers review and sign the catalog update and wait for Pages publication.
-3. In KoAkademy, run:
+3. In BDUHub, run:
 
     ```sh
     composer update koakademy/announcement --with-dependencies
@@ -182,7 +182,7 @@ The six migrated domain extensions are installed from Composer, while
 EnterpriseReporting remains bundled in `Modules/`. Older installations may still
 have bundled copies. Never install a package alongside a bundled module with the
 same identity; migrate it in a tested change while preserving database and
-activation state. See [Module ownership and migration](/koakademy/maintainers/module-ownership/).
+activation state. See [Module ownership and migration](/BDUHub/maintainers/module-ownership/).
 
 ## Configuration and troubleshooting
 

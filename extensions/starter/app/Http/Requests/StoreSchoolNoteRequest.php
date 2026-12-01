@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Http\Requests;
+namespace BDUHub\SchoolNotes\Http\Requests;
 
 use App\Models\User;
 use Illuminate\Foundation\Http\FormRequest;
-use Koakademy\SchoolNotes\Models\SchoolNote;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 
 final class StoreSchoolNoteRequest extends FormRequest
 {

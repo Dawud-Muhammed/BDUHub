@@ -24,24 +24,24 @@ const getInitialAppName = (): string => {
             return appName.trim();
         }
     }
-    return "Portal";
+    return "BDUHub";
 };
 
 export const DEFAULT_BRANDING: Branding = {
     appName: getInitialAppName(),
-    appShortName: "Portal",
-    organizationName: getInitialAppName(),
-    organizationShortName: "Portal",
+    appShortName: "BDUHub",
+    organizationName: "Bahir Dar University",
+    organizationShortName: "BDU",
     organizationAddress: null,
     supportEmail: null,
     supportPhone: null,
-    tagline: "Your Campus, Your Connection",
+    tagline: "University services for students, faculty, and staff",
     copyrightText: `${new Date().getFullYear()} All rights reserved.`,
-    themeColor: "#0f172a",
-    currency: "PHP",
+    themeColor: "#164B80",
+    currency: "ETB",
     authLayout: "split",
     logo: "/logo.png",
-    favicon: "/logo.png",
+    favicon: "/images/bduhub-mark.svg",
 };
 
 export function resolveBranding(branding?: Partial<Branding> | null): Branding {

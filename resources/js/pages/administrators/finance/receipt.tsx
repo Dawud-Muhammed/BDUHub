@@ -65,7 +65,7 @@ interface ReceiptProps {
 }
 
 function formatCurrency(amount: number, currency: string): string {
-    return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", {
+    return new Intl.NumberFormat("en", {
         style: "currency",
         currency,
         minimumFractionDigits: 2,

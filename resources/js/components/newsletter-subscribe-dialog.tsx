@@ -17,7 +17,7 @@ interface NewsletterSharedProps {
     feedback?: NewsletterFeedback;
 }
 
-const SNOOZE_STORAGE_KEY = "koakademy.newsletter-prompt-snoozed";
+const SNOOZE_STORAGE_KEY = "bduhub.newsletter-prompt-snoozed";
 const PROMPT_DELAY_MS = 1500;
 
 /**

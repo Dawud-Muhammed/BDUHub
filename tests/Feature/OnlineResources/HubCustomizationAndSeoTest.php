@@ -32,8 +32,8 @@ beforeEach(function (): void {
     ]);
 
     $this->school = School::factory()->create([
-        'code' => 'KOA',
-        'name' => 'KoAkademy University',
+        'code' => 'BDU',
+        'name' => 'BDUHub University',
         'is_active' => true,
     ]);
 
@@ -54,13 +54,13 @@ it('customizes the school hub website, uploads raster media, rejects SVG, and se
         ->put(route('administrators.online-resources.hub-settings.update'), [
             'visibility' => 'public',
             'is_published' => true,
-            'headline' => 'KoAkademy Student Digital Hub',
+            'headline' => 'BDUHub Student Digital Hub',
             'tagline' => 'All essential portals and guides in one clean place.',
             'announcement_text' => 'Midterm study guides are live',
-            'announcement_url' => 'https://guides.koakademy.edu',
+            'announcement_url' => 'https://guides.bduhub.test',
             'cta_label' => 'Main Website',
-            'cta_url' => 'https://koakademy.edu',
-            'footer_text' => 'KoAkademy Office of Student Services',
+            'cta_url' => 'https://bduhub.test',
+            'footer_text' => 'BDUHub Office of Student Services',
             'design_config' => [
                 'layout' => OnlineResourceLayout::Minimalist->value,
                 'theme' => OnlineResourceTheme::ClientDefault->value,
@@ -69,9 +69,9 @@ it('customizes the school hub website, uploads raster media, rejects SVG, and se
                 'card_style' => 'bordered',
             ],
             'seo_config' => [
-                'meta_title' => 'KoAkademy Digital Hub | Student Resources',
-                'meta_description' => 'Curated official student links, forms, and portals at KoAkademy University.',
-                'keywords' => 'koakademy, student links, campus portal',
+                'meta_title' => 'BDUHub Digital Hub | Student Resources',
+                'meta_description' => 'Curated official student links, forms, and portals at BDUHub University.',
+                'keywords' => 'bduhub, student links, campus portal',
                 'robots_index' => true,
                 'structured_data_enabled' => true,
             ],
@@ -109,25 +109,25 @@ it('customizes the school hub website, uploads raster media, rejects SVG, and se
             'accent_color' => 'client',
         ],
         'seo_config' => [
-            'meta_title' => 'Library Databases — KoAkademy',
-            'meta_description' => 'Direct access to KoAkademy research databases and digital archives.',
+            'meta_title' => 'Library Databases — BDUHub',
+            'meta_description' => 'Direct access to BDUHub research databases and digital archives.',
             'robots_index' => true,
         ],
     ]);
 
     OnlineResourceLink::factory()->forCategory($category)->create([
         'title' => 'Digital Journals',
-        'url' => 'https://journals.koakademy.edu',
+        'url' => 'https://journals.bduhub.test',
         'is_active' => true,
     ]);
 
     // 1. Main Public Hub Website (as guest) serves SSR HTML SEO + JSON-LD + public caching
     Auth::logout();
-    $hubResponse = get(route('online-resources.directory', ['schoolCode' => 'KOA']));
+    $hubResponse = get(route('online-resources.directory', ['schoolCode' => 'BDU']));
 
     $hubResponse->assertSuccessful()
-        ->assertSee('<title inertia>KoAkademy Digital Hub | Student Resources</title>', false)
-        ->assertSee('Curated official student links, forms, and portals at KoAkademy University.', false)
+        ->assertSee('<title inertia>BDUHub Digital Hub | Student Resources</title>', false)
+        ->assertSee('Curated official student links, forms, and portals at BDUHub University.', false)
         ->assertSee('application/ld+json', false)
         ->assertSee('CollectionPage', false)
         ->assertInertia(fn ($page) => $page
@@ -135,17 +135,17 @@ it('customizes the school hub website, uploads raster media, rejects SVG, and se
             ->where('viewMode', 'hub')
             ->where('resolvedDesign.layout', 'minimalist')
             ->where('resolvedDesign.accent_color', 'client')
-            ->where('hubSettings.headline', 'KoAkademy Student Digital Hub')
+            ->where('hubSettings.headline', 'BDUHub Student Digital Hub')
         );
 
     expect((string) $hubResponse->headers->get('Cache-Control'))->toContain('public');
 
-    // 2. Dedicated Category Hub Website via /q/{shortCode} uses category custom design & canonicalizes to /resources/KOA/library-databases
+    // 2. Dedicated Category Hub Website via /q/{shortCode} uses category custom design & canonicalizes to /resources/BDU/library-databases
     $categoryResponse = get(route('online-resources.qr.resolve', ['shortCode' => $category->short_code]));
-    $expectedCanonical = route('online-resources.directory', ['schoolCode' => 'KOA', 'categorySlug' => 'library-databases']);
+    $expectedCanonical = route('online-resources.directory', ['schoolCode' => 'BDU', 'categorySlug' => 'library-databases']);
 
     $categoryResponse->assertSuccessful()
-        ->assertSee('<title inertia>Library Databases — KoAkademy</title>', false)
+        ->assertSee('<title inertia>Library Databases — BDUHub</title>', false)
         ->assertSee('<link rel="canonical" href="'.$expectedCanonical.'">', false)
         ->assertInertia(fn ($page) => $page
             ->component('OnlineResources/Public/Hub')
@@ -183,18 +183,18 @@ it('enforces visibility gates, noindex headers, and excludes private or unlisted
     $sitemap = get(route('online-resources.sitemap'));
     $sitemap->assertSuccessful()
         ->assertHeader('Content-Type', 'application/xml; charset=utf-8')
-        ->assertSee('/resources/KOA/public-admissions', false)
-        ->assertDontSee('/resources/KOA/unlisted-orientation', false)
-        ->assertDontSee('/resources/KOA/internal-faculty-memo', false);
+        ->assertSee('/resources/BDU/public-admissions', false)
+        ->assertDontSee('/resources/BDU/unlisted-orientation', false)
+        ->assertDontSee('/resources/BDU/internal-faculty-memo', false);
 
     // Public unlisted category loads for guests but emits X-Robots-Tag: noindex, nofollow
-    $unlistedResponse = get(route('online-resources.directory', ['schoolCode' => 'KOA', 'categorySlug' => $publicUnlisted->slug]));
+    $unlistedResponse = get(route('online-resources.directory', ['schoolCode' => 'BDU', 'categorySlug' => $publicUnlisted->slug]));
     $unlistedResponse->assertSuccessful()
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertDontSee('application/ld+json', false);
 
     // Private authenticated category hides slug from guests (404 anti-enumeration) and redirects QR scans to login
-    get(route('online-resources.directory', ['schoolCode' => 'KOA', 'categorySlug' => $privateAuth->slug]))
+    get(route('online-resources.directory', ['schoolCode' => 'BDU', 'categorySlug' => $privateAuth->slug]))
         ->assertNotFound();
 
     get(route('online-resources.qr.resolve', ['shortCode' => $privateAuth->short_code]))
@@ -202,14 +202,14 @@ it('enforces visibility gates, noindex headers, and excludes private or unlisted
 
     // Signed-in admin can view private category, but it is still strictly noindex + private no-store
     $privateResponse = actingAs($this->admin)
-        ->get(route('online-resources.directory', ['schoolCode' => 'KOA', 'categorySlug' => $privateAuth->slug]));
+        ->get(route('online-resources.directory', ['schoolCode' => 'BDU', 'categorySlug' => $privateAuth->slug]));
 
     $privateResponse->assertSuccessful()
         ->assertHeader('X-Robots-Tag', 'noindex, nofollow')
         ->assertDontSee('application/ld+json', false);
     expect((string) $privateResponse->headers->get('Cache-Control'))->toContain('private');
 
-    // Switching entire school hub to authenticated blocks guests from /resources/KOA and removes from sitemap
+    // Switching entire school hub to authenticated blocks guests from /resources/BDU and removes from sitemap
     actingAs($this->admin)
         ->put(route('administrators.online-resources.hub-settings.update'), [
             'visibility' => 'authenticated',
@@ -218,19 +218,19 @@ it('enforces visibility gates, noindex headers, and excludes private or unlisted
         ->assertRedirect();
 
     Auth::logout();
-    get(route('online-resources.directory', ['schoolCode' => 'KOA']))
+    get(route('online-resources.directory', ['schoolCode' => 'BDU']))
         ->assertRedirect(route('login'));
 
     get(route('online-resources.sitemap'))
         ->assertSuccessful()
-        ->assertDontSee('/resources/KOA', false);
+        ->assertDontSee('/resources/BDU', false);
 });
 
 it('supports customizable Class Resource Hub websites with visibility enforcement for faculty and enrolled students', function (): void {
     $facultyUser = User::factory()->create([
         'role' => UserRole::Instructor,
         'school_id' => $this->school->id,
-        'email' => 'prof.hub@koakademy.test',
+        'email' => 'prof.hub@bduhub.test',
         'faculty_id_number' => 'FAC-60001',
     ]);
     $faculty = Faculty::query()->create([
@@ -259,7 +259,7 @@ it('supports customizable Class Resource Hub websites with visibility enforcemen
     $enrolledUser = User::factory()->create([
         'role' => UserRole::Student,
         'school_id' => $this->school->id,
-        'email' => 'enrolled.hub@koakademy.test',
+        'email' => 'enrolled.hub@bduhub.test',
     ]);
     $student = Student::factory()->create([
         'school_id' => $this->school->id,
@@ -275,7 +275,7 @@ it('supports customizable Class Resource Hub websites with visibility enforcemen
     $outsiderUser = User::factory()->create([
         'role' => UserRole::Student,
         'school_id' => $this->school->id,
-        'email' => 'outsider.hub@koakademy.test',
+        'email' => 'outsider.hub@bduhub.test',
     ]);
 
     // Faculty customizes their Class Resource Hub Website with Bento layout & enrolled_only visibility
@@ -304,7 +304,7 @@ it('supports customizable Class Resource Hub websites with visibility enforcemen
     ]);
     OnlineResourceLink::factory()->forCategory($category)->create([
         'title' => 'GitHub Repo',
-        'url' => 'https://github.com/koakademy/cs201-labs',
+        'url' => 'https://github.com/bduhub/cs201-labs',
     ]);
 
     // Guest is redirected to login; non-enrolled student gets 403

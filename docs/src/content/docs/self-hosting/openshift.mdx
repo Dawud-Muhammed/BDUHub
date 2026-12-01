@@ -1,15 +1,17 @@
 ---
 title: Self-Hosting on Red Hat OpenShift
-description: Deploy KoAkademy in enterprise Red Hat OpenShift (OKD, ARO, ROSA, OCP) environments.
+description: Deploy BDUHub in enterprise Red Hat OpenShift (OKD, ARO, ROSA, OCP) environments.
 ---
 
-This guide covers running KoAkademy on [Red Hat OpenShift Container Platform (OCP)](https://www.redhat.com/en/technologies/cloud-computing/openshift), Azure Red Hat OpenShift (ARO), or Red Hat OpenShift on AWS (ROSA).
+The image tags below are examples. Use a BDUHub image you have built and published, or a release tag verified in your registry.
+
+This guide covers running BDUHub on [Red Hat OpenShift Container Platform (OCP)](https://www.redhat.com/en/technologies/cloud-computing/openshift), Azure Red Hat OpenShift (ARO), or Red Hat OpenShift on AWS (ROSA).
 
 ## OpenShift Architectural Considerations
 
 1. **Security Context Constraints (SCC)**:
-   - KoAkademy's production image runs `supervisord` to manage FrankenPHP, Inertia SSR, and worker processes, and switches child processes to the `laravel` user (`1000:1000`).
-   - Grant the `anyuid` SCC to the deployment's ServiceAccount (`oc adm policy add-scc-to-user anyuid -z default -n koakademy`), or run FrankenPHP directly as an unprivileged entrypoint when enforcing `restricted-v2`.
+   - BDUHub's production image runs `supervisord` to manage FrankenPHP, Inertia SSR, and worker processes, and switches child processes to the `laravel` user (`1000:1000`).
+   - Grant the `anyuid` SCC to the deployment's ServiceAccount (`oc adm policy add-scc-to-user anyuid -z default -n bduhub`), or run FrankenPHP directly as an unprivileged entrypoint when enforcing `restricted-v2`.
 2. **OpenShift Routes**:
    - OpenShift uses `Route` objects backed by HAProxy routers for ingress traffic and automatic TLS edge termination.
 3. **Storage**:
@@ -22,14 +24,14 @@ This guide covers running KoAkademy on [Red Hat OpenShift Container Platform (OC
 Create a dedicated OpenShift project:
 
 ```sh
-oc new-project koakademy --display-name="KoAkademy School System"
-oc adm policy add-scc-to-user anyuid -z default -n koakademy
+oc new-project bduhub --display-name="BDUHub University Management"
+oc adm policy add-scc-to-user anyuid -z default -n bduhub
 ```
 
 Create OpenShift secrets:
 
 ```sh
-oc create secret generic koakademy-secrets \
+oc create secret generic bduhub-secrets \
   --from-literal=APP_KEY="base64:YOUR_32_BYTE_APP_KEY" \
   --from-literal=DB_PASSWORD="YourSecurePostgresPassword" \
   --from-literal=REDIS_PASSWORD="YourSecureRedisPassword"
@@ -40,19 +42,19 @@ oc create secret generic koakademy-secrets \
 ## Step 2: Create ConfigMap
 
 ```yaml
-# koakademy-configmap.yaml
+# bduhub-configmap.yaml
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: koakademy-config
-  namespace: koakademy
+  name: bduhub-config
+  namespace: bduhub
 data:
-  APP_NAME: "KoAkademy"
+  APP_NAME: "BDUHub"
   APP_ENV: "production"
   APP_DEBUG: "false"
-  APP_URL: "https://koakademy.apps.cluster.example.com"
-  PORTAL_HOST: "koakademy.apps.cluster.example.com"
-  ADMIN_HOST: "koakademy.apps.cluster.example.com"
+  APP_URL: "https://bduhub.apps.cluster.example.com"
+  PORTAL_HOST: "bduhub.apps.cluster.example.com"
+  ADMIN_HOST: "bduhub.apps.cluster.example.com"
   TRUSTED_PROXIES: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
   OCTANE_SERVER: "frankenphp"
   HORIZON_IN_HTTP_CONTAINER: "false"
@@ -63,8 +65,8 @@ data:
   DB_CONNECTION: "pgsql"
   DB_HOST: "postgresql"
   DB_PORT: "5432"
-  DB_DATABASE: "koakademy"
-  DB_USERNAME: "koakademy"
+  DB_DATABASE: "bduhub"
+  DB_USERNAME: "bduhub"
   CACHE_STORE: "redis"
   SESSION_DRIVER: "redis"
   QUEUE_CONNECTION: "redis"
@@ -79,7 +81,7 @@ data:
 Apply the ConfigMap:
 
 ```sh
-oc apply -f koakademy-configmap.yaml
+oc apply -f bduhub-configmap.yaml
 ```
 
 ---
@@ -94,7 +96,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: gotenberg
-  namespace: koakademy
+  namespace: bduhub
 spec:
   replicas: 1
   selector:
@@ -122,7 +124,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: gotenberg
-  namespace: koakademy
+  namespace: bduhub
 spec:
   selector:
     app: gotenberg
@@ -144,16 +146,16 @@ oc apply -f dependencies.yaml
 Migrations are a release step, not a container boot. The application is only
 started after the schema is prepared.
 
-Create `koakademy-migrate-job.yaml`. The job reads the same configuration and
+Create `bduhub-migrate-job.yaml`. The job reads the same configuration and
 the same secrets as the application, so it migrates the application database:
 
 ```yaml
-# koakademy-migrate-job.yaml
+# bduhub-migrate-job.yaml
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: koakademy-migrate
-  namespace: koakademy
+  name: bduhub-migrate
+  namespace: bduhub
 spec:
   backoffLimit: 3
   template:
@@ -162,27 +164,27 @@ spec:
       containers:
         - name: migrate
           # The same release-specific FrankenPHP tag the application deployment uses.
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           command: ["php", "artisan", "migrate", "--force", "--no-interaction"]
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
 ```
 
 ---
 
-## Step 5: Deploy KoAkademy Application, Horizon & Scheduler
+## Step 5: Deploy BDUHub Application, Horizon & Scheduler
 
 ```yaml
-# koakademy-deployment.yaml
+# bduhub-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: koakademy
-  namespace: koakademy
+  name: bduhub
+  namespace: bduhub
 spec:
   replicas: 2
   strategy:
@@ -192,16 +194,16 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: koakademy
+      app: bduhub
   template:
     metadata:
       labels:
-        app: koakademy
+        app: bduhub
     spec:
       containers:
         - name: app
           # The same release-specific FrankenPHP tag the migration job uses.
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -210,9 +212,9 @@ spec:
               name: admin
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
           resources:
             requests:
               cpu: 500m
@@ -236,21 +238,21 @@ spec:
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: koakademy-horizon
-  namespace: koakademy
+  name: bduhub-horizon
+  namespace: bduhub
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: koakademy-horizon
+      app: bduhub-horizon
   template:
     metadata:
       labels:
-        app: koakademy-horizon
+        app: bduhub-horizon
     spec:
       containers:
         - name: horizon
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           env:
             - name: CONTAINER_MODE
@@ -263,28 +265,28 @@ spec:
               value: "false"
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: koakademy-scheduler
-  namespace: koakademy
+  name: bduhub-scheduler
+  namespace: bduhub
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: koakademy-scheduler
+      app: bduhub-scheduler
   template:
     metadata:
       labels:
-        app: koakademy-scheduler
+        app: bduhub-scheduler
     spec:
       containers:
         - name: scheduler
-          image: ghcr.io/yukazakiri/koakademy:v1.30.0-franken
+          image: ghcr.io/dawud-muhammed/bduhub:v1.30.0-franken
           imagePullPolicy: IfNotPresent
           env:
             - name: CONTAINER_MODE
@@ -297,18 +299,18 @@ spec:
               value: "false"
           envFrom:
             - configMapRef:
-                name: koakademy-config
+                name: bduhub-config
             - secretRef:
-                name: koakademy-secrets
+                name: bduhub-secrets
 ---
 apiVersion: v1
 kind: Service
 metadata:
-  name: koakademy
-  namespace: koakademy
+  name: bduhub
+  namespace: bduhub
 spec:
   selector:
-    app: koakademy
+    app: bduhub
   ports:
     - name: http
       port: 8000
@@ -325,20 +327,20 @@ job completed.
 Create an edge-terminated OpenShift Route:
 
 ```yaml
-# koakademy-route.yaml
+# bduhub-route.yaml
 apiVersion: route.openshift.io/v1
 kind: Route
 metadata:
-  name: koakademy
-  namespace: koakademy
+  name: bduhub
+  namespace: bduhub
   annotations:
     haproxy.router.openshift.io/timeout: "300s"
     haproxy.router.openshift.io/proxy-body-size: "100m"
 spec:
-  host: koakademy.apps.cluster.example.com
+  host: bduhub.apps.cluster.example.com
   to:
     kind: Service
-    name: koakademy
+    name: bduhub
     weight: 100
   port:
     targetPort: http
@@ -350,7 +352,7 @@ spec:
 Apply Route:
 
 ```sh
-oc apply -f koakademy-route.yaml
+oc apply -f bduhub-route.yaml
 ```
 
 ---
@@ -360,31 +362,31 @@ oc apply -f koakademy-route.yaml
 Prepare the schema before the application starts:
 
 ```sh
-oc apply -f koakademy-migrate-job.yaml
-oc -n koakademy wait --for=condition=complete job/koakademy-migrate --timeout=10m
+oc apply -f bduhub-migrate-job.yaml
+oc -n bduhub wait --for=condition=complete job/bduhub-migrate --timeout=10m
 ```
 
 The application deployment is only applied once the migration job completed,
 so no pod starts against a schema it does not expect:
 
 ```sh
-oc apply -f koakademy-deployment.yaml
+oc apply -f bduhub-deployment.yaml
 ```
 
 Check deployment status:
 
 ```sh
-oc get pods -n koakademy
-oc logs -f deployment/koakademy -n koakademy
+oc get pods -n bduhub
+oc logs -f deployment/bduhub -n bduhub
 ```
 
-Open the OpenShift Route URL (`https://koakademy.apps.cluster.example.com/setup`) in your browser to complete installation.
+Open the OpenShift Route URL (`https://bduhub.apps.cluster.example.com/setup`) in your browser to complete installation.
 
 A later release repeats the same step. Remove the finished job first, because
 a job name can only be used once:
 
 ```sh
-oc -n koakademy delete job koakademy-migrate --ignore-not-found
-oc apply -f koakademy-migrate-job.yaml
-oc -n koakademy wait --for=condition=complete job/koakademy-migrate --timeout=10m
+oc -n bduhub delete job bduhub-migrate --ignore-not-found
+oc apply -f bduhub-migrate-job.yaml
+oc -n bduhub wait --for=condition=complete job/bduhub-migrate --timeout=10m
 ```

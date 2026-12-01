@@ -1,35 +1,35 @@
 #!/bin/sh
-# KoAkademy seamless one-line installer bootstrap (Dokploy-style UX).
+# BDUHub seamless one-line installer bootstrap (Dokploy-style UX).
 #
-# The installed `koakademy` operator contains the Swarm lifecycle; this file
+# The installed `bduhub` operator contains the Swarm lifecycle; this file
 # only resolves the release to install, runs fast pre-flight checks, downloads
 # the matching versioned operator, verifies its checksum, and hands control
 # to it.
 #
 # Seamless usage (mirrors https://dokploy.com/install.sh):
-#   curl -fsSL https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh | bash
-#   curl -fsSL https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh | sh
-#   curl -fsSL https://github.com/yukazakiri/koakademy/releases/latest/download/install.sh | env KOAKADEMY_DOMAIN=school.example bash
-#   curl -fsSL https://raw.githubusercontent.com/yukazakiri/koakademy/master/scripts/install.sh | bash -s -- edge
-#   KOAKADEMY_VERSION=vX.Y.Z bash install.sh [--domain school.example] [--port 8000]
-#   DOKPLOY_VERSION-style pin: KOAKADEMY_VERSION=vX.Y.Z (exact stable tag)
+#   curl -fsSL https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/install.sh | bash
+#   curl -fsSL https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/install.sh | sh
+#   curl -fsSL https://github.com/Dawud-Muhammed/BDUHub/releases/latest/download/install.sh | env BDUHUB_DOMAIN=school.example bash
+#   curl -fsSL https://raw.githubusercontent.com/Dawud-Muhammed/BDUHub/main/scripts/install.sh | bash -s -- edge
+#   BDUHUB_VERSION=vX.Y.Z bash install.sh [--domain school.example] [--port 8000]
+#   DOKPLOY_VERSION-style pin: BDUHUB_VERSION=vX.Y.Z (exact stable tag)
 #
 # Channels:
 #   stable (default) - latest published GitHub Release.
-#   edge             - current master commit.
-# Access (both channels): with --domain/KOAKADEMY_DOMAIN you get HTTPS via
+#   edge             - current main commit.
+# Access (both channels): with --domain/BDUHUB_DOMAIN you get HTTPS via
 # Caddy; without one you get direct self-hosted http://server-ip:PORT access.
 set -eu
 
-repository="${KOAKADEMY_REPOSITORY:-yukazakiri/koakademy}"
-requested_tag="${KOAKADEMY_VERSION:-}"
+repository="${BDUHUB_REPOSITORY:-Dawud-Muhammed/BDUHub}"
+requested_tag="${BDUHUB_VERSION:-}"
 channel="stable"
 channel_explicit=""
 command="install"
-domain="${KOAKADEMY_DOMAIN:-}"
-public_port="${KOAKADEMY_PUBLIC_PORT:-8000}"
+domain="${BDUHUB_DOMAIN:-}"
+public_port="${BDUHUB_PUBLIC_PORT:-8000}"
 port_explicit=""
-unattended="${KOAKADEMY_UNATTENDED:-}"
+unattended="${BDUHUB_UNATTENDED:-}"
 release_flag=""
 source_sha_flag=""
 temporary_directory=""
@@ -42,11 +42,11 @@ append_forward_arg() {
 }
 
 # Dokploy parity: ADVERTISE_ADDR is the documented public-IP override there.
-# Map it onto the operator's KOAKADEMY_ADVERTISE_ADDR when the native knob is
+# Map it onto the operator's BDUHUB_ADVERTISE_ADDR when the native knob is
 # unset so both spellings behave identically through sudo re-exec.
-if [ -z "${KOAKADEMY_ADVERTISE_ADDR:-}" ] && [ -n "${ADVERTISE_ADDR:-}" ]; then
-    KOAKADEMY_ADVERTISE_ADDR="${ADVERTISE_ADDR}"
-    export KOAKADEMY_ADVERTISE_ADDR
+if [ -z "${BDUHUB_ADVERTISE_ADDR:-}" ] && [ -n "${ADVERTISE_ADDR:-}" ]; then
+    BDUHUB_ADVERTISE_ADDR="${ADVERTISE_ADDR}"
+    export BDUHUB_ADVERTISE_ADDR
 fi
 
 GREEN='\033[0;32m'
@@ -61,31 +61,31 @@ log_warn() { printf "${YELLOW}WARN: %s${NC}\n" "$*" >&2; }
 log_error() { printf "${RED}ERROR: %s${NC}\n" "$*" >&2; }
 fail() { log_error "$*"; exit 1; }
 
-is_test() { test -n "${KOAKADEMY_INSTALLER_TEST_STATE:-}"; }
+is_test() { test -n "${BDUHUB_INSTALLER_TEST_STATE:-}"; }
 command_exists() { command -v "$1" >/dev/null 2>&1; }
 
 usage() {
     cat <<EOF
-KoAkademy seamless installer
+BDUHub seamless installer
 
 Usage:
   curl -fsSL https://github.com/${repository}/releases/latest/download/install.sh | bash
-  curl -fsSL https://github.com/${repository}/releases/latest/download/install.sh | env KOAKADEMY_DOMAIN=school.example bash
+  curl -fsSL https://github.com/${repository}/releases/latest/download/install.sh | env BDUHUB_DOMAIN=school.example bash
   bash install.sh [--domain school.example] [--port 8000] [--channel stable|edge]
   bash install.sh edge [--port 8000]
   bash install.sh update [--channel stable|edge]
 
 Options:
-  edge, --edge            Install the current master commit (direct HTTP port access)
+  edge, --edge            Install the current main commit (direct HTTP port access)
   --stable                Install the latest stable release (default, HTTPS + domain)
   --channel stable|edge   Explicit channel selection
-  --domain HOST           Optional HTTPS hostname (or KOAKADEMY_DOMAIN).
+  --domain HOST           Optional HTTPS hostname (or BDUHUB_DOMAIN).
                           Without one, installs use direct http://server-ip:PORT access.
   --port PORT             Direct-access public port (default: 8000)
-  --release vX.Y.Z        Pin an exact stable release (or KOAKADEMY_VERSION)
-  --source-sha SHA        Pin an exact 40-char master commit for edge installs
+  --release vX.Y.Z        Pin an exact stable release (or BDUHUB_VERSION)
+  --source-sha SHA        Pin an exact 40-char main commit for edge installs
   install                 Default command (optional, for Dokploy-style parity)
-  update                  Download the operator then run 'koakademy update'
+  update                  Download the operator then run 'bduhub update'
   uninstall [--preserve-volumes] [--yes]
                           Remove the installation via the operator
   --unattended            Run non-interactively without user prompts
@@ -106,12 +106,12 @@ Options:
   -V, --version           Show the resolved release without installing
 
 Environment:
-  KOAKADEMY_VERSION       Exact stable tag (vX.Y.Z) to install instead of latest
-  KOAKADEMY_REPOSITORY    GitHub owner/name (default: yukazakiri/koakademy)
-  KOAKADEMY_DOMAIN        Optional HTTPS hostname for non-interactive installs.
+  BDUHUB_VERSION       Exact stable tag (vX.Y.Z) to install instead of latest
+  BDUHUB_REPOSITORY    GitHub owner/name (default: Dawud-Muhammed/BDUHub)
+  BDUHUB_DOMAIN        Optional HTTPS hostname for non-interactive installs.
                           When empty, installs use direct http://server-ip:PORT access.
-  KOAKADEMY_ROOT          Install prefix (default: /opt/koakademy)
-  KOAKADEMY_ADVERTISE_ADDR  Swarm advertise address override
+  BDUHUB_ROOT          Install prefix (default: /opt/bduhub)
+  BDUHUB_ADVERTISE_ADDR  Swarm advertise address override
   DOCKER_SWARM_INIT_ARGS  Extra args appended to 'docker swarm init'
   ADVERTISE_ADDR          Public-IP fallback override (Dokploy parity)
   ENDPOINT_MODE           Set to 'dnsrr' on kernels without IPVS (Proxmox LXC)
@@ -166,16 +166,16 @@ resolve_edge_source_sha() {
     fi
     commit=""
     commit="$(curl --fail --location --silent --show-error \
-        "https://api.github.com/repos/${repository}/commits/master")" \
-        || fail "Could not resolve the current KoAkademy master commit."
+        "https://api.github.com/repos/${repository}/commits/main")" \
+        || fail "Could not resolve the current BDUHub main commit."
     sha="$(printf '%s' "${commit}" \
         | sed -nE 's/^[[:space:]]*"sha":[[:space:]]*"([0-9a-f]{40})".*/\1/p' \
         | head -n 1)"
     case "${sha}" in
-        *[!0-9a-f]* | "") fail "GitHub returned an invalid KoAkademy master commit." ;;
+        *[!0-9a-f]* | "") fail "GitHub returned an invalid BDUHub main commit." ;;
     esac
     if [ "${#sha}" -ne 40 ]; then
-        fail "GitHub returned an invalid KoAkademy master commit."
+        fail "GitHub returned an invalid BDUHub main commit."
     fi
     printf '%s\n' "${sha}"
 }
@@ -400,15 +400,15 @@ while [ $# -gt 0 ]; do
             ;;
         --advertise-addr)
             [ $# -ge 2 ] || fail "--advertise-addr requires an IP address."
-            KOAKADEMY_ADVERTISE_ADDR="$2"
-            export KOAKADEMY_ADVERTISE_ADDR
+            BDUHUB_ADVERTISE_ADDR="$2"
+            export BDUHUB_ADVERTISE_ADDR
             append_forward_arg "--advertise-addr"
             append_forward_arg "$2"
             shift 2
             ;;
         --advertise-addr=*)
-            KOAKADEMY_ADVERTISE_ADDR="${1#--advertise-addr=}"
-            export KOAKADEMY_ADVERTISE_ADDR
+            BDUHUB_ADVERTISE_ADDR="${1#--advertise-addr=}"
+            export BDUHUB_ADVERTISE_ADDR
             append_forward_arg "$1"
             shift
             ;;
@@ -441,10 +441,10 @@ while [ $# -gt 0 ]; do
     shift
 done
 
-# Make KOAKADEMY_PUBLIC_PORT effective on direct-access installs: the operator
+# Make BDUHUB_PUBLIC_PORT effective on direct-access installs: the operator
 # only accepts --port, so promote the env value when no explicit flag was
 # given. Direct access is decided by the absence of a domain on every channel.
-if [ -z "${domain}" ] && [ -z "${port_explicit}" ] && [ -n "${KOAKADEMY_PUBLIC_PORT:-}" ]; then
+if [ -z "${domain}" ] && [ -z "${port_explicit}" ] && [ -n "${BDUHUB_PUBLIC_PORT:-}" ]; then
     case "${forward_args}" in
         *"--port"*) ;;
         *)
@@ -458,18 +458,18 @@ fi
 if ! is_test && [ "$(id -u 2>/dev/null || printf '0')" -ne 0 ]; then
     # Capture the invoking user before re-executing as root so the operator can
     # grant docker-group access, exactly like the previous bootstrap.
-    if [ -z "${KOAKADEMY_INSTALLER_USER:-${SUDO_USER:-}}" ]; then
+    if [ -z "${BDUHUB_INSTALLER_USER:-${SUDO_USER:-}}" ]; then
         if command_exists id; then
-            KOAKADEMY_INSTALLER_USER="$(id -un)"
-            export KOAKADEMY_INSTALLER_USER
+            BDUHUB_INSTALLER_USER="$(id -un)"
+            export BDUHUB_INSTALLER_USER
         fi
     else
-        KOAKADEMY_INSTALLER_USER="${KOAKADEMY_INSTALLER_USER:-${SUDO_USER:-}}"
-        export KOAKADEMY_INSTALLER_USER
+        BDUHUB_INSTALLER_USER="${BDUHUB_INSTALLER_USER:-${SUDO_USER:-}}"
+        export BDUHUB_INSTALLER_USER
     fi
 fi
-if [ -n "${KOAKADEMY_INSTALLER_USER:-${SUDO_USER:-}}" ]; then
-    export KOAKADEMY_INSTALLER_USER="${KOAKADEMY_INSTALLER_USER:-${SUDO_USER:-}}"
+if [ -n "${BDUHUB_INSTALLER_USER:-${SUDO_USER:-}}" ]; then
+    export BDUHUB_INSTALLER_USER="${BDUHUB_INSTALLER_USER:-${SUDO_USER:-}}"
 fi
 
 # macOS / container guards (same wording family as Dokploy).
@@ -519,25 +519,25 @@ if [ "${channel}" = "stable" ]; then
     tag="$(detect_stable_tag)"
     # Strict vX.Y.Z check (POSIX case cannot express full semver, so verify).
     if ! printf '%s' "${tag}" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
-        fail "KoAkademy requires an exact stable vX.Y.Z release tag (got '${tag}'). Set KOAKADEMY_VERSION=vX.Y.Z or pass --release vX.Y.Z."
+        fail "BDUHub requires an exact stable vX.Y.Z release tag (got '${tag}'). Set BDUHUB_VERSION=vX.Y.Z or pass --release vX.Y.Z."
     fi
-    log_info "Installing KoAkademy ${tag} (${channel})"
+    log_info "Installing BDUHub ${tag} (${channel})"
 else
     source_sha="$(resolve_edge_source_sha)"
-    log_info "Installing KoAkademy edge (${source_sha})"
+    log_info "Installing BDUHub edge (${source_sha})"
 fi
 
 # Test hook: run the checked-in operator directly without network downloads.
 # Uses $0 (POSIX) instead of BASH_SOURCE so 'sh install.sh' also works.
 script_dir="$(dirname "$0")"
-if is_test && [ -f "${script_dir}/koakademy" ]; then
+if is_test && [ -f "${script_dir}/bduhub" ]; then
     if [ "${command}" = "uninstall" ]; then
-        eval "exec bash \"\${script_dir}/koakademy\" uninstall ${forward_args}"
+        eval "exec bash \"\${script_dir}/bduhub\" uninstall ${forward_args}"
     fi
     if [ "${channel}" = "stable" ]; then
-        eval "exec bash \"\${script_dir}/koakademy\" \"\${command}\" --channel stable --release \"\${tag}\" ${forward_args}"
+        eval "exec bash \"\${script_dir}/bduhub\" \"\${command}\" --channel stable --release \"\${tag}\" ${forward_args}"
     fi
-    eval "exec bash \"\${script_dir}/koakademy\" \"\${command}\" --channel edge --source-sha \"\${source_sha}\" ${forward_args}"
+    eval "exec bash \"\${script_dir}/bduhub\" \"\${command}\" --channel edge --source-sha \"\${source_sha}\" ${forward_args}"
 fi
 
 cleanup() {
@@ -548,26 +548,26 @@ cleanup() {
 trap cleanup EXIT
 
 temporary_directory="$(mktemp -d)"
-command_path="${temporary_directory}/koakademy"
+command_path="${temporary_directory}/bduhub"
 
 if [ "${channel}" = "stable" ]; then
     checksums_path="${temporary_directory}/SHA256SUMS"
-    log_step "Downloading KoAkademy ${tag} operator..."
+    log_step "Downloading BDUHub ${tag} operator..."
     curl --fail --location --silent --show-error \
-        "https://github.com/${repository}/releases/download/${tag}/koakademy" \
+        "https://github.com/${repository}/releases/download/${tag}/bduhub" \
         --output "${command_path}" \
-        || fail "Could not download the KoAkademy installer for ${tag}."
+        || fail "Could not download the BDUHub installer for ${tag}."
     curl --fail --location --silent --show-error \
         "https://github.com/${repository}/releases/download/${tag}/SHA256SUMS" \
         --output "${checksums_path}" \
         || fail "Could not download release checksums for ${tag}."
     (
         cd "${temporary_directory}"
-        grep -E '[[:space:]]koakademy$' SHA256SUMS | sha256sum --check
-    ) || fail "The KoAkademy installer checksum did not match ${tag}."
+        grep -E '[[:space:]]bduhub$' SHA256SUMS | sha256sum --check
+    ) || fail "The BDUHub installer checksum did not match ${tag}."
 else
-    log_step "Downloading KoAkademy edge operator (${source_sha})..."
-    download_raw_asset "${source_sha}" koakademy "${command_path}"
+    log_step "Downloading BDUHub edge operator (${source_sha})..."
+    download_raw_asset "${source_sha}" bduhub "${command_path}"
 fi
 chmod 0755 "${command_path}"
 
@@ -587,20 +587,20 @@ run_operator() {
     # Build 'sudo env K=V ... operator args' without bash arrays (POSIX).
     set -- "$command_path" "$@"
     exec sudo env \
-        "KOAKADEMY_INSTALLER_USER=${KOAKADEMY_INSTALLER_USER:-}" \
-        ${KOAKADEMY_DOMAIN:+KOAKADEMY_DOMAIN="${KOAKADEMY_DOMAIN}"} \
-        ${KOAKADEMY_ROOT:+KOAKADEMY_ROOT="${KOAKADEMY_ROOT}"} \
-        ${KOAKADEMY_ADVERTISE_ADDR:+KOAKADEMY_ADVERTISE_ADDR="${KOAKADEMY_ADVERTISE_ADDR}"} \
-        ${KOAKADEMY_VERSION:+KOAKADEMY_VERSION="${KOAKADEMY_VERSION}"} \
-        ${KOAKADEMY_REPOSITORY:+KOAKADEMY_REPOSITORY="${KOAKADEMY_REPOSITORY}"} \
-        ${KOAKADEMY_PUBLIC_PORT:+KOAKADEMY_PUBLIC_PORT="${KOAKADEMY_PUBLIC_PORT}"} \
+        "BDUHUB_INSTALLER_USER=${BDUHUB_INSTALLER_USER:-}" \
+        ${BDUHUB_DOMAIN:+BDUHUB_DOMAIN="${BDUHUB_DOMAIN}"} \
+        ${BDUHUB_ROOT:+BDUHUB_ROOT="${BDUHUB_ROOT}"} \
+        ${BDUHUB_ADVERTISE_ADDR:+BDUHUB_ADVERTISE_ADDR="${BDUHUB_ADVERTISE_ADDR}"} \
+        ${BDUHUB_VERSION:+BDUHUB_VERSION="${BDUHUB_VERSION}"} \
+        ${BDUHUB_REPOSITORY:+BDUHUB_REPOSITORY="${BDUHUB_REPOSITORY}"} \
+        ${BDUHUB_PUBLIC_PORT:+BDUHUB_PUBLIC_PORT="${BDUHUB_PUBLIC_PORT}"} \
         ${ADVERTISE_ADDR:+ADVERTISE_ADDR="${ADVERTISE_ADDR}"} \
         ${DOCKER_SWARM_INIT_ARGS:+DOCKER_SWARM_INIT_ARGS="${DOCKER_SWARM_INIT_ARGS}"} \
         ${ENDPOINT_MODE:+ENDPOINT_MODE="${ENDPOINT_MODE}"} \
-        ${KOAKADEMY_DIRECT_ACCESS:+KOAKADEMY_DIRECT_ACCESS="${KOAKADEMY_DIRECT_ACCESS}"} \
-        ${KOAKADEMY_CUSTOM_IMAGE:+KOAKADEMY_CUSTOM_IMAGE="${KOAKADEMY_CUSTOM_IMAGE}"} \
-        ${KOAKADEMY_ADMIN_PASSWORD:+KOAKADEMY_ADMIN_PASSWORD="${KOAKADEMY_ADMIN_PASSWORD}"} \
-        ${unattended:+KOAKADEMY_UNATTENDED="${unattended}"} \
+        ${BDUHUB_DIRECT_ACCESS:+BDUHUB_DIRECT_ACCESS="${BDUHUB_DIRECT_ACCESS}"} \
+        ${BDUHUB_CUSTOM_IMAGE:+BDUHUB_CUSTOM_IMAGE="${BDUHUB_CUSTOM_IMAGE}"} \
+        ${BDUHUB_ADMIN_PASSWORD:+BDUHUB_ADMIN_PASSWORD="${BDUHUB_ADMIN_PASSWORD}"} \
+        ${unattended:+BDUHUB_UNATTENDED="${unattended}"} \
         "$@"
 }
 

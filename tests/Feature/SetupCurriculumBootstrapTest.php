@@ -124,10 +124,10 @@ it('rejects a curriculum framework that does not match the school level', functi
     ]))->assertSessionHasErrors('curriculum_framework');
 });
 
-it('returns the PH catalog by default and scopes its frameworks by level when requested', function (): void {
+it('uses standard university setup by default and scopes the optional Philippine catalog by level', function (): void {
     $this->get('/setup')->assertInertia(fn (Assert $page): Assert => $page
         ->component('setup/index')
-        ->where('catalog.frameworks.0.value', 'ched_psg')
+        ->where('catalog.frameworks', [])
         ->where('catalog.by_country.PH.frameworks.0.value', 'ched_psg')
         ->where('catalog.by_country.PH.shs.legacy.0.key', 'academic')
         ->has('catalog.ched')
@@ -312,7 +312,7 @@ function setupPayload(array $overrides = []): array
         'admin_email' => 'admin@example.edu',
         'admin_password' => 'password123',
         'admin_password_confirmation' => 'password123',
-        'school_name' => 'Example Academy',
+        'school_name' => 'Example University',
         'school_code' => 'EXA',
         'country_code' => 'PH',
         'school_level' => SchoolLevel::HigherEducation->value,

@@ -133,7 +133,7 @@ final class ErrorReportingService
         $this->sentrySettings->save(is_array($providers['sentry'] ?? null) ? $providers['sentry'] : []);
 
         $settings = GeneralSetting::firstOrCreateGlobal([
-            'site_name' => (string) config('app.name', 'KoAkademy'),
+            'site_name' => (string) config('app.name', 'BDUHub'),
         ]);
 
         $moreConfigs = is_array($settings->more_configs) ? $settings->more_configs : [];
@@ -253,7 +253,7 @@ final class ErrorReportingService
         try {
             \Sentry\withScope(function (\Sentry\State\Scope $scope): void {
                 $scope->setTag('sentry.test', 'admin-panel');
-                \Sentry\captureMessage('Sentry test event from KoAkademy admin panel');
+                \Sentry\captureMessage('Sentry test event from BDUHub admin panel');
             });
             \Sentry\SentrySdk::flush(2000);
         } finally {
@@ -272,7 +272,7 @@ final class ErrorReportingService
             throw new RuntimeException('The installed Flare SDK does not expose a report API this panel can call.');
         }
 
-        $facade::report(new Exception('Flare test event from KoAkademy admin panel'));
+        $facade::report(new Exception('Flare test event from BDUHub admin panel'));
     }
 
     /** @param array<string, mixed> $candidate */
@@ -286,7 +286,7 @@ final class ErrorReportingService
             throw new RuntimeException('The installed Bugsnag SDK does not expose a report API this panel can call.');
         }
 
-        $facade::notifyException(new Exception('Bugsnag test event from KoAkademy admin panel'));
+        $facade::notifyException(new Exception('Bugsnag test event from BDUHub admin panel'));
     }
 
     /** @param array<string, mixed> $candidate */
@@ -300,7 +300,7 @@ final class ErrorReportingService
             throw new RuntimeException('The installed Honeybadger SDK does not expose a report API this panel can call.');
         }
 
-        $facade::notify(new Exception('Honeybadger test event from KoAkademy admin panel'));
+        $facade::notify(new Exception('Honeybadger test event from BDUHub admin panel'));
     }
 
     /** @return array{enabled: bool, api_key: string, environment: string, release: string} */

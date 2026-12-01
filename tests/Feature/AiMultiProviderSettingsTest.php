@@ -328,7 +328,7 @@ it('dynamically registers custom OpenAI-compatible providers in runtime config',
                 'enabled' => true,
                 'api_key' => 'fw_secret_key_9999',
                 'base_url' => 'https://api.fireworks.ai/inference/v1',
-                'headers' => ['X-Fireworks-Client' => 'KoAkademy'],
+                'headers' => ['X-Fireworks-Client' => 'BDUHub'],
                 'default_chat_model' => 'accounts/fireworks/models/llama-v3p3-70b-instruct',
                 'default_embeddings_model' => 'nomic-ai/nomic-embed-text-v1.5',
             ],
@@ -341,7 +341,7 @@ it('dynamically registers custom OpenAI-compatible providers in runtime config',
         ->and(config('ai.providers.fireworks_ai.driver'))->toBe('openai-compatible')
         ->and(config('ai.providers.fireworks_ai.url'))->toBe('https://api.fireworks.ai/inference/v1')
         ->and(config('ai.providers.fireworks_ai.key'))->toBe('fw_secret_key_9999')
-        ->and(config('ai.providers.fireworks_ai.headers'))->toBe(['X-Fireworks-Client' => 'KoAkademy'])
+        ->and(config('ai.providers.fireworks_ai.headers'))->toBe(['X-Fireworks-Client' => 'BDUHub'])
         ->and(config('ai.providers.fireworks_ai.models.text.default'))->toBe('accounts/fireworks/models/llama-v3p3-70b-instruct');
 });
 

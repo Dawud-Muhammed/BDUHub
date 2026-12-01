@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import {
     index as transfersIndexRoute,
     preview as transferPreviewRoute,
@@ -84,7 +85,7 @@ export function EnrollmentTransferDialog({
     onOpenChange,
     enrollmentId,
     studentName,
-    currency = "PHP",
+    currency = campusCurrency(),
     onTransferred,
 }: EnrollmentTransferDialogProps) {
     const [mode, setMode] = useState<"section_transfer" | "program_shift">("section_transfer");

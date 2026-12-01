@@ -376,7 +376,7 @@ export function AddStudentDialog({ classId, classification = "college" }: AddStu
                                     <Label htmlFor="contact">Contact Number</Label>
                                     <Input
                                         id="contact"
-                                        placeholder="09XX XXX XXXX"
+                                        placeholder="+251 9XX XXX XXX"
                                         value={shsForm.contact}
                                         onChange={(e) => setShsForm({ ...shsForm, contact: e.target.value })}
                                     />

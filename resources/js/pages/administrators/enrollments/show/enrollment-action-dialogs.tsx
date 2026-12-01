@@ -1,3 +1,4 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 import {
     destroy as destroyEnrollment,
     enrollInClass,
@@ -325,8 +326,8 @@ export function VerifyCashierDialog({
     hideTrigger = false,
 }: VerifyCashierDialogProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const currency = props.branding?.currency || "PHP";
-    const currencySymbol = currency === "USD" ? "$" : "₱";
+    const currency = props.branding?.currency || campusCurrency();
+    const currencySymbol = currencyLabel(currency);
 
     const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
     const isControlled = controlledOpen !== undefined;
@@ -940,7 +941,7 @@ export function CancelEnrollmentDialog({
     enrollmentId,
     studentName,
     outstandingPayments,
-    currency = "PHP",
+    currency = campusCurrency(),
     formatMoney,
     open,
     onOpenChange,

@@ -15,7 +15,8 @@ it('parses every shipped module manifest and status entry', function (): void {
         ->each->toBeInstanceOf(ModuleManifest::class);
 
     foreach ($manifests as $manifest) {
-        expect($manifest->composerPackage)->toStartWith('koakademy/');
+        $vendor = in_array($manifest->name, ['EnterpriseReporting', 'SchoolNotes'], true) ? 'bduhub' : 'koakademy';
+        expect($manifest->composerPackage)->toStartWith($vendor.'/');
     }
 
     expect($repository->enabled())->toHaveCount(9);
@@ -28,7 +29,7 @@ it('round trips the public module contract', function (): void {
         'composer_package' => 'koakademy/library-system',
         'version' => '1.4.2',
         'description' => 'Library operations.',
-        'author' => 'KoAkademy contributors',
+        'author' => 'BDUHub contributors',
         'license' => 'AGPL-3.0-or-later',
         'requires' => [
             'core' => '>=1.20.0',

@@ -39,8 +39,8 @@ beforeEach(function (): void {
 function createOnlineResourceClassScenario(): array
 {
     $school = School::factory()->create([
-        'code' => 'KOA',
-        'name' => 'Koakademy College',
+        'code' => 'BDU',
+        'name' => 'BDUHub College',
         'is_active' => true,
     ]);
 
@@ -429,8 +429,8 @@ it('supports registering new polymorphic scope handlers dynamically', function (
                 'title' => 'Department Resources',
                 'subtitle' => null,
                 'badge' => 'Department Hub',
-                'school_name' => 'Koakademy',
-                'school_code' => 'KOA',
+                'school_name' => 'BDUHub',
+                'school_code' => 'BDU',
                 'hub_url' => null,
             ];
         }

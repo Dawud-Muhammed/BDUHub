@@ -6,7 +6,7 @@ use App\Support\ComposerPatchState;
 
 function makePatchStateTempDir(): string
 {
-    $dir = sys_get_temp_dir().'/koakademy-patch-state-'.bin2hex(random_bytes(6));
+    $dir = sys_get_temp_dir().'/bduhub-patch-state-'.bin2hex(random_bytes(6));
     mkdir($dir, 0777, true);
 
     return $dir;
@@ -155,7 +155,7 @@ it('resolves applied patch state for touched packages and preserves previously v
 it('atomically persists applied patch hashes and removes the state file when empty', function (): void {
     $dir = makePatchStateTempDir();
     $stateDir = $dir.'/composer';
-    $statePath = $stateDir.'/koakademy-applied-patches.json';
+    $statePath = $stateDir.'/bduhub-applied-patches.json';
 
     try {
         ComposerPatchState::writeAppliedPackageHashes(

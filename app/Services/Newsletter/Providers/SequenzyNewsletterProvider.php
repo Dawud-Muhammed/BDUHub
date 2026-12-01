@@ -30,7 +30,7 @@ final class SequenzyNewsletterProvider extends AbstractNewsletterProvider implem
             return false;
         }
 
-        return $this->status('connection-test@koakademy.invalid') !== NewsletterRemoteStatus::Unavailable;
+        return $this->status('connection-test@bduhub.invalid') !== NewsletterRemoteStatus::Unavailable;
     }
 
     public function status(string $email): NewsletterRemoteStatus

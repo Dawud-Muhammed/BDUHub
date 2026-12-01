@@ -1,3 +1,4 @@
+import { currencyLabel } from "@/lib/currency";
 import { Gauge } from "@/components/charts/gauge";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@/components/reui/alert";
 import { Badge } from "@/components/reui/badge";
@@ -85,8 +86,8 @@ function AccountingAdaptation({ kpis }: { kpis: DeskKpi[] }) {
     const rawRate = findKpiValue(kpis, "collection rate", "rate", "percent");
     const rateValue = rawRate !== null ? Math.min(100, Math.max(0, rawRate)) : 82.5;
 
-    const todayCollection = findKpiFormatted(kpis, "₱0", "collected today", "today");
-    const totalCollected = findKpiFormatted(kpis, "₱0", "collected");
+    const todayCollection = findKpiFormatted(kpis, currencyLabel() + " 0", "collected today", "today");
+    const totalCollected = findKpiFormatted(kpis, currencyLabel() + " 0", "collected");
     const outstandingCount = findKpiValue(kpis, "outstanding") ?? 0;
 
     return (

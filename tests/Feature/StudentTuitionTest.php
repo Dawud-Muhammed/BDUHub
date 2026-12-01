@@ -7,12 +7,14 @@ use App\Models\StudentTransaction;
 use App\Models\StudentTuition;
 use App\Models\Transaction;
 use App\Services\EnrollmentBillingService;
+use App\Settings\SiteSettings;
 
-it('formats decimal tuition amounts returned as strings', function (string $field, string $formatted) {
+it('formats decimal tuition amounts in the configured campus currency', function (string $field, string $formatted, ?string $currency, string $symbol) {
+    app(SiteSettings::class)->currency = $currency;
     $tuition = StudentTuition::make([$field => '1234.50']);
 
     expect($tuition->{$field})->toBe('1234.50')
-        ->and($tuition->{$formatted})->toMatch('/^(₱|\$) 1,234\.50$/');
+        ->and($tuition->{$formatted})->toBe($symbol.' 1,234.50');
 })->with([
     ['total_tuition', 'formatted_total_tuition'],
     ['overall_tuition', 'formatted_overall_tuition'],
@@ -20,6 +22,10 @@ it('formats decimal tuition amounts returned as strings', function (string $fiel
     ['total_laboratory', 'formatted_total_laboratory'],
     ['total_miscelaneous_fees', 'formatted_total_miscelaneous_fees'],
     ['downpayment', 'formatted_downpayment'],
+])->with([
+    'university default' => [null, 'ETB'],
+    'configured dollars' => ['USD', '$'],
+    'configured pesos' => ['PHP', '₱'],
 ]);
 
 it('returns zero total paid when school year is missing', function () {

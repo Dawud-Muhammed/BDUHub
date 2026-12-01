@@ -172,10 +172,8 @@ for (const file of selfHostingFiles) {
     }
 
     // Check for image repository typos or non-FrankenPHP production tags.
-    if (content.includes("yukazaki/koakademy")) {
-        errors.push(`${relativeFile} contains typo 'yukazaki/koakademy' (expected 'yukazakiri/koakademy')`);
-    }
-    if (/ghcr\.io\/yukazakiri\/koakademy:(?:latest|v\d+\.\d+\.\d+)(?!-franken)\b/.test(content)) {
+
+    if (/ghcr\.io\/dawud-muhammed\/bduhub:(?:latest|v\d+\.\d+\.\d+)(?!-franken)\b/.test(content)) {
         errors.push(`${relativeFile} references a non-FrankenPHP image tag without '-franken'`);
     }
     if (content.includes("/var/lib/postgresql/data")) {

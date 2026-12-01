@@ -54,7 +54,7 @@ final class SetupController extends Controller
             return redirect()->route('login');
         }
 
-        $countryCode = $request->query('country_code', 'PH');
+        $countryCode = $request->query('country_code', 'ET');
         $level = $request->query('school_level');
 
         return Inertia::render('setup/index', [

@@ -143,7 +143,7 @@ export function ProfileHeader({
                                     ? student?.course?.title
                                         ? `${student.course.title}${student.formatted_academic_year ? ` • ${student.formatted_academic_year}` : ""}`
                                         : "Student Portal"
-                                    : facultyName || (isFaculty ? (department ? `${department} Faculty` : "Faculty Member") : "KoAkademy User")}
+                                    : facultyName || (isFaculty ? (department ? `${department} Faculty` : "Faculty Member") : "BDUHub User")}
                             </p>
 
                             {/* Metadata Pills */}

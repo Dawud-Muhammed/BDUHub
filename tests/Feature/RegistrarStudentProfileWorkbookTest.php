@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Models\School;
+use App\Services\TenantContext;
 use App\Support\RegistrarStudentProfileWorkbook;
 use Illuminate\Support\Facades\Schema;
 
@@ -64,4 +66,13 @@ it('formats display values case-insensitively for choice fields', function (): v
         ->and($workbook->displayValue('civil_status', 'single'))->toBe('Single')
         ->and($workbook->displayValue('civil_status', 'Single'))->toBe('Single')
         ->and($workbook->displayValue('region_of_origin', 'NCR'))->toBe('NCR');
+});
+
+it('accepts local and international regions of origin for an Ethiopian institution', function (): void {
+    app(TenantContext::class)->setCurrentSchool(School::factory()->create(['country_code' => 'ET']));
+    $workbook = new RegistrarStudentProfileWorkbook;
+
+    expect($workbook->normalizeInput('nationality', 'ethiopian'))->toBe(['Ethiopian', null])
+        ->and($workbook->normalizeInput('region_of_origin', 'Amhara'))->toBe(['Amhara', null])
+        ->and($workbook->normalizeInput('region_of_origin', 'Nairobi'))->toBe(['Nairobi', null]);
 });

@@ -894,7 +894,7 @@ export function DualModeClassStudio({
                                         id="studio-batch-ids"
                                         value={batchText}
                                         onChange={(e) => setBatchText(e.target.value)}
-                                        placeholder="Paste comma, space, or newline-separated IDs&#10;2024-00102&#10;2024-00105, juan@school.edu"
+                                        placeholder="Paste comma, space, or newline-separated IDs&#10;2024-00102&#10;2024-00105, dawit@bduhub.test"
                                         rows={4}
                                         className="font-mono text-xs"
                                     />

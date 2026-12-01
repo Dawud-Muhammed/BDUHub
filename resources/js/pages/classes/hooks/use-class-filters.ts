@@ -40,7 +40,7 @@ export function useClassFilters(
     events: ScheduleEvent[],
     conflictIds: Set<string>,
     unscheduled: ClassData[],
-    storagePrefix = "koakademy.classes",
+    storagePrefix = "bduhub.classes",
 ) {
     const [search, setSearch] = useLocalStorageState<string>(`${storagePrefix}.search`, "");
     const [filterClassification, setFilterClassification] = useLocalStorageState<string>(`${storagePrefix}.filter.classification`, "all");

@@ -73,7 +73,7 @@ final class QueryTimetableScheduleTool extends Tool
                 ->enum(['auto', 'room', 'student', 'faculty', 'class'])
                 ->description("Type of schedule query: 'room' for classroom schedules/availability, 'student' for student's enrolled timetable & conflicts, 'faculty' for teacher's schedule, 'class' for subject section, or 'auto'."),
             'identifier' => $schema->string()
-                ->description('Name, ID, code, or number of the target (e.g. "Room 204", "Maria Santos", "2024-0012", "Dr. Reyes", "CS101", "GE-3 Section B", "856").'),
+                ->description('Name, ID, code, or number of the target (e.g. "Room 204", "Hana Alemu", "2024-0012", "Dr. Reyes", "CS101", "GE-3 Section B", "856").'),
             'class_id' => $schema->integer()
                 ->description('Optional specific numeric class ID (e.g. 856).'),
             'subject_code' => $schema->string()

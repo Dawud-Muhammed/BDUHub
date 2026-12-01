@@ -221,7 +221,7 @@ final class ClassEnrollmentSeeder extends Seeder
     private function seedDemoFacultyClassEnrollments(int $schoolId): void
     {
         $demoFaculty = Faculty::query()
-            ->where('email', 'j.adams@koakademy.edu')
+            ->where('email', 'h.gebre@bduhub.test')
             ->first();
 
         if ($demoFaculty === null) {
@@ -239,7 +239,7 @@ final class ClassEnrollmentSeeder extends Seeder
         }
 
         $students = Student::query()
-            ->where('email', '!=', 'john.student@student.koakademy.edu')
+            ->where('email', '!=', 'dawit.tesfaye@student.bduhub.test')
             ->orderBy('id')
             ->take(30)
             ->get();

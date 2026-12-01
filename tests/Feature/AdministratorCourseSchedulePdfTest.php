@@ -20,13 +20,13 @@ use Spatie\LaravelPdf\PdfBuilder;
 
 beforeEach(function (): void {
     GeneralSetting::factory()->create([
-        'site_name' => 'Data Center College of the Philippines',
-        'school_portal_title' => 'Data Center College of the Philippines',
+        'site_name' => 'Bahir Dar University',
+        'school_portal_title' => 'Bahir Dar University',
         'school_starting_date' => '2026-06-22',
         'school_ending_date' => '2027-03-31',
         'semester' => 1,
         'support_email' => 'registrar@example.edu',
-        'support_phone' => '442-4160',
+        'support_phone' => '555-0100',
     ]);
 
     $siteSettings = app(SiteSettings::class);
@@ -255,9 +255,9 @@ it('returns an inline branded PDF with current program schedules grouped for pri
     $secondYearRows = collect($groups->get('2')['section_groups'][0]['rows']);
     $thirdYearRows = collect($groups->get('3')['section_groups'][0]['rows']);
 
-    expect($viewData['school']['name'])->toBe('Data Center College of the Philippines')
+    expect($viewData['school']['name'])->toBe('Bahir Dar University')
         ->and($viewData['school']['address'])->toBe('123 Example Street, Sample City')
-        ->and($viewData['school']['phone'])->toBe('442-4160')
+        ->and($viewData['school']['phone'])->toBe('555-0100')
         ->and($viewData['course']['code'])->toBe('BSHM')
         ->and($viewData['semester_label'])->toBe('1st Semester')
         ->and($viewData['school_year'])->toBe('2026 - 2027')

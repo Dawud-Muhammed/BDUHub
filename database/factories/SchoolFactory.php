@@ -27,30 +27,10 @@ final class SchoolFactory extends Factory
         $uniqueId = $this->faker->unique()->numberBetween(1000, 9999);
 
         $schoolNames = [
-            'School of Information Technology',
-            'School of Business Administration',
-            'School of Engineering',
-            'School of Arts and Sciences',
-            'School of Education',
-            'School of Health Sciences',
-            'School of Hospitality Management',
-            'School of Criminal Justice',
-            'School of Agriculture',
-            'School of Fine Arts',
+            'Bahir Dar University', 'Faculty of Computing', 'College of Science',
+            'College of Business and Economics', 'College of Medicine and Health Sciences',
         ];
-
-        $schoolCodes = [
-            'SIT',
-            'SBA',
-            'SOE',
-            'SAS',
-            'SOED',
-            'SHS',
-            'SHM',
-            'SCJ',
-            'SAG',
-            'SFA',
-        ];
+        $schoolCodes = ['BDU', 'FC', 'COS', 'CBE', 'CMHS'];
 
         $selectedIndex = $this->faker->numberBetween(0, count($schoolNames) - 1);
         $name = $schoolNames[$selectedIndex].' '.$uniqueId;
@@ -64,15 +44,10 @@ final class SchoolFactory extends Factory
             'dean_name' => $this->faker->name(),
             'dean_email' => $this->faker->safeEmail(),
             'location' => $this->faker->randomElement([
-                'Main Campus Building A',
-                'Main Campus Building B',
-                'Academic Building 1',
-                'Academic Building 2',
-                'Professional Studies Building',
-                'Science and Technology Building',
+                'Poly Campus', 'Peda Campus', 'Tibebe Ghion Campus', 'Gish Abay Campus',
             ]),
             'phone' => $this->faker->phoneNumber(),
-            'email' => mb_strtolower($code).'@university.edu',
+            'email' => mb_strtolower($code).'@bduhub.test',
             'is_active' => true,
             'metadata' => [
                 'established_year' => $this->faker->numberBetween(1980, 2020),
@@ -110,7 +85,7 @@ final class SchoolFactory extends Factory
         return $this->state(fn (array $attributes): array => [
             'name' => $name,
             'code' => mb_strtoupper($code),
-            'email' => mb_strtolower($code).'@university.edu',
+            'email' => mb_strtolower($code).'@bduhub.test',
         ]);
     }
 }

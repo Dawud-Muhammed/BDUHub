@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { store as storeDiscount } from "@/actions/App/Http/Controllers/AdministratorEnrollmentDiscountController";
 import {
     calculateSubjectFees,
@@ -782,7 +783,7 @@ export function useEnrollmentDraft(props: EnrollmentWorkbenchPageProps) {
         selectedStudent,
     ]);
 
-    const draftStorageKey = `koakademy_enrollment_draft_${props.user.email}_${schoolYear}`;
+    const draftStorageKey = `bduhub_enrollment_draft_${props.user.email}_${schoolYear}`;
 
     // Restore unsaved enrollment draft on create workbench mount (when no explicit prefill/student_id is active)
     useEffect(() => {
@@ -1092,9 +1093,9 @@ export function useEnrollmentDraft(props: EnrollmentWorkbenchPageProps) {
 
     const formatCurrency = useCallback(
         (amount: number) =>
-            new Intl.NumberFormat("en-PH", {
+            new Intl.NumberFormat("en", {
                 style: "currency",
-                currency: "PHP",
+                currency: campusCurrency(),
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2,
             }).format(amount),

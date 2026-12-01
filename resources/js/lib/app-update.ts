@@ -1,5 +1,5 @@
-export const APP_UPDATE_EVENT = "koakademy:update-available";
-export const PRELOAD_RECOVERY_STORAGE_KEY = "koakademy:preload-recovery-at";
+export const APP_UPDATE_EVENT = "bduhub:update-available";
+export const PRELOAD_RECOVERY_STORAGE_KEY = "bduhub:preload-recovery-at";
 export const DEFAULT_PRELOAD_RECOVERY_COOLDOWN_MS = 30_000;
 
 export interface AppBuildInfo {

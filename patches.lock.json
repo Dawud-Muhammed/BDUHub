@@ -1,5 +1,5 @@
 {
-    "_hash": "2e07595ece56e74f4094f80127110f52a2855fcb3308995a919c12c65daec5bf",
+    "_hash": "f34f974de92aa393daed0fc7d186acfb129e03f41ed5b93a53a66209f17fa77b",
     "patches": {
         "coolsam/modules": [
             {
@@ -7,6 +7,66 @@
                 "description": "Filament 5 MakeWidgetCommand::handle(Filesystem) signature",
                 "url": "patches/coolsam-modules-filament-5-widget-handle.patch",
                 "sha256": "9b141a3a0988ba9bd48ce4cc7c04620350e532258ce319641d03d97e12080a2f",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "koakademy/cashier": [
+            {
+                "package": "koakademy/cashier",
+                "description": "Use the configured university currency in the cashier",
+                "url": "patches/cashier-bduhub.patch",
+                "sha256": "e5355bfead72dca11696a9f91c7f440521154927f4c76e89331535103a53e264",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "koakademy/inventory": [
+            {
+                "package": "koakademy/inventory",
+                "description": "Use BDUHub currency and Ethiopian inventory defaults",
+                "url": "patches/inventory-bduhub.patch",
+                "sha256": "0c4fd08b7dabdb24a0176bd75314cc7ced99dfc98a0b337b3520238f79555d86",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "koakademy/library-system": [
+            {
+                "package": "koakademy/library-system",
+                "description": "Brand the university library and preserve the original rights classification",
+                "url": "patches/library-system-bduhub.patch",
+                "sha256": "d9a5738f4edb53a46b10b6dae7db28cacffd2fd761bd909bff2c1787253ea8fd",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "koakademy/notification-center": [
+            {
+                "package": "koakademy/notification-center",
+                "description": "Use the configured university currency in payment mail",
+                "url": "patches/notification-center-bduhub.patch",
+                "sha256": "0c00eeade7fc7ea8559104c64cf58171cf4a8dcaf11e42fab07db2af030d0382",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "koakademy/online-resources": [
+            {
+                "package": "koakademy/online-resources",
+                "description": "Brand online resource access and preserve saved preferences",
+                "url": "patches/online-resources-bduhub.patch",
+                "sha256": "b44f7be30517079b072df51f3fb148744b179ff7d99c90a4fbbd34ba1958f72d",
                 "depth": 1,
                 "extra": {
                     "provenance": "root"

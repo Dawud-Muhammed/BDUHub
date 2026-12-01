@@ -13,23 +13,23 @@ final class SiteSettings extends Settings
      * Default branding values for backward compatibility.
      * These are used when settings are not configured in the database.
      */
-    private const string DEFAULT_APP_NAME = 'Portal';
+    private const string DEFAULT_APP_NAME = 'BDUHub';
 
-    private const string DEFAULT_APP_SHORT_NAME = 'PORTAL';
+    private const string DEFAULT_APP_SHORT_NAME = 'BDUHub';
 
-    private const string DEFAULT_ORG_NAME = 'Academic Portal';
+    private const string DEFAULT_ORG_NAME = 'Bahir Dar University';
 
-    private const string DEFAULT_ORG_SHORT_NAME = 'PORTAL';
+    private const string DEFAULT_ORG_SHORT_NAME = 'BDU';
 
-    private const string DEFAULT_THEME_COLOR = '#0f172a';
+    private const string DEFAULT_THEME_COLOR = '#164B80';
 
-    private const string DEFAULT_CURRENCY = 'PHP';
+    private const string DEFAULT_CURRENCY = 'ETB';
 
     private const string DEFAULT_AUTH_LAYOUT = 'split';
 
-    private const string DEFAULT_TAGLINE = 'Your Campus, Your Connection';
+    private const string DEFAULT_TAGLINE = 'University services for students, faculty, and staff';
 
-    private const string DEFAULT_COUNTRY_CODE = '+63';
+    private const string DEFAULT_COUNTRY_CODE = '+251';
 
     // Core site identity
     public ?string $name = null;
@@ -126,7 +126,7 @@ final class SiteSettings extends Settings
 
         $appName = $this->getAppName();
 
-        return mb_strtoupper((string) str($appName)->limit(4, ''));
+        return $appName === self::DEFAULT_APP_NAME ? self::DEFAULT_APP_SHORT_NAME : mb_strtoupper((string) str($appName)->limit(4, ''));
     }
 
     /**
@@ -138,7 +138,9 @@ final class SiteSettings extends Settings
             return mb_trim($this->organization_name);
         }
 
-        return $this->getAppName();
+        $appName = $this->getAppName();
+
+        return $appName === self::DEFAULT_APP_NAME ? self::DEFAULT_ORG_NAME : $appName;
     }
 
     /**
@@ -150,7 +152,7 @@ final class SiteSettings extends Settings
             return mb_trim($this->organization_short_name);
         }
 
-        return $this->getAppShortName();
+        return $this->getOrganizationName() === self::DEFAULT_ORG_NAME ? self::DEFAULT_ORG_SHORT_NAME : $this->getAppShortName();
     }
 
     /**
@@ -175,6 +177,16 @@ final class SiteSettings extends Settings
     public function getCurrency(): string
     {
         return $this->currency ?? self::DEFAULT_CURRENCY;
+    }
+
+    public function getCurrencySymbol(): string
+    {
+        return match ($currency = $this->getCurrency()) {
+            'USD' => '$',
+            'EUR' => '€',
+            'PHP' => '₱',
+            default => $currency,
+        };
     }
 
     public function getAuthLayout(): string
@@ -242,7 +254,7 @@ final class SiteSettings extends Settings
      */
     public function getFavicon(): string
     {
-        return $this->resolveAssetUrl($this->favicon, '/logo.png');
+        return $this->resolveAssetUrl($this->favicon, '/images/bduhub-mark.svg');
     }
 
     /**

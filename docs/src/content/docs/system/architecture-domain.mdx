@@ -1,6 +1,6 @@
 ---
 title: Architecture & Domain Model
-description: How KoAkademy's runtime, entry points, core entities, and multi-school tenancy fit together.
+description: How BDUHub's runtime, entry points, core entities, and multi-school tenancy fit together.
 ---
 
 # Architecture & Domain Model
@@ -9,7 +9,7 @@ This page is the map. It explains which moving parts exist, where requests enter
 
 ## Runtime shape
 
-KoAkademy is a **modular monolith**. One Laravel 13 application serves everything — admin panel, portals, public pages, and API — running on **PHP 8.5**. The supported production image uses FrankenPHP behind Caddy in the default single-node Swarm topology; long-lived application and queue workers must not leak mutable state across requests or jobs.
+BDUHub is a **modular monolith**. One Laravel 13 application serves everything — admin panel, portals, public pages, and API — running on **PHP 8.5**. The supported production image uses FrankenPHP behind Caddy in the default single-node Swarm topology; long-lived application and queue workers must not leak mutable state across requests or jobs.
 
 The production container images are multi-stage builds (`docker/Dockerfile` and
 `docker/Dockerfile.franken`) that install Composer dependencies, generate
@@ -35,7 +35,7 @@ Two things to know about this table:
 
 ## Core domain entities
 
-The domain is school administration. The principal entities and their relationships:
+The domain is university administration. The principal entities and their relationships:
 
 - **School** — the tenant. Most records carry a `school_id` (see *Multi-school tenancy* below).
 - **Student** — a person enrolled or enrollable; holds documents, signature, clearances, medical records (module), and a generated institutional **identifier** (configurable format).

@@ -421,7 +421,7 @@ final class QueryCampusAnalyticsTool implements Tool
     {
         $currency = GeneralSetting::query()->first()?->currency;
 
-        return filled($currency) ? (string) $currency : 'PHP';
+        return filled($currency) ? (string) $currency : 'ETB';
     }
 
     /**

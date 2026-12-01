@@ -27,7 +27,7 @@ final class SubjectFactory extends Factory
             ['code' => 'ENG101', 'title' => 'English Communication', 'lecture' => 3, 'laboratory' => 0],
             ['code' => 'SCI101', 'title' => 'General Science', 'lecture' => 3, 'laboratory' => 0],
             ['code' => 'PE101', 'title' => 'Physical Education', 'lecture' => 1, 'laboratory' => 1],
-            ['code' => 'HIST101', 'title' => 'Philippine History', 'lecture' => 3, 'laboratory' => 0],
+            ['code' => 'HIST101', 'title' => 'Ethiopian History', 'lecture' => 3, 'laboratory' => 0],
         ];
 
         /** @var array{code: string, title: string, lecture: int, laboratory: int} $entry */

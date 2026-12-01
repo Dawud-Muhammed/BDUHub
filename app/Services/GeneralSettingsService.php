@@ -606,7 +606,7 @@ final class GeneralSettingsService
      */
     public function getCurrency(): string
     {
-        return $this->getGlobalSetting('currency', 'PHP');
+        return $this->getGlobalSetting('currency', 'ETB');
     }
 
     /**

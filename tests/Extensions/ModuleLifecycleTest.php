@@ -18,9 +18,9 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Queue;
-use Koakademy\SchoolNotes\Jobs\CountSchoolNotes;
-use Koakademy\SchoolNotes\Livewire\NoteSummary;
-use Koakademy\SchoolNotes\Models\SchoolNote;
+use BDUHub\SchoolNotes\Jobs\CountSchoolNotes;
+use BDUHub\SchoolNotes\Livewire\NoteSummary;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 use Livewire\Livewire;
 use Spatie\Permission\Models\Permission;
 
@@ -37,7 +37,7 @@ beforeEach(function (): void {
     app(ModuleAdminNavigationService::class)->forgetCache();
     app(ModulePermissionService::class)->sync();
     Illuminate\Support\Facades\Http::preventStrayRequests();
-    Illuminate\Support\Facades\Http::fake(['https://api.github.com/repos/yukazakiri/koakademy/*' => Illuminate\Support\Facades\Http::response([])]);
+    Illuminate\Support\Facades\Http::fake(['https://api.github.com/repos/Dawud-Muhammed/BDUHub/*' => Illuminate\Support\Facades\Http::response([])]);
 });
 
 afterEach(function (): void {
@@ -47,9 +47,9 @@ afterEach(function (): void {
 it('discovers an installed Composer package with a different package and namespace identity', function (): void {
     $module = app(ModuleManifestRepository::class)->installedModule('SchoolNotes');
     expect($module)->not->toBeNull()
-        ->and($module->path)->toBe(realpath(base_path('vendor/koakademy/school-notes-starter')))
-        ->and($module->frontendPath())->toBe('vendor/koakademy/school-notes-starter')
-        ->and(app(ModuleManifestRepository::class)->installedModule('koakademy/school-notes-starter')?->path)->toBe($module->path);
+        ->and($module->path)->toBe(realpath(base_path('vendor/bduhub/school-notes-starter')))
+        ->and($module->frontendPath())->toBe('vendor/bduhub/school-notes-starter')
+        ->and(app(ModuleManifestRepository::class)->installedModule('bduhub/school-notes-starter')?->path)->toBe($module->path);
     $this->assertDatabaseHas('migrations', ['migration' => '2026_10_26_000001_create_school_notes_extension_notes_table']);
     $this->artisan('modules:validate', ['--all' => true])->assertSuccessful();
 });
@@ -66,7 +66,7 @@ it('provisions permissions idempotently without assigning them to users', functi
 it('resolves package navigation from its actual path and filters cached routes after disabling', function (): void {
     $service = app(ModuleAdminNavigationService::class);
     $route = collect($service->getRoutes())->firstWhere('module', 'SchoolNotes');
-    expect($route)->not->toBeNull()->and($route['modulePath'])->toBe('vendor/koakademy/school-notes-starter');
+    expect($route)->not->toBeNull()->and($route['modulePath'])->toBe('vendor/bduhub/school-notes-starter');
     app(ModuleStateRepository::class)->setEnabled('SchoolNotes', false);
 
     expect(collect($service->getRoutes())->where('module', 'SchoolNotes'))->toBeEmpty();

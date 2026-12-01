@@ -293,8 +293,6 @@ final class StudentFinancialSummaryService
     {
         $setting = \App\Models\GeneralSetting::query()->first();
 
-        $symbol = $setting?->currency ?? 'PHP';
-
-        return $symbol === 'PHP' ? 'PHP' : (string) $symbol;
+        return (string) ($setting?->currency ?? 'ETB');
     }
 }

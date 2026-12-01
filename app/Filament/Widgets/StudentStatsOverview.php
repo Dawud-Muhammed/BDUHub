@@ -55,7 +55,7 @@ final class StudentStatsOverview extends BaseWidget
 
             Stat::make('Graduate Students', number_format($graduateStudents))
                 ->description('Students in 5th year')
-                ->descriptionIcon('fas-graduation-cap')
+                ->descriptionIcon('heroicon-m-academic-cap')
                 ->color('info'),
 
             Stat::make('Recent Additions', number_format($recentStudents))

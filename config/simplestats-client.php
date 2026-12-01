@@ -10,13 +10,13 @@ use Illuminate\Auth\Events\Login;
 | SimpleStats (optional third-party server-side analytics)
 |--------------------------------------------------------------------------
 |
-| Koakademy ships without this provider enabled. SimpleStats is a commercial,
+| BDUHub ships without this provider enabled. SimpleStats is a commercial,
 | third-party service that reports visits, registrations, and payment
 | attribution to an external account (https://simplestats.io). The upstream
 | package enables it by default; this file overrides that to opt-in so that a
-| fresh install of Koakademy does not contact any third party.
+| fresh install of BDUHub does not contact any third party.
 |
-| Self-hosting Koakademy? Leave this disabled. The built-in analytics settings
+| Self-hosting BDUHub? Leave this disabled. The built-in analytics settings
 | (System Management > Analytics) cover pageviews, and Laravel Pulse covers
 | server-side request monitoring, with no external calls.
 |

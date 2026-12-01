@@ -330,7 +330,7 @@ export function FacultyForm({ mode, defaults, faculty, options }: FacultyFormPro
                                     <Input
                                         id="email"
                                         type="email"
-                                        placeholder="faculty@koakademy.edu"
+                                        placeholder="faculty@bduhub.test"
                                         value={data.email}
                                         onChange={(e) => setData("email", e.target.value)}
                                         required
@@ -483,7 +483,7 @@ export function FacultyForm({ mode, defaults, faculty, options }: FacultyFormPro
                                     <Label htmlFor="phone_number">Contact Phone</Label>
                                     <Input
                                         id="phone_number"
-                                        placeholder="+63 912 345 6789"
+                                        placeholder="+251 9XX XXX XXX"
                                         value={data.phone_number}
                                         onChange={(e) => setData("phone_number", e.target.value)}
                                         className={cn(errors.phone_number && "border-destructive")}
@@ -565,7 +565,7 @@ export function FacultyForm({ mode, defaults, faculty, options }: FacultyFormPro
                                     </Label>
                                     <Textarea
                                         id="education"
-                                        placeholder="e.g. Ph.D. in Computer Science - University of the Philippines Diliman&#10;M.S. Information Technology - De La Salle University"
+                                        placeholder="e.g. Ph.D. in Computer Science - Bahir Dar University&#10;M.S. Information Technology - Addis Ababa University"
                                         rows={3}
                                         value={data.education}
                                         onChange={(e) => setData("education", e.target.value)}

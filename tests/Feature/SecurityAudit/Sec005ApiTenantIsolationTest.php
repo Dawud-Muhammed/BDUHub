@@ -103,7 +103,7 @@ it('scopes Filament API service listings to the resolved school', function (): v
 
 it('rejects a school header for a school the caller cannot access', function (): void {
     $this->actingAs($this->registrarA, 'sanctum')
-        ->withHeader('X-KoAkademy-School', (string) $this->schoolB->id)
+        ->withHeader('X-BDUHub-School', (string) $this->schoolB->id)
         ->getJson('/api/class-enrollments')
         ->assertForbidden();
 });
@@ -112,7 +112,7 @@ it('honours a school header for another accessible organization', function (): v
     $this->registrarA->addToOrganization($this->schoolB);
 
     $response = $this->actingAs($this->registrarA, 'sanctum')
-        ->withHeader('X-KoAkademy-School', (string) $this->schoolB->id)
+        ->withHeader('X-BDUHub-School', (string) $this->schoolB->id)
         ->getJson('/api/class-enrollments');
 
     $response->assertOk();

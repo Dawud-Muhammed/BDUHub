@@ -12,7 +12,7 @@ use Illuminate\Support\Facades\Storage;
 | Admin Domain Routes
 |--------------------------------------------------------------------------
 |
-| Routes for the admin subdomain (admin.koakademy.test / admin.koakademy.edu).
+| Routes for the admin subdomain (admin.bduhub.test / admin.bduhub.test).
 | Handles Filament admin panel redirect and assessment downloads.
 |
 */

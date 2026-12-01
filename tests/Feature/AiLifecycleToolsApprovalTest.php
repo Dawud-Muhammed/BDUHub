@@ -32,7 +32,7 @@ beforeEach(function (): void {
         'school_starting_date' => now()->startOfYear(),
         'school_ending_date' => now()->startOfYear()->addYear(),
         'semester' => 1,
-        'site_name' => 'KoAkademy AI Test School',
+        'site_name' => 'BDUHub AI Test School',
     ]);
 
     $this->admin = User::factory()->create([

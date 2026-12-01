@@ -68,7 +68,7 @@ it('returns correct endpoints for student portal', function (): void {
 
 it('returns privacy-safe school options for the student profile', function (): void {
     $education = [
-        'elementary_school' => 'Privacy Test Academy',
+        'elementary_school' => 'Privacy Test University',
         'created_at' => now(),
         'updated_at' => now(),
     ];
@@ -87,7 +87,7 @@ it('returns privacy-safe school options for the student profile', function (): v
         ]));
 
     $response->assertOk()->assertJsonFragment([
-        'name' => 'Privacy Test Academy',
+        'name' => 'Privacy Test University',
         'address' => Schema::hasColumn('student_education_info', 'elementary_school_address') ? 'Sample City' : null,
     ]);
 
@@ -624,7 +624,7 @@ it('returns student profile completion data for incomplete information', functio
     $response->assertInertia(fn ($page) => $page
         ->where('student_profile_completion.total', 33)
         ->where('student_profile_completion.missing.0.label', 'Phone number')
-        ->where('student_profile_completion.missing.0.example', '+63 912 345 6789')
+        ->where('student_profile_completion.missing.0.example', '+251 9XX XXX XXX')
     );
 });
 

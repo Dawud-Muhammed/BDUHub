@@ -40,7 +40,7 @@ it('updates analytics configuration from the analytics system management form', 
                     'provider' => 'google',
                     'enabled' => true,
                     'settings' => [
-                        'measurement_id' => 'G-KOATEST01',
+                        'measurement_id' => 'G-BDUTEST01',
                     ],
                 ],
             ],
@@ -51,11 +51,11 @@ it('updates analytics configuration from the analytics system management form', 
     $settings->refresh();
 
     expect($settings->analytics_enabled)->toBeTrue()
-        ->and($settings->google_analytics_id)->toBe('G-KOATEST01');
+        ->and($settings->google_analytics_id)->toBe('G-BDUTEST01');
 
     $instance = AnalyticsProviderInstance::query()->sole();
 
     expect($instance->provider)->toBe('google')
         ->and($instance->enabled)->toBeTrue()
-        ->and($instance->settings)->toMatchArray(['measurement_id' => 'G-KOATEST01']);
+        ->and($instance->settings)->toMatchArray(['measurement_id' => 'G-BDUTEST01']);
 });

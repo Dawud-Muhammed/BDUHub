@@ -10,8 +10,8 @@ return new class extends SettingsMigration
     public function up(): void
     {
         $defaults = [
-            'name' => 'Filament & Inertia Starter Kit',
-            'description' => 'The skeleton application for the Laravel framework with RILT stack and Filament v4 as Admin Panel.',
+            'name' => 'BDUHub',
+            'description' => 'Bahir Dar University management platform',
             'logo' => '',
             'favicon' => '',
             'og_image' => '',

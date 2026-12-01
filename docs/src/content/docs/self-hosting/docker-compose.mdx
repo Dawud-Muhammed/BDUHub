@@ -1,7 +1,9 @@
 ---
 title: Self-Hosting with Docker Compose
-description: Deploy KoAkademy using Docker Compose on any Linux server or standalone Docker host.
+description: Deploy BDUHub using Docker Compose on any Linux server or standalone Docker host.
 ---
+
+The image tags below are examples. Use a BDUHub image you have built and published, or a release tag verified in your registry.
 
 Docker Compose is the recommended deployment method for operators who manage their own reverse proxy, firewall, or existing Docker host infrastructure.
 
@@ -12,11 +14,11 @@ A standard production Compose deployment consists of five containers communicati
 ```mermaid
 graph TD
     Client[Browser / Client] -->|HTTPS 443| Proxy[Reverse Proxy: Caddy / Nginx / Traefik]
-    Proxy -->|HTTP 8000| App[KoAkademy FrankenPHP Octane]
+    Proxy -->|HTTP 8000| App[BDUHub FrankenPHP Octane]
     App -->|Port 5432| DB[(PostgreSQL 18)]
     App -->|Port 6379| Cache[(Redis 8)]
     App -->|Port 3000| PDF[Gotenberg 8 PDF Engine]
-    Sched[KoAkademy Scheduler] -->|Port 5432| DB
+    Sched[BDUHub Scheduler] -->|Port 5432| DB
     Sched -->|Port 6379| Cache
 ```
 
@@ -43,9 +45,9 @@ graph TD
 Create a dedicated directory on your server:
 
 ```sh
-sudo mkdir -p /opt/koakademy
-sudo chown -R $USER:$USER /opt/koakademy
-cd /opt/koakademy
+sudo mkdir -p /opt/bduhub
+sudo chown -R $USER:$USER /opt/bduhub
+cd /opt/bduhub
 ```
 
 ---
@@ -57,7 +59,7 @@ Create `.env` based on the production template:
 ```sh
 cat << 'EOF' > .env
 # Application Settings
-APP_NAME=KoAkademy
+APP_NAME=BDUHub
 APP_ENV=production
 APP_DEBUG=false
 APP_URL=https://school.example.com
@@ -76,8 +78,8 @@ RUN_OPTIMIZE=foreground
 DB_CONNECTION=pgsql
 DB_HOST=postgres
 DB_PORT=5432
-DB_DATABASE=koakademy
-DB_USERNAME=koakademy
+DB_DATABASE=bduhub
+DB_USERNAME=bduhub
 DB_PASSWORD=change_this_to_a_strong_database_password
 
 # Cache, Sessions & Queues (Redis)
@@ -102,14 +104,14 @@ MAIL_USERNAME=postmaster@school.example.com
 MAIL_PASSWORD=your_smtp_password
 MAIL_SCHEME=tls
 MAIL_FROM_ADDRESS=notifications@school.example.com
-MAIL_FROM_NAME="KoAkademy Notification"
+MAIL_FROM_NAME="BDUHub Notification"
 EOF
 ```
 
 Generate a secure application key:
 
 ```sh
-docker run --rm ghcr.io/yukazakiri/koakademy:latest-franken php artisan key:generate --show
+docker run --rm ghcr.io/dawud-muhammed/bduhub:latest-franken php artisan key:generate --show
 ```
 
 Copy the generated `base64:...` key and set it as `APP_KEY` in your `.env` file.
@@ -121,11 +123,11 @@ Copy the generated `base64:...` key and set it as `APP_KEY` in your `.env` file.
 Create your `compose.yaml` file (or download `compose.production.yaml` directly from the latest GitHub Release):
 
 ```yaml
-name: koakademy
+name: bduhub
 
 services:
   app:
-    image: ghcr.io/yukazakiri/koakademy:latest-franken
+    image: ghcr.io/dawud-muhammed/bduhub:latest-franken
     restart: unless-stopped
     env_file:
       - .env
@@ -151,7 +153,7 @@ services:
     stop_grace_period: 30s
 
   horizon:
-    image: ghcr.io/yukazakiri/koakademy:latest-franken
+    image: ghcr.io/dawud-muhammed/bduhub:latest-franken
     restart: unless-stopped
     env_file:
       - .env
@@ -179,7 +181,7 @@ services:
     stop_grace_period: 30m
 
   scheduler:
-    image: ghcr.io/yukazakiri/koakademy:latest-franken
+    image: ghcr.io/dawud-muhammed/bduhub:latest-franken
     restart: unless-stopped
     env_file:
       - .env
@@ -207,8 +209,8 @@ services:
     image: postgres:18-alpine
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_DATABASE:-koakademy}
-      POSTGRES_USER: ${DB_USERNAME:-koakademy}
+      POSTGRES_DB: ${DB_DATABASE:-bduhub}
+      POSTGRES_USER: ${DB_USERNAME:-bduhub}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     volumes:
       - postgres-data:/var/lib/postgresql
@@ -257,7 +259,7 @@ The application container binds to `127.0.0.1:8000`. You need a reverse proxy to
 
 Caddy handles automatic HTTPS via Let's Encrypt:
 
-```caddy
+```text
 # /etc/caddy/Caddyfile
 school.example.com {
     reverse_proxy 127.0.0.1:8000 {
@@ -278,7 +280,7 @@ sudo systemctl reload caddy
 ### Option B: Nginx
 
 ```nginx
-# /etc/nginx/sites-available/koakademy.conf
+# /etc/nginx/sites-available/bduhub.conf
 server {
     listen 80;
     server_name school.example.com;
@@ -372,5 +374,5 @@ docker compose ps
 ### Database Backup
 
 ```sh
-docker compose exec postgres pg_dump -U koakademy -d koakademy -F c > /opt/koakademy/backup_$(date +%Y%m%d_%H%M%S).dump
+docker compose exec postgres pg_dump -U bduhub -d bduhub -F c > /opt/bduhub/backup_$(date +%Y%m%d_%H%M%S).dump
 ```

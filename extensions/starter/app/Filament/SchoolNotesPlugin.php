@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Filament;
+namespace BDUHub\SchoolNotes\Filament;
 
 use Filament\Contracts\Plugin;
 use Filament\Panel;
@@ -23,7 +23,7 @@ final class SchoolNotesPlugin implements Plugin
     {
         $panel->discoverResources(
             in: __DIR__.'/Resources',
-            for: 'Koakademy\\SchoolNotes\\Filament\\Resources',
+            for: 'BDUHub\\SchoolNotes\\Filament\\Resources',
         );
     }
 

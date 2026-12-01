@@ -1,3 +1,4 @@
+import { campusCurrency, currencyLabel } from "@/lib/currency";
 import EnrollmentPolicyContextController from "@/actions/App/Http/Controllers/EnrollmentPolicyContextController";
 import { store as storeEnrollment } from "@/actions/App/Http/Controllers/EnrollmentRegistrationController";
 import { ConfiguredStudentField } from "@/components/administrators/configured-student-field";
@@ -373,12 +374,12 @@ export default function EnrollmentCreate({
     tesda_enrollment_enabled = true,
     income_modes = [],
     default_income_mode = "annual",
-    currency_symbol = "₱",
-    school_name = "KoAkademy",
+    currency_symbol = currencyLabel(),
+    school_name = "Bahir Dar University",
 }: EnrollmentCreateProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const appName = props.branding?.appName || "School Portal";
-    const orgShortName = props.branding?.organizationShortName || "UNI";
+    const appName = props.branding?.appName || "BDUHub";
+    const orgShortName = props.branding?.organizationShortName || "BDU";
 
     const [currentStep, setCurrentStep] = useState(0);
     const [direction, setDirection] = useState(0);
@@ -474,7 +475,7 @@ export default function EnrollmentCreate({
 
     const { data, setData, processing, errors, reset } = useForm<EnrollmentFormData>({
         student_type: tesda_enrollment_enabled ? "tesda" : "college",
-        department: "TESDA",
+        department: tesda_enrollment_enabled ? "TESDA" : "",
         course_id: "",
         academic_year: "1",
 
@@ -514,7 +515,7 @@ export default function EnrollmentCreate({
 
         personal_info: {
             birthplace: "",
-            citizenship: "Filipino",
+            citizenship: configuration.defaults.citizenship ?? "",
             weight: "",
             height: "",
             current_address: "",
@@ -1287,10 +1288,10 @@ export default function EnrollmentCreate({
         );
     };
 
-    const formatPhp = (amount: number) =>
-        new Intl.NumberFormat("en-PH", {
+    const formatFee = (amount: number) =>
+        new Intl.NumberFormat("en", {
             style: "currency",
-            currency: "PHP",
+            currency: campusCurrency(),
             minimumFractionDigits: 0,
             maximumFractionDigits: 0,
         }).format(amount);
@@ -1347,18 +1348,15 @@ export default function EnrollmentCreate({
                         <CardContent className="space-y-6 p-5 sm:p-7">
                             <div className="space-y-3">
                                 <p className="text-foreground text-sm leading-7 sm:text-base">
-                                    {school_name} believes in the sanctity of personal information and the rights of individuals to Data Privacy per
-                                    Republic Act 10173 - Data Privacy Act of 2012. Thus,
-                                    {school_name} is committed to the protection and responsible usage of such information.
-                                    {school_name} will only collect, use, and disclose your personal information with your knowledge and consent.
+                                    {school_name} uses the information on this form to review your application and manage your enrollment.
                                 </p>
                                 <a
-                                    href="https://privacy.gov.ph/data-privacy-act/"
+                                    href="/privacy-policy"
                                     target="_blank"
                                     rel="noreferrer"
                                     className="text-primary inline-flex items-center gap-1.5 text-sm font-medium underline underline-offset-4"
                                 >
-                                    View the complete Data Privacy Act of 2012
+                                    Read the portal privacy notice
                                     <ExternalLink className="h-3.5 w-3.5" />
                                 </a>
                             </div>
@@ -1810,7 +1808,7 @@ export default function EnrollmentCreate({
                                         <h3 className="text-foreground text-lg font-semibold">Select your subjects</h3>
                                         <p className="text-muted-foreground mt-1 text-sm">
                                             Tap a subject to add it. Toggle <strong>Modular</strong> for self-paced subjects (flat&nbsp;
-                                            {formatPhp(MODULAR_FEE_PER_SUBJECT)} each).
+                                            {formatFee(MODULAR_FEE_PER_SUBJECT)} each).
                                         </p>
                                     </div>
 
@@ -1889,9 +1887,9 @@ export default function EnrollmentCreate({
                                                                     <span className="text-muted-foreground">Modular</span>
                                                                 </label>
                                                                 <div className="text-right font-mono text-xs whitespace-nowrap">
-                                                                    <div>Lec: {formatPhp(selected.lecture_fee)}</div>
+                                                                    <div>Lec: {formatFee(selected.lecture_fee)}</div>
                                                                     {selected.laboratory_fee > 0 && (
-                                                                        <div>Lab: {formatPhp(selected.laboratory_fee)}</div>
+                                                                        <div>Lab: {formatFee(selected.laboratory_fee)}</div>
                                                                     )}
                                                                 </div>
                                                             </div>
@@ -1910,7 +1908,7 @@ export default function EnrollmentCreate({
                                             <strong className="text-foreground">{continuingTotals.totalUnits}</strong> unit
                                             {continuingTotals.totalUnits === 1 ? "" : "s"}
                                         </div>
-                                        <div className="text-foreground font-mono font-semibold">{formatPhp(continuingTotals.totalTuition)}</div>
+                                        <div className="text-foreground font-mono font-semibold">{formatFee(continuingTotals.totalTuition)}</div>
                                     </div>
 
                                     <div className="flex flex-col gap-3 sm:flex-row">
@@ -1972,7 +1970,7 @@ export default function EnrollmentCreate({
                                                         </p>
                                                     </div>
                                                     <div className="text-right font-mono text-xs whitespace-nowrap">
-                                                        {formatPhp(s.lecture_fee + s.laboratory_fee)}
+                                                        {formatFee(s.lecture_fee + s.laboratory_fee)}
                                                     </div>
                                                 </div>
                                             ))}
@@ -1986,33 +1984,33 @@ export default function EnrollmentCreate({
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-muted-foreground">Lecture fees</span>
-                                            <span className="font-mono">{formatPhp(continuingTotals.totalLectures)}</span>
+                                            <span className="font-mono">{formatFee(continuingTotals.totalLectures)}</span>
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-muted-foreground">Laboratory fees</span>
-                                            <span className="font-mono">{formatPhp(continuingTotals.totalLaboratory)}</span>
+                                            <span className="font-mono">{formatFee(continuingTotals.totalLaboratory)}</span>
                                         </div>
                                         {continuingTotals.modularCount > 0 && (
                                             <div className="flex justify-between">
                                                 <span className="text-muted-foreground">
-                                                    Modular ({continuingTotals.modularCount} × {formatPhp(MODULAR_FEE_PER_SUBJECT)})
+                                                    Modular ({continuingTotals.modularCount} × {formatFee(MODULAR_FEE_PER_SUBJECT)})
                                                 </span>
-                                                <span className="font-mono">{formatPhp(continuingTotals.totalModularFee)}</span>
+                                                <span className="font-mono">{formatFee(continuingTotals.totalModularFee)}</span>
                                             </div>
                                         )}
                                         <Separator className="my-1" />
                                         <div className="flex justify-between font-medium">
                                             <span>Subtotal (tuition)</span>
-                                            <span className="font-mono">{formatPhp(continuingTotals.totalTuition)}</span>
+                                            <span className="font-mono">{formatFee(continuingTotals.totalTuition)}</span>
                                         </div>
                                         <div className="flex justify-between">
                                             <span className="text-muted-foreground">Miscellaneous fees</span>
-                                            <span className="font-mono">{formatPhp(continuingTotals.miscellaneous)}</span>
+                                            <span className="font-mono">{formatFee(continuingTotals.miscellaneous)}</span>
                                         </div>
                                         <Separator className="my-1" />
                                         <div className="text-foreground flex items-center justify-between pt-1 text-base font-bold">
                                             <span>Estimated total</span>
-                                            <span className="font-mono">{formatPhp(continuingTotals.overallTotal)}</span>
+                                            <span className="font-mono">{formatFee(continuingTotals.overallTotal)}</span>
                                         </div>
                                         <p className="text-muted-foreground mt-2 text-xs">
                                             Final assessment (discounts, downpayment, additional fees) is handled by the registrar.
@@ -2199,12 +2197,7 @@ export default function EnrollmentCreate({
                                                                 </p>
                                                             </div>
                                                             <div className="text-right font-mono text-xs whitespace-nowrap sm:text-sm">
-                                                                {new Intl.NumberFormat("en-PH", {
-                                                                    style: "currency",
-                                                                    currency: "PHP",
-                                                                    minimumFractionDigits: 0,
-                                                                    maximumFractionDigits: 0,
-                                                                }).format(s.lecture_fee + s.laboratory_fee)}
+                                                                {formatFee(s.lecture_fee + s.laboratory_fee)}
                                                             </div>
                                                         </div>
                                                     ))}
@@ -2222,45 +2215,25 @@ export default function EnrollmentCreate({
                                                     <div className="flex justify-between">
                                                         <span className="text-muted-foreground">Lecture fees</span>
                                                         <span className="font-mono">
-                                                            {new Intl.NumberFormat("en-PH", {
-                                                                style: "currency",
-                                                                currency: "PHP",
-                                                                minimumFractionDigits: 0,
-                                                                maximumFractionDigits: 0,
-                                                            }).format(successData.tuition.total_lectures)}
+                                                            {formatFee(successData.tuition.total_lectures)}
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between">
                                                         <span className="text-muted-foreground">Laboratory fees</span>
                                                         <span className="font-mono">
-                                                            {new Intl.NumberFormat("en-PH", {
-                                                                style: "currency",
-                                                                currency: "PHP",
-                                                                minimumFractionDigits: 0,
-                                                                maximumFractionDigits: 0,
-                                                            }).format(successData.tuition.total_laboratory)}
+                                                            {formatFee(successData.tuition.total_laboratory)}
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between">
                                                         <span className="text-muted-foreground">Tuition subtotal</span>
                                                         <span className="font-mono">
-                                                            {new Intl.NumberFormat("en-PH", {
-                                                                style: "currency",
-                                                                currency: "PHP",
-                                                                minimumFractionDigits: 0,
-                                                                maximumFractionDigits: 0,
-                                                            }).format(successData.tuition.total_tuition)}
+                                                            {formatFee(successData.tuition.total_tuition)}
                                                         </span>
                                                     </div>
                                                     <div className="flex justify-between">
                                                         <span className="text-muted-foreground">Miscellaneous</span>
                                                         <span className="font-mono">
-                                                            {new Intl.NumberFormat("en-PH", {
-                                                                style: "currency",
-                                                                currency: "PHP",
-                                                                minimumFractionDigits: 0,
-                                                                maximumFractionDigits: 0,
-                                                            }).format(successData.tuition.miscellaneous)}
+                                                            {formatFee(successData.tuition.miscellaneous)}
                                                         </span>
                                                     </div>
                                                 </div>
@@ -2268,12 +2241,7 @@ export default function EnrollmentCreate({
                                                 <div className="text-foreground flex items-center justify-between pt-1 text-base font-bold">
                                                     <span>Estimated total</span>
                                                     <span className="font-mono">
-                                                        {new Intl.NumberFormat("en-PH", {
-                                                            style: "currency",
-                                                            currency: "PHP",
-                                                            minimumFractionDigits: 0,
-                                                            maximumFractionDigits: 0,
-                                                        }).format(successData.tuition.overall)}
+                                                        {formatFee(successData.tuition.overall)}
                                                     </span>
                                                 </div>
                                                 <p className="text-muted-foreground text-xs">
@@ -2745,7 +2713,7 @@ export default function EnrollmentCreate({
                                                         <Input
                                                             value={data.first_name}
                                                             onChange={(e) => setData("first_name", sanitizeNameInput(e.target.value))}
-                                                            placeholder="e.g. Juan"
+                                                            placeholder="e.g. Dawit"
                                                         />
                                                         {errorsBag.first_name && <p className="text-destructive text-xs">{errorsBag.first_name}</p>}
                                                     </div>
@@ -2756,7 +2724,7 @@ export default function EnrollmentCreate({
                                                         <Input
                                                             value={data.last_name}
                                                             onChange={(e) => setData("last_name", sanitizeNameInput(e.target.value))}
-                                                            placeholder="e.g. Dela Cruz"
+                                                            placeholder="e.g. Tesfaye"
                                                         />
                                                         {errorsBag.last_name && <p className="text-destructive text-xs">{errorsBag.last_name}</p>}
                                                     </div>
@@ -2767,7 +2735,7 @@ export default function EnrollmentCreate({
                                                         <Input
                                                             value={data.middle_name}
                                                             onChange={(e) => setData("middle_name", sanitizeNameInput(e.target.value))}
-                                                            placeholder="e.g. Santos"
+                                                            placeholder="e.g. Amanuel"
                                                         />
                                                     </div>
                                                     <div className="space-y-1.5">
@@ -2854,7 +2822,7 @@ export default function EnrollmentCreate({
                                                             onChange={(e) =>
                                                                 setData("personal_info", { ...data.personal_info, citizenship: e.target.value })
                                                             }
-                                                            placeholder="e.g. Filipino"
+                                                            placeholder="e.g. Ethiopian"
                                                         />
                                                     </ConfiguredStudentField>
                                                     <ConfiguredStudentField name="religion" policy={configuration.fields.religion}>
@@ -2862,7 +2830,7 @@ export default function EnrollmentCreate({
                                                             id="religion"
                                                             value={data.religion}
                                                             onChange={(e) => setData("religion", e.target.value)}
-                                                            placeholder="e.g. Roman Catholic"
+                                                            placeholder="Enter religion"
                                                         />
                                                     </ConfiguredStudentField>
                                                     {configuration.philippine_reporting && (

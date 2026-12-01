@@ -15,12 +15,12 @@ function moduleStateManifest(string $name = 'Forms'): ModuleManifest
         'alias' => mb_strtolower($name),
         'version' => '1.0.0',
         'description' => 'Test module.',
-        'author' => 'KoAkademy contributors',
+        'author' => 'BDUHub contributors',
         'license' => 'AGPL-3.0-or-later',
         'requires' => [],
         'compatibility' => [],
         'providers' => ["Modules\\{$name}\\Providers\\{$name}ServiceProvider"],
-        'composer_package' => 'koakademy/'.mb_strtolower($name),
+        'composer_package' => 'bduhub/'.mb_strtolower($name),
     ]);
 }
 

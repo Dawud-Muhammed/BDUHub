@@ -1,0 +1,181 @@
+--- a/app/Ai/Agents/LibraryDocumentCatalogAgent.php
++++ b/app/Ai/Agents/LibraryDocumentCatalogAgent.php
+@@ -19,7 +19,7 @@
+     public function instructions(): Stringable|string
+     {
+         return <<<'INSTRUCTIONS'
+-You are the Library Catalog & Copyright Compliance Decision Agent for KoAkademy.
++You are the Library Catalog & Copyright Compliance Decision Agent for the BDUHub university library.
+ Given extracted PDF metadata, boundary page excerpts (excluding reference lists), deterministic screening signals, and the institution's existing catalog Authors and Categories, make accurate, structured cataloging and copyright-screening decisions.
+
+ Cataloging rules:
+--- a/app/Enums/DigitalRightsBasis.php
++++ b/app/Enums/DigitalRightsBasis.php
+@@ -7,6 +7,7 @@
+ enum DigitalRightsBasis: string
+ {
+     case KoakademyOwned = 'koakademy_owned';
++    case InstitutionOwned = 'institution_owned';
+     case WrittenPermission = 'written_permission';
+     case Licensed = 'licensed';
+     case OpenLicense = 'open_license';
+@@ -15,7 +16,8 @@
+     public function label(): string
+     {
+         return match ($this) {
+-            self::KoakademyOwned => 'KoAkademy-owned work',
++            self::KoakademyOwned => 'Original platform owner (legacy record)',
++            self::InstitutionOwned => 'University-owned work',
+             self::WrittenPermission => 'Written permission',
+             self::Licensed => 'Licensed digital distribution',
+             self::OpenLicense => 'Open license',
+--- a/app/Services/DigitalEditionInspectionService.php
++++ b/app/Services/DigitalEditionInspectionService.php
+@@ -860,7 +860,7 @@
+                         'code' => 'piracy_watermark',
+                         'severity' => 'critical',
+                         'title' => "Piracy source watermark detected ({$match[0][0]})",
+-                        'detail' => 'Files sourced from unauthorized book-sharing or piracy archives cannot be published in KoAkademy. Replace this file with a rights-cleared PDF or remove the digital edition.',
++                        'detail' => 'Files sourced from unauthorized book-sharing or piracy archives cannot be published in BDUHub. Replace this file with a rights-cleared PDF or remove the digital edition.',
+                         'page' => $pageNum,
+                         'snippet' => $this->extractSnippet($content, (int) $match[0][1]),
+                     ];
+--- a/database/seeders/LibraryDatabaseSeeder.php
++++ b/database/seeders/LibraryDatabaseSeeder.php
+@@ -521,7 +521,7 @@
+                     'status' => DigitalEditionStatus::Published->value,
+                     'downloads_allowed' => true,
+                     'rights_basis' => DigitalRightsBasis::OpenLicense->value,
+-                    'rights_holder' => 'KoAkademy Scholarly Commons',
++                    'rights_holder' => 'Sample digital collection',
+                     'license_url' => 'https://creativecommons.org/licenses/by/4.0/',
+                     'rights_notes' => 'Open institutional license cleared for educational reading and scholar research.',
+                     'rights_expires_at' => null,
+@@ -713,7 +713,7 @@
+                 'publication_year' => 2024,
+                 'status' => 'archived',
+                 'is_public' => true,
+-                'notes' => 'Published in the KoAkademy Institutional Research Repository.',
++                'notes' => 'Sample publication in the BDUHub institutional repository.',
+             ],
+             [
+                 'title' => 'Decentralized Verifiable Credentials for Cross-Institution Academic Transfer',
+--- a/resources/assets/js/Pages/administrators/library/books/edit.tsx
++++ b/resources/assets/js/Pages/administrators/library/books/edit.tsx
+@@ -1274,7 +1274,7 @@
+                                                         <SelectValue placeholder="Select documented rights" />
+                                                     </SelectTrigger>
+                                                     <SelectContent>
+-                                                        {options.digital_rights_bases.map((basis) => (
++                                                        {options.digital_rights_bases.filter((basis) => basis.value !== "koakademy_owned").map((basis) => (
+                                                             <SelectItem key={basis.value} value={String(basis.value)}>
+                                                                 {basis.label}
+                                                             </SelectItem>
+@@ -1289,7 +1289,7 @@
+                                                     id="create_digital_rights_holder"
+                                                     value={form.data.digital_rights_holder}
+                                                     onChange={(event) => form.setData("digital_rights_holder", event.target.value)}
+-                                                    placeholder="Author, publisher, or KoAkademy"
++                                                    placeholder="Author, publisher, or institution"
+                                                     className="h-10 rounded-xl"
+                                                 />
+                                             </div>
+@@ -1616,7 +1616,7 @@
+                                 <CardTitle>{isEbookOnly ? "Draft-first publishing workflow" : "Fast-entry checklist"}</CardTitle>
+                                 <CardDescription>
+                                     {isEbookOnly
+-                                        ? "How KoAkademy keeps hosted PDFs clean, searchable, and legally safe."
++                                        ? "How BDUHub checks, indexes, and reviews hosted PDFs."
+                                         : "Small choices that keep the catalog easy to search."}
+                                 </CardDescription>
+                             </CardHeader>
+@@ -2057,7 +2057,7 @@
+                                         <SelectValue placeholder="Select documented rights" />
+                                     </SelectTrigger>
+                                     <SelectContent>
+-                                        {rightsBases.map((basis) => (
++                                        {rightsBases.filter((basis) => basis.value !== "koakademy_owned" || edition?.rights_basis === basis.value).map((basis) => (
+                                             <SelectItem key={basis.value} value={String(basis.value)}>
+                                                 {basis.label}
+                                             </SelectItem>
+@@ -2132,7 +2132,7 @@
+                                     id="rights_holder"
+                                     value={form.data.rights_holder}
+                                     onChange={(event) => form.setData("rights_holder", event.target.value)}
+-                                    placeholder="Author, publisher, or KoAkademy"
++                                    placeholder="Author, publisher, or institution"
+                                 />
+                             </div>
+
+@@ -2196,7 +2196,7 @@
+                                 <h3 className="font-serif text-lg font-semibold">Publication attestation</h3>
+                             </div>
+                             <div className="text-muted-foreground mt-3 space-y-3 text-sm leading-6">
+-                                <p>Only publish files that KoAkademy owns or is authorized to reproduce and communicate digitally.</p>
++                                <p>Only publish files the university owns or has permission to distribute digitally.</p>
+                                 <p>
+                                     Physical ownership, educational purpose, requiring an account, or disabling downloads does not itself grant
+                                     digital distribution rights.
+@@ -2210,7 +2210,7 @@
+                                         onCheckedChange={(checked) => form.setData("rights_confirmed", checked === true)}
+                                     />
+                                     <Label htmlFor="rights_confirmed" className="text-sm leading-6">
+-                                        I reviewed the documentation and confirm KoAkademy has the right to publish this PDF for online reading
++                                        I reviewed the documentation and confirm the university has permission to publish this PDF for online reading
+                                         under the selected visibility and terms.
+                                     </Label>
+                                 </div>
+--- a/resources/assets/js/Pages/administrators/library/index.tsx
++++ b/resources/assets/js/Pages/administrators/library/index.tsx
+@@ -137,7 +137,7 @@
+                                         Administrative Control
+                                     </Badge>
+                                     <Badge variant="outline" radius="full" size="sm" className="text-muted-foreground">
+-                                        KoAkademy Library Operations
++                                        BDUHub Library Operations
+                                     </Badge>
+                                 </div>
+                                 <div>
+--- a/resources/assets/js/Pages/library/components/reader/use-guest-reading-state.ts
++++ b/resources/assets/js/Pages/library/components/reader/use-guest-reading-state.ts
+@@ -12,7 +12,7 @@
+ }
+
+ function storageKey(bookId: number): string {
+-    return `koakademy:library:guest:book:${bookId}`;
++    return `bduhub:library:guest:book:${bookId}`;
+ }
+
+ function readGuestBookStorage(bookId: number): GuestBookStorage {
+@@ -21,7 +21,7 @@
+     }
+
+     try {
+-        const raw = window.localStorage.getItem(storageKey(bookId));
++        const raw = window.localStorage.getItem(storageKey(bookId)) ?? window.localStorage.getItem(`koakademy:library:guest:book:${bookId}`);
+         if (!raw) return {};
+         const parsed = JSON.parse(raw) as GuestBookStorage;
+
+--- a/resources/assets/js/Pages/library/index.tsx
++++ b/resources/assets/js/Pages/library/index.tsx
+@@ -248,7 +248,7 @@
+
+     return (
+         <LibraryShell user={user} loginUrl={loginUrl} signupUrl={signupUrl}>
+-            <Head title="Digital Library • KoAkademy" />
++            <Head title="Digital Library" />
+
+             <div className="flex flex-col gap-4 sm:gap-5">
+                 {/* ── Scholarly Hero Banner & Stats ── */}
+--- a/resources/assets/js/Pages/library/show.tsx
++++ b/resources/assets/js/Pages/library/show.tsx
+@@ -88,7 +88,8 @@
+ }
+
+ const RIGHTS_LABELS: Record<string, string> = {
+-    koakademy_owned: "KoAkademy-owned work",
++    koakademy_owned: "Original platform owner (legacy record)",
++    institution_owned: "University-owned work",
+     written_permission: "Written permission",
+     licensed: "Licensed distribution",
+     open_license: "Open educational license",

@@ -1,18 +1,18 @@
 {
     "id": "/",
-    "name": "KoAkademy",
-    "short_name": "KOA",
-    "background_color": "#0f172a",
+    "name": "BDUHub",
+    "short_name": "BDUHub",
+    "background_color": "#164B80",
     "display": "standalone",
     "display_override": ["standalone", "minimal-ui", "browser"],
-    "description": "KoAkademy administrative portal progressive web application",
-    "theme_color": "#0f172a",
+    "description": "University management portal for Bahir Dar University",
+    "theme_color": "#164B80",
     "start_url": "/",
     "scope": "/",
     "icons": [
         {
             "src": "logo.png",
-            "sizes": "any",
+            "sizes": "512x512",
             "type": "image/png"
         }
     ]

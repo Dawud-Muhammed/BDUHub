@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
     branches:
-      - master
+      - main
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -45,9 +45,9 @@ jobs:
             const pull = context.payload.pull_request;
             const expectedRepository = `${context.repo.owner}/${context.repo.repo}`;
             const trustedReleaseBranch =
-              pull.base.ref === 'master' &&
+              pull.base.ref === 'main' &&
               pull.head.repo?.full_name === expectedRepository &&
-              pull.head.ref.startsWith('release-please--branches--master--components--');
+              pull.head.ref.startsWith('release-please--branches--main--components--');
 
             if (!trustedReleaseBranch) {
               core.info('This is not a same-repository Release Please branch.');
@@ -297,7 +297,7 @@ jobs:
 
       - name: Validate production Compose file
         env:
-          KOAKADEMY_ENV_FILE: .env.production.example
+          BDUHUB_ENV_FILE: .env.production.example
         run: docker compose --env-file .env.production.example -f compose.production.yaml config --quiet
 
       - name: Check shell syntax
@@ -306,7 +306,7 @@ jobs:
             docker/nightwatch-process docker/run-scripts.sh docker/docker-scripts/*.sh; do
             sh -n "${script}"
           done
-          for script in scripts/install.sh scripts/koakademy scripts/check-release-assets.sh \
+          for script in scripts/install.sh scripts/bduhub scripts/check-release-assets.sh \
             scripts/generate-version-metadata.sh scripts/audit-production-deps.sh \
             tests/installer-release.sh; do
             bash -n "${script}"
@@ -315,7 +315,7 @@ jobs:
             bash -n tests/audit-production-deps.sh
             shellcheck tests/audit-production-deps.sh
           fi
-          shellcheck scripts/install.sh scripts/koakademy scripts/koakademy-app-entrypoint.sh \
+          shellcheck scripts/install.sh scripts/bduhub scripts/bduhub-app-entrypoint.sh \
             scripts/check-release-assets.sh scripts/generate-version-metadata.sh \
             scripts/audit-production-deps.sh tests/installer-release.sh \
             tests/Fixtures/installer/docker tests/Fixtures/installer/curl

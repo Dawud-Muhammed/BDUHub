@@ -101,7 +101,7 @@ final class MailchimpNewsletterProvider extends AbstractNewsletterProvider imple
     {
         $baseUrl = str_replace('{server}', (string) ($this->configuration['server_prefix'] ?? ''), (string) config('newsletter.providers.mailchimp.url'));
 
-        return $this->client($baseUrl)->withBasicAuth('koakademy', (string) ($this->configuration['api_key'] ?? ''));
+        return $this->client($baseUrl)->withBasicAuth('bduhub', (string) ($this->configuration['api_key'] ?? ''));
     }
 
     private function memberEndpoint(string $email): string

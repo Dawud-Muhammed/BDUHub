@@ -1,10 +1,10 @@
-# Koakademy extension starter
+# BDUHub extension starter
 
-This working community package demonstrates the current Koakademy extension contract. It supplies a school-scoped notes page, validation and policies, a migration, explicit permissions, a Filament plugin, a Livewire component, and a queued job. It requires no commercial license.
+This working community package demonstrates the current BDUHub extension contract. It supplies a school-scoped notes page, validation and policies, a migration, explicit permissions, a Filament plugin, a Livewire component, and a queued job. It requires no commercial license.
 
 The application uses this directory as a development-only Composer path package. Production installations with --no-dev omit it.
 
-From the Koakademy checkout:
+From the BDUHub checkout:
 
     composer install
     php artisan modules:validate --all
@@ -23,7 +23,7 @@ To create your own extension, copy this directory to a separate repository and c
 
 Keep the Composer package identity independent of the module name; the host uses discovered paths rather than guessing directory names.
 
-The included tests run in a real Koakademy workbench using its existing Pest dependencies and Tests\TestCase. They verify authorization, validation, tenant isolation, protected writes, and disabled routes. The host additionally tests package discovery, Filament registration, cached navigation, Livewire updates, and queued work.
+The included tests run in a real BDUHub workbench using its existing Pest dependencies and Tests\TestCase. They verify authorization, validation, tenant isolation, protected writes, and disabled routes. The host additionally tests package discovery, Filament registration, cached navigation, Livewire updates, and queued work.
 
 Copy .github/workflows/ci.yml into the new repository. After this SDK is released, pin its host checkout to a tested core tag or commit. The workflow cannot run against older core revisions that do not contain the SDK and phpunit.extensions.xml.
 

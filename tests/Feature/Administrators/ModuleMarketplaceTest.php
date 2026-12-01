@@ -88,7 +88,7 @@ it('keeps installed compatibility separate from a newer incompatible catalog rel
     Illuminate\Support\Facades\Http::preventStrayRequests();
     Illuminate\Support\Facades\Http::fake([
         $url => Illuminate\Support\Facades\Http::response(['schema' => 1, 'modules' => [$data]]),
-        'https://api.github.com/repos/yukazakiri/koakademy/*' => Illuminate\Support\Facades\Http::response([]),
+        'https://api.github.com/repos/Dawud-Muhammed/BDUHub/*' => Illuminate\Support\Facades\Http::response([]),
     ]);
     $user = User::factory()->create(['role' => UserRole::Admin]);
     $user->assignRole(UserRole::Admin);

@@ -1250,7 +1250,7 @@ export function SignupStepper({
                                         id="email"
                                         type="email"
                                         autoComplete="email"
-                                        placeholder="you@school.edu"
+                                        placeholder="you@bduhub.test"
                                         required
                                         autoFocus
                                         value={data.email}

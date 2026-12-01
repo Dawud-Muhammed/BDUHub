@@ -1,6 +1,6 @@
 # Student Enrollment API Documentation
 
-This API provides comprehensive access to KoAkademy enrollment data and mirrors the capabilities available in the Filament resource interface.
+This API provides comprehensive access to BDUHub enrollment data and mirrors the capabilities available in the Filament resource interface.
 
 > Note: Enrollment statuses are configurable from system settings. Sample values below (`Pending`, `Verified By Dept Head`, `Verified By Cashier`) are defaults.
 
@@ -40,7 +40,7 @@ Get a paginated list of enrollments with extensive filtering options.
 
 **Example Request:**
 ```bash
-curl -X GET "https://api.koakademy.edu/api/enrollments?current_period=true&per_page=20" \
+curl -X GET "https://api.bduhub.test/api/enrollments?current_period=true&per_page=20" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -64,11 +64,11 @@ curl -X GET "https://api.koakademy.edu/api/enrollments?current_period=true&per_p
       "deleted_at": null,
       "student": {
         "id": 202401234,
-        "full_name": "Juan Dela Cruz",
-        "first_name": "Juan",
-        "last_name": "Dela Cruz",
-        "middle_name": "Santos",
-        "email": "juan.delacruz@example.com",
+        "full_name": "Dawit Tesfaye",
+        "first_name": "Dawit",
+        "last_name": "Tesfaye",
+        "middle_name": "Getachew",
+        "email": "dawit.tesfaye@student.bduhub.test",
         "academic_year": 1,
         "formatted_academic_year": "1st Year",
         "gender": "Male",
@@ -117,7 +117,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments?current_period=true&per_p
             "maximum_slots": 40,
             "faculty": {
               "id": 3,
-              "full_name": "Prof. Maria Santos"
+              "full_name": "Prof. Hana Alemu"
             },
             "schedule": [
               {
@@ -186,7 +186,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments?current_period=true&per_p
           "created_at": "2024-08-15T08:35:00.000000Z"
         }
       ],
-      "assessment_url": "https://api.koakademy.edu/storage/enrollments/1/assessment-1.pdf",
+      "assessment_url": "https://api.bduhub.test/storage/enrollments/1/assessment-1.pdf",
       "certificate_url": null,
       "statistics": {
         "total_units": 22,
@@ -198,16 +198,16 @@ curl -X GET "https://api.koakademy.edu/api/enrollments?current_period=true&per_p
     }
   ],
   "links": {
-    "first": "https://api.koakademy.edu/api/enrollments?page=1",
-    "last": "https://api.koakademy.edu/api/enrollments?page=10",
+    "first": "https://api.bduhub.test/api/enrollments?page=1",
+    "last": "https://api.bduhub.test/api/enrollments?page=10",
     "prev": null,
-    "next": "https://api.koakademy.edu/api/enrollments?page=2"
+    "next": "https://api.bduhub.test/api/enrollments?page=2"
   },
   "meta": {
     "current_page": 1,
     "from": 1,
     "last_page": 10,
-    "path": "https://api.koakademy.edu/api/enrollments",
+    "path": "https://api.bduhub.test/api/enrollments",
     "per_page": 15,
     "to": 15,
     "total": 150
@@ -247,7 +247,7 @@ Create a new student enrollment.
 
 **Example Request:**
 ```bash
-curl -X POST "https://api.koakademy.edu/api/enrollments" \
+curl -X POST "https://api.bduhub.test/api/enrollments" \
   -H "Authorization: Bearer {token}" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
@@ -295,7 +295,7 @@ Retrieve detailed information about a specific enrollment.
 
 **Example Request:**
 ```bash
-curl -X GET "https://api.koakademy.edu/api/enrollments/1?with_transactions=true" \
+curl -X GET "https://api.bduhub.test/api/enrollments/1?with_transactions=true" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -327,7 +327,7 @@ Update an existing enrollment.
 
 **Example Request:**
 ```bash
-curl -X PUT "https://api.koakademy.edu/api/enrollments/1" \
+curl -X PUT "https://api.bduhub.test/api/enrollments/1" \
   -H "Authorization: Bearer {token}" \
   -H "Content-Type: application/json" \
   -H "Accept: application/json" \
@@ -357,7 +357,7 @@ Soft delete an enrollment.
 
 **Example Request:**
 ```bash
-curl -X DELETE "https://api.koakademy.edu/api/enrollments/1" \
+curl -X DELETE "https://api.bduhub.test/api/enrollments/1" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -378,7 +378,7 @@ Restore a soft-deleted enrollment.
 
 **Example Request:**
 ```bash
-curl -X POST "https://api.koakademy.edu/api/enrollments/1/restore" \
+curl -X POST "https://api.bduhub.test/api/enrollments/1/restore" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -403,7 +403,7 @@ Permanently delete an enrollment.
 
 **Example Request:**
 ```bash
-curl -X DELETE "https://api.koakademy.edu/api/enrollments/1/force" \
+curl -X DELETE "https://api.bduhub.test/api/enrollments/1/force" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -427,7 +427,7 @@ Get aggregated statistics about enrollments.
 
 **Example Request:**
 ```bash
-curl -X GET "https://api.koakademy.edu/api/enrollments/statistics/summary" \
+curl -X GET "https://api.bduhub.test/api/enrollments/statistics/summary" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -465,7 +465,7 @@ Retrieve the class schedule for a specific enrollment.
 
 **Example Request:**
 ```bash
-curl -X GET "https://api.koakademy.edu/api/enrollments/1/schedule" \
+curl -X GET "https://api.bduhub.test/api/enrollments/1/schedule" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -474,7 +474,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments/1/schedule" \
 ```json
 {
   "enrollment_id": 1,
-  "student": "Juan Dela Cruz",
+  "student": "Dawit Tesfaye",
   "schedule": [
     {
       "subject": {
@@ -483,7 +483,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments/1/schedule" \
       },
       "class": {
         "section": "A",
-        "faculty": "Prof. Maria Santos"
+        "faculty": "Prof. Hana Alemu"
       },
       "day_of_week": "Monday",
       "start_time": "08:00:00",
@@ -497,7 +497,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments/1/schedule" \
       },
       "class": {
         "section": "A",
-        "faculty": "Prof. Maria Santos"
+        "faculty": "Prof. Hana Alemu"
       },
       "day_of_week": "Wednesday",
       "start_time": "08:00:00",
@@ -517,7 +517,7 @@ Retrieve tuition and fee assessment details.
 
 **Example Request:**
 ```bash
-curl -X GET "https://api.koakademy.edu/api/enrollments/1/assessment" \
+curl -X GET "https://api.bduhub.test/api/enrollments/1/assessment" \
   -H "Authorization: Bearer {token}" \
   -H "Accept: application/json"
 ```
@@ -526,7 +526,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments/1/assessment" \
 ```json
 {
   "enrollment_id": 1,
-  "student": "Juan Dela Cruz",
+  "student": "Dawit Tesfaye",
   "tuition": {
     "discount": 0,
     "total_lectures": 15000.00,
@@ -555,7 +555,7 @@ curl -X GET "https://api.koakademy.edu/api/enrollments/1/assessment" \
       "laboratory_fee": 500.00
     }
   ],
-  "assessment_url": "https://api.koakademy.edu/storage/enrollments/1/assessment-1.pdf"
+  "assessment_url": "https://api.bduhub.test/storage/enrollments/1/assessment-1.pdf"
 }
 ```
 

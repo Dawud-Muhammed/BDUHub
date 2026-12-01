@@ -14,15 +14,16 @@ final class GeneralSettingSeeder extends Seeder
      */
     public function run(): void
     {
-        // Only create if no general settings exist
-        if (GeneralSetting::query()->count() === 0) {
+        if (GeneralSetting::query()->doesntExist()) {
+            $today = now();
+            $startYear = $today->month < 9 ? $today->year - 1 : $today->year;
+            $endYear = $startYear + 1;
+
             GeneralSetting::factory()->create([
-                'site_name' => 'KoAkademy',
-                'site_description' => 'KoAkademy Administrative System',
                 'semester' => 1,
-                'curriculum_year' => '2024 - 2025',
-                'school_starting_date' => '2024-08-15',
-                'school_ending_date' => '2025-05-30',
+                'curriculum_year' => "{$startYear} - {$endYear}",
+                'school_starting_date' => "{$startYear}-09-15",
+                'school_ending_date' => "{$endYear}-07-15",
             ]);
         }
     }

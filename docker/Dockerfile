@@ -1,4 +1,4 @@
-ARG APP_NAME=KoAkademy
+ARG APP_NAME=BDUHub
 ARG APP_ENV=production
 ARG APP_DEBUG=false
 ARG APP_URL=http://localhost
@@ -101,10 +101,10 @@ RUN npm prune --omit=dev --omit=optional
 # -----------------------------------------------------------------------------
 FROM php:8.5.12-fpm@sha256:f665ad19c093eee54db3a03c89102d6828b1bbf4f327689e5947a8686c6585a1
 
-LABEL maintainer="Yuka <128908897+yukazakiri@users.noreply.github.com>"
-LABEL org.opencontainers.image.title="KoAkademy"
+LABEL maintainer="Dawud-Muhammed"
+LABEL org.opencontainers.image.title="BDUHub"
 LABEL org.opencontainers.image.description="Self-hosted school administration and learning platform"
-LABEL org.opencontainers.image.source=https://github.com/yukazakiri/koakademy
+LABEL org.opencontainers.image.source=https://github.com/Dawud-Muhammed/BDUHub
 LABEL org.opencontainers.image.licenses=AGPL-3.0-or-later
 
 ARG TARGETARCH

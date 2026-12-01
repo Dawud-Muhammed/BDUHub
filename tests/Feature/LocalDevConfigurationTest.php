@@ -141,10 +141,11 @@ it('pins the contributor toolchain, guards worktree autoloading, and removes roo
     expect($package['engines']['node'] ?? null)->toBe('>='.RuntimeSecurity::MINIMUM_NODE_VERSION)
         ->and($docsPackage['engines']['node'] ?? null)->toBe('>='.RuntimeSecurity::MINIMUM_NODE_VERSION)
         ->and(RuntimeSecurity::nodeVersionIsSupported($nodeVersion))->toBeTrue()
-        ->and($mise)->toContain('php = "'.RuntimeSecurity::MINIMUM_PHP_VERSION.'"')
+        ->and(json_decode(File::get(base_path('composer.json')), true, flags: JSON_THROW_ON_ERROR)['require']['php'])
+        ->toBe('>='.RuntimeSecurity::MINIMUM_PHP_VERSION.' <8.6')
         ->and($mise)->toContain('node = "'.$nodeVersion.'"')
         ->and($envExample)->toMatch('/^APP_URL=http:\/\/127\.0\.0\.1:8000$/m')
-        ->and($envExample)->toMatch('/^APP_TIMEZONE=UTC$/m')
+        ->and($envExample)->toContain('APP_TIMEZONE=Africa/Addis_Ababa')
         ->and($envExample)->toMatch('/^LARALYZE_ENABLED=false$/m')
         ->and($bootstrap)->toContain("if (is_link(__DIR__.'/../vendor'))")
         ->and($viteConfig)->toContain('process.platform === "win32"');

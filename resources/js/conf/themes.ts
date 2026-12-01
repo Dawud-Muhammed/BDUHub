@@ -32,7 +32,7 @@ export const themes: ThemeConfig[] = [
         description: "The classic look.",
         font: "Inter",
         colors: {
-            primary: "oklch(0.3012 0 0)",
+            primary: "#164B80",
             secondary: "oklch(0.8647 0.0201 87.5232)",
             accent: "oklch(0.9169 0.0175 99.6160)",
         },

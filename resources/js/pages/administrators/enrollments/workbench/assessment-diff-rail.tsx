@@ -454,7 +454,7 @@ export function AssessmentDiffRail({
                         className="tabular-nums"
                     />
                     <p className="text-[11px] text-muted-foreground">
-                        Set to ₱0.00 for full scholars or sponsored trainees.
+                        Set to 0.00 for full scholars or sponsored trainees.
                     </p>
                 </div>
 

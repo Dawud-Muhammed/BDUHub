@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Filament\Resources\Students\RelationManagers;
 
+use App\Settings\SiteSettings;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\CreateAction;
@@ -59,7 +60,7 @@ final class StatementOfAccountRelationManager extends RelationManager
 
                 TextColumn::make('overall_tuition')
                     ->label('Total Assessment')
-                    ->money('PHP')
+                    ->money(app(SiteSettings::class)->getCurrency())
                     ->weight(FontWeight::Bold)
                     ->color('primary'),
 
@@ -70,7 +71,7 @@ final class StatementOfAccountRelationManager extends RelationManager
 
                 TextColumn::make('total_balance')
                     ->label('Remaining Balance')
-                    ->money('PHP')
+                    ->money(app(SiteSettings::class)->getCurrency())
                     ->color(
                         fn ($record): string => $record->total_balance > 0
                             ? 'danger'
@@ -109,17 +110,17 @@ final class StatementOfAccountRelationManager extends RelationManager
 
                         TextInput::make('total_tuition')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->required(),
 
                         TextInput::make('total_lectures')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->required(),
 
                         TextInput::make('total_laboratory')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->required(),
 
                         TextInput::make(
@@ -127,7 +128,7 @@ final class StatementOfAccountRelationManager extends RelationManager
                         )
                             ->label('Miscellaneous Fees')
                             ->numeric()
-                            ->prefix('₱')
+                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                             ->required(),
                     ]),
             ])
@@ -162,7 +163,7 @@ final class StatementOfAccountRelationManager extends RelationManager
                                             'transaction.total_amount'
                                         )
                                             ->label('Amount Paid (Settled)')
-                                            ->money('PHP'),
+                                            ->money(app(SiteSettings::class)->getCurrency()),
 
                                         TextEntry::make('status')
                                             ->label('Status')
@@ -192,11 +193,11 @@ final class StatementOfAccountRelationManager extends RelationManager
                 EditAction::make()->schema([
                     TextInput::make('total_balance')
                         ->numeric()
-                        ->prefix('₱')
+                        ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                         ->required(),
                     TextInput::make('overall_tuition')
                         ->numeric()
-                        ->prefix('₱')
+                        ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                         ->required(),
 
                     Select::make('status')
@@ -235,26 +236,26 @@ final class StatementOfAccountRelationManager extends RelationManager
                     Grid::make(3)->schema([
                         TextEntry::make('total_lectures')
                             ->label('Lecture Fees')
-                            ->money('PHP'),
+                            ->money(app(SiteSettings::class)->getCurrency()),
 
                         TextEntry::make('total_laboratory')
                             ->label('Lab Fees')
-                            ->money('PHP'),
+                            ->money(app(SiteSettings::class)->getCurrency()),
 
                         TextEntry::make('total_miscelaneous_fees')
                             ->label('Miscellaneous')
-                            ->money('PHP'),
+                            ->money(app(SiteSettings::class)->getCurrency()),
                     ]),
 
                     Grid::make(2)->schema([
                         TextEntry::make('total_tuition')
                             ->label('Total Assessment')
-                            ->money('PHP')
+                            ->money(app(SiteSettings::class)->getCurrency())
                             ->weight(FontWeight::Bold),
 
                         TextEntry::make('total_balance')
                             ->label('Remaining Balance')
-                            ->money('PHP')
+                            ->money(app(SiteSettings::class)->getCurrency())
                             ->color(
                                 fn ($state): string => $state > 0
                                     ? 'danger'
@@ -279,7 +280,7 @@ final class StatementOfAccountRelationManager extends RelationManager
                                         'Transaction No'
                                     ),
 
-                                    TextEntry::make('amount')->money('PHP'),
+                                    TextEntry::make('amount')->money(app(SiteSettings::class)->getCurrency()),
 
                                     TextEntry::make('status')->badge()->color(
                                         fn ($state): string => match ($state) {

@@ -44,7 +44,7 @@ it('allows guests to browse the catalog and read published eBooks online without
     Storage::fake('library-test');
     $book = createDigitalLibraryBook(['title' => 'Open Access Handbook']);
     $edition = createPublishedDigitalEdition($book, downloadsAllowed: true);
-    $pdfContent = "%PDF-1.4\n%KoAkademy open reader fixture content for byte range streaming";
+    $pdfContent = "%PDF-1.4\n%BDUHub open reader fixture content for byte range streaming";
     Storage::disk('library-test')->put($edition->path, $pdfContent);
 
     $this->get(route('library.index'))
@@ -389,8 +389,8 @@ function createPublishedDigitalEdition(Book $book, bool $downloadsAllowed = fals
         'sha256' => str_repeat('a', 64),
         'status' => DigitalEditionStatus::Published,
         'downloads_allowed' => $downloadsAllowed,
-        'rights_basis' => DigitalRightsBasis::KoakademyOwned,
-        'rights_holder' => 'KoAkademy',
+        'rights_basis' => DigitalRightsBasis::InstitutionOwned,
+        'rights_holder' => 'Bahir Dar University',
         'uploaded_at' => now(),
         'published_at' => now(),
         'rights_confirmed_at' => now(),

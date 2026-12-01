@@ -10,6 +10,7 @@ use App\Models\Transaction;
 use App\Services\EnrollmentBillingService;
 use App\Services\EnrollmentPipelineService;
 use App\Services\GeneralSettingsService;
+use App\Settings\SiteSettings;
 use Exception;
 use Filament\Actions\Action;
 use Filament\Forms\Components\KeyValue;
@@ -429,17 +430,17 @@ final class StudentEnrollmentInfolist
                                 TextEntry::make('studentTuition.total_lectures')
                                     ->label('Total Lecture Fee')
                                     ->columnSpanFull()
-                                    ->prefix('₱'),
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol()),
                                 TextEntry::make('studentTuition.total_laboratory')
                                     ->label('Total Laboratory Fee')
                                     ->columnSpanFull()
-                                    ->prefix('₱'),
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol()),
                                 TextEntry::make(
                                     'studentTuition.total_miscelaneous_fees'
                                 )
                                     ->label('Total Miscellaneous Fee')
                                     ->columnSpanFull()
-                                    ->prefix('₱'),
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol()),
 
                                 // Additional Fees Section
                                 RepeatableEntry::make('additionalFees')
@@ -450,7 +451,7 @@ final class StudentEnrollmentInfolist
                                             ->weight(FontWeight::Light),
                                         TextEntry::make('amount')
                                             ->label('Amount')
-                                            ->formatStateUsing(fn ($state): string => '₱ '.number_format((float) $state, 2))
+                                            ->formatStateUsing(fn ($state): string => app(SiteSettings::class)->getCurrencySymbol().' '.number_format((float) $state, 2))
                                             ->weight(FontWeight::Bold)
                                             ->color('success'),
 
@@ -465,7 +466,7 @@ final class StudentEnrollmentInfolist
                                     ->formatStateUsing(function ($record): string {
                                         $total = $record->additionalFees->sum('amount');
 
-                                        return '₱ '.number_format((float) $total, 2);
+                                        return app(SiteSettings::class)->getCurrencySymbol().' '.number_format((float) $total, 2);
                                     })
                                     ->weight(FontWeight::Bold)
                                     ->color('warning')
@@ -475,11 +476,11 @@ final class StudentEnrollmentInfolist
                                 TextEntry::make('studentTuition.overall_tuition')
                                     ->label('Overall Tuition Fee')
                                     ->columnSpanFull()
-                                    ->prefix('₱'),
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol()),
                                 TextEntry::make('studentTuition.downpayment')
                                     ->label('Required Down Payment')
                                     ->columnSpanFull()
-                                    ->prefix('₱')
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                     ->tooltip('Recalculate balance from verified payments')
                                     ->suffixAction(
                                         Action::make('Recalculate Balance')
@@ -497,9 +498,9 @@ final class StudentEnrollmentInfolist
                                                     )
                                                         ->success()
                                                         ->body(
-                                                            'Balance: ₱'.
+                                                            'Balance: '.app(SiteSettings::class)->getCurrencySymbol().' '.
                                                                 $tuition->total_balance.
-                                                                ' has been updated. Previous Balance: ₱'.
+                                                                ' has been updated. Previous Balance: '.app(SiteSettings::class)->getCurrencySymbol().' '.
                                                                 $previousBalance
                                                         )
                                                         ->send();
@@ -520,7 +521,7 @@ final class StudentEnrollmentInfolist
                                 TextEntry::make('studentTuition.total_balance')
                                     ->label('Balance')
                                     ->columnSpanFull()
-                                    ->prefix('₱'),
+                                    ->prefix(app(SiteSettings::class)->getCurrencySymbol()),
                             ]),
 
                         Section::make('Transaction Details')
@@ -616,7 +617,7 @@ final class StudentEnrollmentInfolist
 
                                             Notification::make()
                                                 ->title('Transaction Created Successfully')
-                                                ->body(sprintf('Transaction #%s created with total amount of ₱', $transaction->transaction_number).number_format($totalAmount, 2))
+                                                ->body(sprintf('Transaction #%s created with total amount of '.app(SiteSettings::class)->getCurrencySymbol().' ', $transaction->transaction_number).number_format($totalAmount, 2))
                                                 ->success()
                                                 ->send();
 
@@ -698,7 +699,7 @@ final class StudentEnrollmentInfolist
                                             }),
                                         TextEntry::make('total_amount')
                                             ->label('Total Amount')
-                                            ->prefix('₱')
+                                            ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                             ->weight(FontWeight::Bold)
                                             ->color('success')
                                             ->suffixAction(
@@ -717,11 +718,11 @@ final class StudentEnrollmentInfolist
                                                                 ->label('New Downpayment Amount')
                                                                 ->required()
                                                                 ->numeric()
-                                                                ->prefix('₱')
+                                                                ->prefix(app(SiteSettings::class)->getCurrencySymbol())
                                                                 ->step(0.01)
                                                                 ->minValue(0)
                                                                 ->default($currentDownpayment)
-                                                                ->helperText('Current downpayment: ₱'.number_format($currentDownpayment, 2)),
+                                                                ->helperText('Current downpayment: '.app(SiteSettings::class)->getCurrencySymbol().' '.number_format($currentDownpayment, 2)),
                                                             TextInput::make('transaction_description')
                                                                 ->label('Transaction Description')
                                                                 ->default('Downpayment update for enrollment')
@@ -770,7 +771,7 @@ final class StudentEnrollmentInfolist
 
                                                             Notification::make()
                                                                 ->title('Downpayment Updated Successfully')
-                                                                ->body('Downpayment updated from ₱'.number_format($oldDownpayment, 2).' to ₱'.number_format($newDownpayment, 2).'. Balance adjusted by ₱'.number_format($difference, 2))
+                                                                ->body('Downpayment updated from '.app(SiteSettings::class)->getCurrencySymbol().' '.number_format($oldDownpayment, 2).' to '.app(SiteSettings::class)->getCurrencySymbol().' '.number_format($newDownpayment, 2).'. Balance adjusted by ₱'.number_format($difference, 2))
                                                                 ->success()
                                                                 ->send();
 

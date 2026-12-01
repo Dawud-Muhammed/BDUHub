@@ -16,9 +16,7 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
-use Filament\Support\Colors\Color;
 use Filament\Widgets\AccountWidget;
-use Filament\Widgets\FilamentInfoWidget;
 use HoceineEl\UndoToast\UndoToastPlugin;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -27,11 +25,10 @@ use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 use Rupadana\ApiService\ApiServicePlugin;
-use Spatie\LaravelSettings\Settings;
 
 final class PortalPanelProvider extends PanelProvider
 {
-    private readonly Settings $settings;
+    private readonly SiteSettings $settings;
 
     public function __construct($app)
     {
@@ -49,10 +46,11 @@ final class PortalPanelProvider extends PanelProvider
             ->login()
             ->passwordReset()
             ->brandName(fn (): string => $this->settings->getPortalName())
-            ->brandLogo(fn (): ?string => $this->settings->logo ? '/'.$this->settings->logo : null)
+            ->brandLogo(fn (): ?string => $this->settings->logo ? $this->settings->getLogo() : asset('images/bduhub-wordmark.svg'))
             ->brandLogoHeight('3rem')
+            ->favicon(fn (): string => $this->settings->getFavicon())
             ->colors([
-                'primary' => Color::Amber,
+                'primary' => '#164B80',
             ])
             ->discoverResources(in: app_path('Filament/Portal/Resources'), for: 'App\Filament\Portal\Resources')
             ->discoverPages(in: app_path('Filament/Portal/Pages'), for: 'App\Filament\Portal\Pages')
@@ -62,7 +60,6 @@ final class PortalPanelProvider extends PanelProvider
             ->discoverWidgets(in: app_path('Filament/Portal/Widgets'), for: 'App\Filament\Portal\Widgets')
             ->widgets([
                 AccountWidget::class,
-                FilamentInfoWidget::class,
             ])
             ->plugins([
                 ApiServicePlugin::make()

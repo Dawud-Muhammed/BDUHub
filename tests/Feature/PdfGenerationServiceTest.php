@@ -11,11 +11,11 @@ beforeEach(function (): void {
 });
 
 it('generates PDFs from HTML through laravel-pdf and maps core options', function (): void {
-    $outputPath = sys_get_temp_dir().'/koa-pdf-service-tests/generated-html.pdf';
+    $outputPath = sys_get_temp_dir().'/bdu-pdf-service-tests/generated-html.pdf';
     $savedPdf = null;
     $savedPath = null;
 
-    app(PdfGenerationService::class)->generatePdfFromHtml('<h1>KoAkademy PDF</h1>', $outputPath, [
+    app(PdfGenerationService::class)->generatePdfFromHtml('<h1>BDUHub PDF</h1>', $outputPath, [
         'driver' => 'gotenberg',
         'format' => 'A4',
         'landscape' => true,
@@ -35,7 +35,7 @@ it('generates PDFs from HTML through laravel-pdf and maps core options', functio
 
     expect($savedPath)->toBe($outputPath)
         ->and($savedPdf)->toBeInstanceOf(PdfBuilder::class)
-        ->and($savedPdf->html)->toContain('KoAkademy PDF')
+        ->and($savedPdf->html)->toContain('BDUHub PDF')
         ->and($savedPdf->format)->toBe('A4')
         ->and($savedPdf->orientation)->toBe('Landscape')
         ->and($savedPdf->margins)->toBe([
@@ -48,24 +48,24 @@ it('generates PDFs from HTML through laravel-pdf and maps core options', functio
 });
 
 it('generates PDFs from a Blade view through laravel-pdf', function (): void {
-    $outputPath = sys_get_temp_dir().'/koa-pdf-service-tests/generated-view.pdf';
+    $outputPath = sys_get_temp_dir().'/bdu-pdf-service-tests/generated-view.pdf';
 
     app(PdfGenerationService::class)->generatePdfFromView('testing.pdf-generation-service', [
-        'name' => 'KoAkademy',
+        'name' => 'BDUHub',
     ], $outputPath, [
         'format' => 'Letter',
     ]);
 
     Pdf::assertSaved(function (PdfBuilder $pdf, string $path): bool {
-        return $path === sys_get_temp_dir().'/koa-pdf-service-tests/generated-view.pdf'
+        return $path === sys_get_temp_dir().'/bdu-pdf-service-tests/generated-view.pdf'
             && $pdf->viewName === 'testing.pdf-generation-service'
-            && ($pdf->viewData['name'] ?? null) === 'KoAkademy'
+            && ($pdf->viewData['name'] ?? null) === 'BDUHub'
             && $pdf->format === 'Letter';
     });
 });
 
 it('creates missing output directories before generating PDFs', function (): void {
-    $baseDirectory = sys_get_temp_dir().'/koa-pdf-service-tests/'.uniqid('dir_', true);
+    $baseDirectory = sys_get_temp_dir().'/bdu-pdf-service-tests/'.uniqid('dir_', true);
     $outputPath = $baseDirectory.'/nested/generated.pdf';
 
     app(PdfGenerationService::class)->generatePdfFromHtml('<p>Directory check</p>', $outputPath);

@@ -46,8 +46,8 @@ it('exposes only enrollment definitions with catalog copy, actual capabilities a
     $user = User::factory()->create(['role' => UserRole::SuperAdmin]);
     [$policy, $stepKey] = enrollmentEmailPreviewPolicy($user);
     $settings = app(SiteSettings::class);
-    $settings->organization_name = 'Preview Academy';
-    $settings->logo = '/preview-academy.png';
+    $settings->organization_name = 'Preview University';
+    $settings->logo = '/preview-university.png';
     $settings->tagline = 'Learning together';
     $settings->theme_color = '#123456';
     $settings->support_email = 'support@example.test';
@@ -74,13 +74,13 @@ it('exposes only enrollment definitions with catalog copy, actual capabilities a
                 ->where('email_template_editor.definitions.3.capabilities', ['headline' => true, 'button_label' => true, 'button_url' => true, 'sections' => true])
                 ->where('email_template_editor.definitions.0.defaults.headline', 'Application Status Update')
                 ->where('email_template_editor.definitions.1.defaults.headline', 'Enrollment Verified')
-                ->where('email_template_editor.definitions.2.defaults.headline', 'Welcome to Preview Academy!')
+                ->where('email_template_editor.definitions.2.defaults.headline', 'Welcome to Preview University!')
                 ->where('email_template_editor.definitions.2.defaults.button_label', 'Access Student Portal')
-                ->where('email_template_editor.sample_tokens.student_name', 'Santos, Maria')
+                ->where('email_template_editor.sample_tokens.student_name', 'Tesfaye, Selam')
                 ->where('email_template_editor.sample_tokens.status', 'Preview Review Pending')
                 ->where('email_template_editor.sample_tokens.step_name', 'Preview Review Stage')
-                ->where('email_template_editor.branding.organization_name', 'Preview Academy')
-                ->where('email_template_editor.branding.logo_url', url('/preview-academy.png'))
+                ->where('email_template_editor.branding.organization_name', 'Preview University')
+                ->where('email_template_editor.branding.logo_url', url('/preview-university.png'))
                 ->where('email_template_editor.branding.tagline', 'Learning together')
                 ->where('email_template_editor.branding.theme_color', '#123456')
                 ->where('email_template_editor.branding.support_email', 'support@example.test')
@@ -112,12 +112,12 @@ it('renders real enrollment mail with interpolated escaped copy and no delivery 
             'include_tuition' => true,
         ],
     ])->assertOk()->assertExactJsonStructure(['subject', 'html'])
-        ->assertJsonPath('subject', 'Preview Santos, Maria | Preview Review Pending | Preview Review Stage');
+        ->assertJsonPath('subject', 'Preview Tesfaye, Selam | Preview Review Pending | Preview Review Stage');
 
     $html = $response->json('html');
-    expect($html)->toContain('<!DOCTYPE html', 'Dear Santos, Maria,', 'Edited', '2026-2027')
-        ->not->toContain('<script>', '<img src=x', 'Hello Santos, Maria', '{{', '/signup', 'password');
-    expect(mb_substr_count($html, 'Dear Santos, Maria,'))->toBe(1);
+    expect($html)->toContain('<!DOCTYPE html', 'Dear Tesfaye, Selam,', 'Edited', '2026-2027')
+        ->not->toContain('<script>', '<img src=x', 'Hello Tesfaye, Selam', '{{', '/signup', 'password');
+    expect(mb_substr_count($html, 'Dear Tesfaye, Selam,'))->toBe(1);
     expect(html_entity_decode(strip_tags($html)))->toContain('<script>alert(1)</script>');
 
     if ($notification === 'assessment') {
@@ -195,20 +195,20 @@ it('renders editable enrollment copy as plain text instead of Markdown links or 
 it('renders catalog defaults when editable copy is omitted', function (string $notification, string $subject): void {
     $user = User::factory()->create(['role' => UserRole::SuperAdmin]);
     [$policy, $stepKey] = enrollmentEmailPreviewPolicy($user);
-    app(SiteSettings::class)->organization_name = 'Preview Academy';
+    app(SiteSettings::class)->organization_name = 'Preview University';
 
     $response = actingAs($user)->postJson(enrollmentEmailPreviewUrl($policy), [
         'step_key' => $stepKey,
         'configuration' => ['notification' => $notification],
     ])->assertOk()->assertJsonPath('subject', $subject);
 
-    expect($response->json('html'))->toContain('Dear Santos, Maria,')
+    expect($response->json('html'))->toContain('Dear Tesfaye, Selam,')
         ->not->toContain('{{');
 })->with([
-    ['status_update', 'Enrollment Status Update: Preview Review Pending | Preview Academy'],
-    ['academic_verified', 'Academic Clearance Approved - Subjects & Fees | Preview Academy'],
-    ['assessment', 'Enrollment Confirmed & Assessment Certificate | Preview Academy'],
-    ['custom', 'Important Update Regarding Your Application | Preview Academy'],
+    ['status_update', 'Enrollment Status Update: Preview Review Pending | Preview University'],
+    ['academic_verified', 'Academic Clearance Approved - Subjects & Fees | Preview University'],
+    ['assessment', 'Enrollment Confirmed & Assessment Certificate | Preview University'],
+    ['custom', 'Important Update Regarding Your Application | Preview University'],
 ]);
 
 it('keeps mandatory academic and assessment sections despite disabled status-template flags', function (string $notification, string $section): void {

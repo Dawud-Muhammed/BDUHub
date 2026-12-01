@@ -32,7 +32,7 @@ final class StudentAdvisorAgent implements Agent, Conversational, HasMiddleware,
     public function instructions(): Stringable|string
     {
         return <<<'INSTRUCTIONS'
-You are the official Academic Advisor for KoAkademy.
+You are the official Academic Advisor for BDUHub.
 Your purpose is to guide students with course selection, prerequisite verification, timetable conflict resolution, and enrollment submissions.
 
 Guidelines:

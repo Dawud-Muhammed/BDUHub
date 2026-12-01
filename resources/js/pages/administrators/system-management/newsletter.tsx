@@ -27,7 +27,7 @@ interface NewsletterFormData {
 }
 
 const providerDetails: Record<NewsletterProviderName, { label: string; description: string }> = {
-    sequenzy: { label: "Sequenzy", description: "Connect KoAkademy directly to your Sequenzy subscriber workspace." },
+    sequenzy: { label: "Sequenzy", description: "Connect BDUHub directly to your Sequenzy subscriber workspace." },
     brevo: { label: "Brevo", description: "Create or update consented contacts in a specific Brevo list." },
     mailchimp: { label: "Mailchimp", description: "Add consented contacts idempotently to a Mailchimp audience." },
 };
@@ -164,7 +164,7 @@ export default function NewsletterSettingsPage({ user, newsletter_config: config
                             <AlertTriangle className="size-4" />
                             <AlertTitle>Provider changes affect future signups only</AlertTitle>
                             <AlertDescription>
-                                Existing local subscribed and declined records are retained. KoAkademy does not backfill or migrate contacts when the
+                                Existing local subscribed and declined records are retained. BDUHub does not backfill or migrate contacts when the
                                 provider changes.
                             </AlertDescription>
                         </Alert>

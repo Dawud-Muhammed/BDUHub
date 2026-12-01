@@ -5,7 +5,7 @@ description: Native AI capabilities, staff inquiry assistants, and Model Context
 
 # AI Assistant & MCP Server
 
-Koakademy integrates modern artificial intelligence natively through two distinct channels: an in-app **Staff AI Assistant** and an official **Model Context Protocol (MCP) Server** that connects the school database directly to external AI coding and workflow agents.
+BDUHub integrates modern artificial intelligence natively through two distinct channels: an in-app **Staff AI Assistant** and an official **Model Context Protocol (MCP) Server** that connects the school database directly to external AI coding and workflow agents.
 
 ---
 
@@ -15,7 +15,7 @@ Located within the Administrative Workspace (`AiAssistant.php` and `Administrato
 
 ```
 ┌────────────────────────────────────────────────────────┐
-│  Koakademy Staff AI Assistant                          │
+│  BDUHub Staff AI Assistant                          │
 ├────────────────────────────────────────────────────────┤
 │  User: How many students are officially enrolled in    │
 │        BSIT 3rd Year for the current semester?         │
@@ -42,11 +42,11 @@ Located within the Administrative Workspace (`AiAssistant.php` and `Administrato
 
 ## 2. Model Context Protocol (MCP) Integration
 
-Koakademy implements the open **Model Context Protocol (MCP)** specification (`McpServer.php` and `routes/ai.php`). This allows authorized AI agents (such as Claude Desktop, Delta, Cursor, and enterprise LLM orchestrators) to interact with school operations through safe, typed tools.
+BDUHub implements the open **Model Context Protocol (MCP)** specification (`McpServer.php` and `routes/ai.php`). This allows authorized AI agents (such as Claude Desktop, Delta, Cursor, and enterprise LLM orchestrators) to interact with school operations through safe, typed tools.
 
 ```
 ┌──────────────────┐          MCP Protocol          ┌──────────────────┐
-│  AI Client /     │ ─────────────────────────────▶ │ Koakademy        │
+│  AI Client /     │ ─────────────────────────────▶ │ BDUHub        │
 │  LLM Agent       │ ◀───────────────────────────── │ MCP Server       │
 │  (Claude, Cursor)│          JSON-RPC 2.0          │ (/api/ai/mcp)    │
 └──────────────────┘                                └────────┬─────────┘

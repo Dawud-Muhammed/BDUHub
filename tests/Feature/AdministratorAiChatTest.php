@@ -186,7 +186,7 @@ it('retrieves conversation messages and formats tool calls and approvals', funct
         'usage' => '[]',
         'meta' => json_encode([
             'citations' => [
-                ['title' => 'Registrar Policy', 'url' => 'https://koakademy.test/handbook'],
+                ['title' => 'Registrar Policy', 'url' => 'https://bduhub.test/handbook'],
             ],
         ]),
     ]);
@@ -202,7 +202,7 @@ it('retrieves conversation messages and formats tool calls and approvals', funct
         ->and($response['messages'][1]['role'])->toBe('assistant')
         ->and($response['messages'][1]['toolCalls'][0]['toolName'])->toBe('QueryCampusAnalyticsTool')
         ->and($response['messages'][1]['toolCalls'][0]['state'])->toBe('output-available')
-        ->and($response['messages'][1]['sources'][0]['url'])->toBe('https://koakademy.test/handbook');
+        ->and($response['messages'][1]['sources'][0]['url'])->toBe('https://bduhub.test/handbook');
 });
 
 it('renames an administrator conversation title', function (): void {
@@ -1047,7 +1047,7 @@ it('extracts multi-sheet spreadsheets cleanly with titles and tables for dynamic
     // Sheet 1: Students roster
     $sheet1 = $book->getActiveSheet();
     $sheet1->setTitle('Students Roster');
-    $sheet1->setCellValue('A1', 'KOAKADEMY OFFICIAL ENROLLED STUDENTS');
+    $sheet1->setCellValue('A1', 'BDUHUB OFFICIAL ENROLLED STUDENTS');
     $sheet1->setCellValue('A2', 'First Name');
     $sheet1->setCellValue('B2', 'Last Name');
     $sheet1->setCellValue('C2', 'Email');
@@ -1369,7 +1369,7 @@ it('automatically creates official enrollment for applicant using current academ
     $tool = new App\Mcp\Tools\EnrollStudentSubjectTool;
 
     // Call tool acting as admin
-    $response = App\Mcp\Servers\KoAkademyServer::actingAs($admin)
+    $response = App\Mcp\Servers\BDUHubServer::actingAs($admin)
         ->tool(App\Mcp\Tools\EnrollStudentSubjectTool::class, [
             'student_id' => (string) $student->student_id,
             'subject_code' => 'TEST101',

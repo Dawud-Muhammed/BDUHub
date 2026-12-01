@@ -34,7 +34,8 @@ return [
         'X-Requested-With',
         'X-CSRF-TOKEN',
         'X-XSRF-TOKEN',
-        'X-KoAkademy-School',
+        'X-BDUHub-School',
+        'X-KoAkademy-School', // Previously issued API client configurations.
     ],
 
     'exposed_headers' => [

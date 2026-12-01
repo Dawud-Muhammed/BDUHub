@@ -51,6 +51,39 @@ final readonly class SchoolBrandingService
         return asset('logo.png');
     }
 
+    public function printableLogo(?string $logo = null): string
+    {
+        $logo = $logo ?: $this->siteSettings->getLogo();
+        if ($logo === asset('logo.png')) {
+            $logo = '/logo.png';
+        }
+
+        if (! str_starts_with($logo, '/')) {
+            return $logo;
+        }
+
+        $publicRoot = realpath(public_path());
+        $path = realpath(public_path(mb_ltrim($logo, '/')));
+
+        if (
+            $publicRoot === false
+            || $path === false
+            || ! str_starts_with($path, $publicRoot.DIRECTORY_SEPARATOR)
+            || ! is_file($path)
+        ) {
+            return $logo;
+        }
+
+        $mimeType = mime_content_type($path);
+        $contents = file_get_contents($path);
+
+        if (! is_string($mimeType) || ! str_starts_with($mimeType, 'image/') || $contents === false) {
+            return $logo;
+        }
+
+        return 'data:'.$mimeType.';base64,'.base64_encode($contents);
+    }
+
     private function embedLogo(?string $storedPath, string $resolvedUrl): string
     {
         if (is_string($storedPath) && mb_trim($storedPath) !== '' && ! filter_var($storedPath, FILTER_VALIDATE_URL) && ! str_starts_with($storedPath, '/')) {
@@ -64,6 +97,6 @@ final readonly class SchoolBrandingService
             }
         }
 
-        return $resolvedUrl;
+        return $this->printableLogo($resolvedUrl);
     }
 }

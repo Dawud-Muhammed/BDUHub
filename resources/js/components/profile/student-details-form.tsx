@@ -52,6 +52,7 @@ const civilStatuses = [
 ] as const;
 
 const nationalities = [
+    "Ethiopian",
     "Filipino",
     "American",
     "Australian",
@@ -69,6 +70,7 @@ const nationalities = [
 ];
 
 const religions = [
+    "Ethiopian Orthodox",
     "Roman Catholic",
     "Islam",
     "Iglesia ni Cristo",
@@ -248,7 +250,7 @@ export function StudentDetailsForm({ studentForm, onSubmit, defaultCountryCode }
                                     value={student.address}
                                     onChange={(event) => studentForm.setData("address", event.target.value)}
                                     aria-invalid={Boolean(studentForm.errors.address)}
-                                    placeholder="House number, street, barangay, city, and province"
+                                    placeholder="House number, street, city, and region"
                                 />
                             </InputGroup>
                             <FieldError message={studentForm.errors.address} />
@@ -275,7 +277,7 @@ export function StudentDetailsForm({ studentForm, onSubmit, defaultCountryCode }
                                 id="student_citizenship"
                                 value={student.personal_info.citizenship}
                                 onChange={(event) => updatePersonalInfo("citizenship", event.target.value)}
-                                placeholder="e.g. Filipino"
+                                placeholder="e.g. Ethiopian"
                                 aria-invalid={Boolean(studentForm.errors["personal_info.citizenship"])}
                             />
                             <FieldError message={studentForm.errors["personal_info.citizenship"]} />

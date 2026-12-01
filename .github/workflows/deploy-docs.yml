@@ -2,7 +2,7 @@ name: Deploy Docs to GitHub Pages
 
 on:
     push:
-        branches: [master]
+        branches: [main]
         paths:
             - 'docs/**'
             - '.github/workflows/deploy-docs.yml'
@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
     build:
-        if: github.ref == 'refs/heads/master'
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-24.04
         timeout-minutes: 15
         permissions:

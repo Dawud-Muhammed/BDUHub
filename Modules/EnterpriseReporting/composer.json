@@ -1,6 +1,6 @@
 {
-    "name": "koakademy/enterprise-reporting",
-    "description": "Consolidated reporting extension for KoAkademy.",
+    "name": "bduhub/enterprise-reporting",
+    "description": "Consolidated reporting extension for BDUHub.",
     "type": "library",
     "license": "AGPL-3.0-or-later",
     "autoload": { "psr-4": { "Modules\\EnterpriseReporting\\": "app/" } }

@@ -218,7 +218,7 @@ const dangerousSubstrings = [
 test("generatePrintDocumentHtml for 'both' option escapes all student, class, and schedule fields", () => {
     const html = generatePrintDocumentHtml({
         student: maliciousStudent,
-        orgName: "KoAkademy <script>alert('org')</script>",
+        orgName: "BDUHub <script>alert('org')</script>",
         printOption: "both",
     });
 
@@ -236,7 +236,7 @@ test("generatePrintDocumentHtml for 'both' option escapes all student, class, an
 test("generatePrintDocumentHtml for 'transcript' option escapes all internal and external records", () => {
     const html = generatePrintDocumentHtml({
         student: maliciousStudent,
-        orgName: "KoAkademy",
+        orgName: "BDUHub",
         printOption: "transcript",
     });
 
@@ -252,7 +252,7 @@ test("generatePrintDocumentHtml for 'transcript' option escapes all internal and
 test("generatePrintDocumentHtml for 'checklist_full' option escapes all checklist items and remarks", () => {
     const html = generatePrintDocumentHtml({
         student: maliciousStudent,
-        orgName: "KoAkademy",
+        orgName: "BDUHub",
         printOption: "checklist_full",
     });
 
@@ -267,7 +267,7 @@ test("generatePrintDocumentHtml for 'checklist_full' option escapes all checklis
 test("generatePrintDocumentHtml for 'checklist_completed' option escapes all passed subjects", () => {
     const html = generatePrintDocumentHtml({
         student: maliciousStudent,
-        orgName: "KoAkademy",
+        orgName: "BDUHub",
         printOption: "checklist_completed",
     });
 

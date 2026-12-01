@@ -1,5 +1,5 @@
 {
-    "name": "KoAkademy Development",
+    "name": "BDUHub Development",
     "dockerComposeFile": ["../compose.yaml"],
     "service": "laravel.test",
     "runServices": ["laravel.test", "pgsql", "redis", "mailpit", "meilisearch", "gotenberg"],
@@ -8,7 +8,7 @@
     "forwardPorts": [8000, 5173, 8025, 5432, 6379],
     "portsAttributes": {
         "8000": {
-            "label": "KoAkademy App",
+            "label": "BDUHub App",
             "onAutoForward": "notify"
         },
         "5173": {

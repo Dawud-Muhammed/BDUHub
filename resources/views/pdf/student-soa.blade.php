@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Statement of Account</title>
     @if (! empty($school['favicon']))
-        <link rel="icon" href="{{ $school['favicon'] }}" type="image/png">
+        <link rel="icon" href="{{ $school['favicon'] }}">
     @endif
     <style>
         @page {
@@ -260,7 +260,7 @@
 </head>
 <body>
 @php
-    $currencySymbol = is_string($currency_symbol ?? null) && $currency_symbol !== '' ? $currency_symbol : '₱';
+    $currencySymbol = is_string($currency_symbol ?? null) && $currency_symbol !== '' ? $currency_symbol : 'ETB';
 
     $formatMoney = static function (int|float|string|null $value) use ($currencySymbol): string {
         return $currencySymbol.number_format((float) $value, 2);
@@ -292,12 +292,10 @@
         <table class="school-row">
             <tr>
                 <td class="logo-wrap">
-                    @if (! empty($school['logo_embedded'] ?? $school['logo'] ?? null))
-                        <img src="{{ $school['logo_embedded'] ?? $school['logo'] }}" alt="School logo" class="school-logo">
-                    @endif
+                    <x-pdf-logo :src="$school['logo_embedded'] ?? $school['logo'] ?? null" class="school-logo" />
                 </td>
                 <td class="school-meta">
-                    <h1 class="school-name">{{ $school['name'] ?? 'KoAkademy' }}</h1>
+                    <h1 class="school-name">{{ $school['name'] ?? 'Bahir Dar University' }}</h1>
                     @if (! empty($school['tagline']))
                         <p class="school-tagline">{{ $school['tagline'] }}</p>
                     @endif

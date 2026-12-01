@@ -17,7 +17,7 @@ export interface UseUnsavedDraftResult<T> {
     resetToInitial: () => void;
 }
 
-const DRAFT_PREFIX = "koakademy:draft:";
+const DRAFT_PREFIX = "bduhub:draft:";
 
 function readStoredDraft<T>(storageKey: string): { found: true; value: T } | { found: false } {
     if (typeof window === "undefined") {

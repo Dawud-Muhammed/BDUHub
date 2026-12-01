@@ -46,7 +46,7 @@ interface VerifyPageProps {
 
 export default function VerifyPage({ valid, data, error, issued_at, is_stale }: VerifyPageProps) {
     const { props } = usePage<{ branding?: Branding }>();
-    const orgShortName = props.branding?.organizationShortName || "UNI";
+    const orgShortName = props.branding?.organizationShortName || "BDU";
     const isStudent = data?.type === "student";
     const TypeIcon = isStudent ? GraduationCap : Briefcase;
 

@@ -5103,7 +5103,7 @@ final class AdministratorEnrollmentManagementController extends Controller
         }
 
         if (! is_string($logoValue) || mb_trim($logoValue) === '') {
-            return '';
+            return $siteSettings->getLogo();
         }
 
         if (filter_var($logoValue, FILTER_VALIDATE_URL)) {
@@ -5144,7 +5144,7 @@ final class AdministratorEnrollmentManagementController extends Controller
         $reportType = (string) ($report['type'] ?? '');
 
         $pdf->SetFont('Arial', 'B', 13);
-        $pdf->Cell(0, 7, $this->pdfText((string) ($school['name'] ?? 'KoAkademy')), 0, 1, 'C');
+        $pdf->Cell(0, 7, $this->pdfText((string) ($school['name'] ?? 'Bahir Dar University')), 0, 1, 'C');
         $pdf->SetFont('Arial', '', 9);
         $pdf->Cell(0, 5, $this->pdfText((string) ($school['address'] ?? '')), 0, 1, 'C');
         $pdf->Cell(0, 5, $this->pdfText('Tel: '.($school['contact'] ?? '').' | Email: '.($school['email'] ?? '')), 0, 1, 'C');

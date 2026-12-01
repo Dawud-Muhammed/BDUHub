@@ -159,14 +159,14 @@ const DEFAULT_SCHOOL_LEVELS: SchoolLevelOption[] = [
     },
     {
         value: "technical_vocational",
-        label: "Vocational & Trade Academy",
+        label: "Technical and Vocational Education",
         description: "Technical, vocational education and workforce certifications (TVET).",
     },
 ];
 
 const THEME_ACCENTS = [
     { name: "Slate", value: "#0f172a" },
-    { name: "Navy", value: "#1e3a5f" },
+    { name: "BDUHub Blue", value: "#164B80" },
     { name: "Emerald", value: "#065f46" },
     { name: "Violet", value: "#581c87" },
     { name: "Amber", value: "#7c2d12" },
@@ -175,7 +175,7 @@ const THEME_ACCENTS = [
     { name: "Zinc", value: "#27272a" },
 ];
 
-const QUICK_CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "SGD", "JPY", "INR"];
+const QUICK_CURRENCIES = ["ETB", "USD", "EUR", "GBP", "CAD", "AUD", "SGD", "JPY", "INR"];
 
 const GLOBAL_CALENDAR_PRESETS = [
     {
@@ -208,7 +208,7 @@ export default function Setup() {
         catalog?: CurriculumCatalog;
     };
 
-    const appName = meta?.appName || "KoAkademy";
+    const appName = meta?.appName || "BDUHub";
     const logoUrl = branding?.logo || null;
     const catalogData: CurriculumCatalog | undefined = catalog;
     const schoolLevelOptions: SchoolLevelOption[] = catalogData?.school_levels ?? DEFAULT_SCHOOL_LEVELS;
@@ -229,9 +229,9 @@ export default function Setup() {
         admin_password: "",
         admin_password_confirmation: "",
         // Milestone 2: Institution
-        school_name: "",
-        school_code: "",
-        country_code: "US", // Clean OSS default
+        school_name: "Bahir Dar University",
+        school_code: "BDU",
+        country_code: "ET",
         school_level: "higher_education",
         student_preset: "neutral",
         school_description: "",
@@ -249,11 +249,11 @@ export default function Setup() {
         school_ending_date: "2027-05-30",
         semester: "1",
         curriculum_year: "2026-2027",
-        currency: "USD",
+        currency: "ETB",
         // Milestone 5: Customization & Modules
-        site_name: "",
+        site_name: "BDUHub",
         site_description: "",
-        theme_color: "#0f172a",
+        theme_color: "#164B80",
         support_email: "",
         support_phone: "",
         logo: null as File | null,
@@ -345,7 +345,7 @@ export default function Setup() {
             curriculum_framework: "",
             programs: [],
             seed_strand_subjects: false,
-            currency: newCode === "PH" ? "PHP" : prev.currency === "PHP" ? "USD" : prev.currency || "USD",
+            currency: newCode === "ET" ? "ETB" : newCode === "PH" ? "PHP" : ["ETB", "PHP"].includes(prev.currency) ? "USD" : prev.currency || "USD",
         }));
         setProgramSearch("");
     };
@@ -406,22 +406,22 @@ export default function Setup() {
     const handleFillDemoData = () => {
         setData((prev) => ({
             ...prev,
-            admin_name: "Alex Morgan",
-            admin_email: "admin@institution.edu",
+            admin_name: "Hana Alemu",
+            admin_email: "admin@bduhub.test",
             admin_password: "AdminPassword123!",
             admin_password_confirmation: "AdminPassword123!",
-            school_name: "Pacific Institute of Science & Technology",
-            school_code: "PIST",
-            country_code: prev.country_code || "US",
+            school_name: "Bahir Dar University",
+            school_code: "BDU",
+            country_code: prev.country_code || "ET",
             school_level: "higher_education",
             school_starting_date: "2026-08-15",
             school_ending_date: "2027-05-30",
             semester: "1",
             curriculum_year: "2026-2027",
-            currency: prev.country_code === "PH" ? "PHP" : "USD",
-            site_name: "Pacific Institute of Science & Technology",
-            site_description: "Academic Information System & Student Portal",
-            theme_color: "#0f172a",
+            currency: prev.country_code === "ET" ? "ETB" : prev.country_code === "PH" ? "PHP" : "USD",
+            site_name: "BDUHub",
+            site_description: "University services for students, faculty, and staff",
+            theme_color: "#164B80",
         }));
         toast.success("Demo credentials & institutional profile prefilled.");
     };
@@ -509,7 +509,7 @@ export default function Setup() {
 
     return (
         <div className="bg-background text-foreground selection:bg-primary/20 min-h-screen font-sans antialiased">
-            <Head title={`Setup — ${appName}`} />
+            <Head title="Setup" />
 
             {/* Minimalist Spectrum-style Top Bar */}
             <header className="border-border/40 border-b">
@@ -621,7 +621,7 @@ export default function Setup() {
                                             setData("admin_name", e.target.value);
                                             clearErrors("admin_name");
                                         }}
-                                        placeholder="Alex Morgan"
+                                        placeholder="Hana Alemu"
                                         className="h-10 pl-9 text-sm"
                                     />
                                 </div>
@@ -642,7 +642,7 @@ export default function Setup() {
                                             setData("admin_email", e.target.value);
                                             clearErrors("admin_email");
                                         }}
-                                        placeholder="admin@institution.edu"
+                                        placeholder="admin@bduhub.test"
                                         className="h-10 pl-9 text-sm"
                                     />
                                 </div>
@@ -788,7 +788,7 @@ export default function Setup() {
                                             setData("school_name", e.target.value);
                                             clearErrors("school_name");
                                         }}
-                                        placeholder="Pacific Institute of Science & Technology"
+                                        placeholder="Bahir Dar University"
                                         className="h-10 text-sm"
                                     />
                                     {errors.school_name && <p className="text-destructive text-xs">{errors.school_name}</p>}
@@ -805,7 +805,7 @@ export default function Setup() {
                                             setData("school_code", e.target.value.toUpperCase().slice(0, 20));
                                             clearErrors("school_code");
                                         }}
-                                        placeholder="PIST"
+                                        placeholder="BDU"
                                         className="h-10 font-mono text-sm uppercase"
                                     />
                                     {errors.school_code && <p className="text-destructive text-xs">{errors.school_code}</p>}
@@ -886,7 +886,7 @@ export default function Setup() {
                                                 type="email"
                                                 value={data.school_email}
                                                 onChange={(e) => setData("school_email", e.target.value)}
-                                                placeholder="contact@institution.edu"
+                                                placeholder="contact@bduhub.test"
                                                 className="h-9 text-xs"
                                             />
                                         </div>
@@ -898,7 +898,7 @@ export default function Setup() {
                                                 id="school_phone"
                                                 value={data.school_phone}
                                                 onChange={(e) => setData("school_phone", e.target.value)}
-                                                placeholder="+1 555 123 4567"
+                                                placeholder="+251 9XX XXX XXX"
                                                 className="h-9 text-xs"
                                             />
                                         </div>
@@ -910,7 +910,7 @@ export default function Setup() {
                                                 id="school_location"
                                                 value={data.school_location}
                                                 onChange={(e) => setData("school_location", e.target.value)}
-                                                placeholder="Main Campus Grounds, City"
+                                                placeholder="Bahir Dar, Amhara, Ethiopia"
                                                 className="h-9 text-xs"
                                             />
                                         </div>
@@ -922,7 +922,7 @@ export default function Setup() {
                                                 id="dean_name"
                                                 value={data.dean_name}
                                                 onChange={(e) => setData("dean_name", e.target.value)}
-                                                placeholder="Dr. Morgan Blake"
+                                                placeholder="Dr. Selam Bekele"
                                                 className="h-9 text-xs"
                                             />
                                         </div>
@@ -935,7 +935,7 @@ export default function Setup() {
                                                 type="email"
                                                 value={data.dean_email}
                                                 onChange={(e) => setData("dean_email", e.target.value)}
-                                                placeholder="dean@institution.edu"
+                                                placeholder="dean@bduhub.test"
                                                 className="h-9 text-xs"
                                             />
                                         </div>

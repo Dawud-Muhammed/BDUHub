@@ -1,3 +1,4 @@
+import { campusCurrency } from "@/lib/currency";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -80,9 +81,9 @@ type PipelineDisplay = {
     statusClasses: Record<string, string>;
 };
 
-function formatMoney(value: number | null | undefined, currency: string = "PHP"): string {
+function formatMoney(value: number | null | undefined, currency: string = campusCurrency()): string {
     if (value === null || value === undefined) return "—";
-    return new Intl.NumberFormat(currency === "USD" ? "en-US" : "en-PH", { style: "currency", currency: currency }).format(value);
+    return new Intl.NumberFormat("en", { style: "currency", currency: currency }).format(value);
 }
 
 const getInitials = (name: string | null) => {
@@ -109,7 +110,7 @@ function formatDate(value: string | null): string {
     }).format(date);
 }
 
-export const createColumns = (actions?: EnrollmentActions, currency: string = "PHP", pipeline?: PipelineDisplay): ColumnDef<EnrollmentRow>[] => [
+export const createColumns = (actions?: EnrollmentActions, currency: string = campusCurrency(), pipeline?: PipelineDisplay): ColumnDef<EnrollmentRow>[] => [
     {
         id: "select",
         header: ({ table }) => (

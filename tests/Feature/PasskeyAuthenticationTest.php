@@ -52,17 +52,17 @@ test('passkey options endpoint does not reveal whether an account exists', funct
 });
 
 test('passkey options endpoint uses configured app url for production origin', function () {
-    config(['app.url' => 'https://portal.koakademy.edu.ph']);
+    config(['app.url' => 'https://portal.bduhub.test']);
 
     $response = $this->withServerVariables([
-        'HTTP_HOST' => 'portal.koakademy.edu.ph',
+        'HTTP_HOST' => 'portal.bduhub.test',
         'HTTPS' => 'off',
     ])->postJson('/passkeys/options', []);
 
     $response->assertOk()
-        ->assertJsonPath('options.rpId', 'portal.koakademy.edu.ph');
+        ->assertJsonPath('options.rpId', 'portal.bduhub.test');
 
-    expect(config('passkeys.allowed_origins'))->toContain('https://portal.koakademy.edu.ph');
+    expect(config('passkeys.allowed_origins'))->toContain('https://portal.bduhub.test');
 });
 
 test('passkey options endpoint returns options for valid user with passkey', function () {

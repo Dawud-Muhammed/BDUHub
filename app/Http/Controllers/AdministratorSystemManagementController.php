@@ -1154,7 +1154,7 @@ final class AdministratorSystemManagementController extends Controller
             'tagline' => 'nullable|string|max:255',
             'copyright_text' => 'nullable|string|max:255',
             'theme_color' => 'nullable|string|max:50',
-            'currency' => 'nullable|string|in:PHP,USD',
+            'currency' => 'nullable|string|in:ETB,PHP,USD',
             'auth_layout' => 'nullable|string|in:card,split,minimal',
             'default_country_code' => 'nullable|string|max:10',
             'logo' => 'nullable|file|mimes:jpeg,png,gif,webp,svg|max:5120',
@@ -1732,7 +1732,7 @@ final class AdministratorSystemManagementController extends Controller
                 ? app(RegistrarReportingSettingsService::class)->get()
                 : ($settings->more_configs['registrar_reporting'] ?? ['maximum_year_level' => 4]),
             'public_api_url' => url('/api/v1/public/settings'),
-            'mcp_server_url' => url('/mcp/koakademy'),
+            'mcp_server_url' => url('/mcp/bduhub'),
             'public_api_fields' => GeneralSettingsService::publicApiFieldDefinitions(),
             'available_roles' => Role::query()->orderBy('name')->pluck('name')->values(),
             // Branding settings from Spatie Settings

@@ -101,11 +101,11 @@ test("scripts/swarm-stack-direct.yml does not default TRUSTED_PROXIES to wildcar
 });
 
 for (const unit of [
-    "deploy/systemd/koakademy-web.service",
-    "deploy/systemd/koakademy-worker.service",
-    "deploy/systemd/koakademy-ssr.service",
-    "deploy/systemd/koakademy-scheduler.service",
-    "deploy/systemd/koakademy-scheduler.timer",
+    "deploy/systemd/bduhub-web.service",
+    "deploy/systemd/bduhub-worker.service",
+    "deploy/systemd/bduhub-ssr.service",
+    "deploy/systemd/bduhub-scheduler.service",
+    "deploy/systemd/bduhub-scheduler.timer",
 ]) {
     test(`${unit} exists for bare-metal systemd deployments`, () => {
         assert.ok(existsSync(new URL(unit, root)), `${unit} must exist`);
@@ -134,7 +134,7 @@ for (const guide of platformGuides) {
             `${guide} must not mount PostgreSQL 18 at /var/lib/postgresql/data`,
         );
         assert.ok(
-            !/ghcr\.io\/yukazakiri\/koakademy:(?:latest|v\d+\.\d+\.\d+)(?!-franken)\b/.test(content),
+            !/ghcr\.io\/dawud-muhammed\/bduhub:(?:latest|v\d+\.\d+\.\d+)(?!-franken)\b/.test(content),
             `${guide} must use -franken image tags for FrankenPHP deployments`,
         );
 

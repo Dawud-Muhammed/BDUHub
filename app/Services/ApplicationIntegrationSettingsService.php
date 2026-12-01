@@ -77,7 +77,7 @@ final class ApplicationIntegrationSettingsService
         $defaultGoogleRedirect = Arr::get($stored, 'google_calendar.redirect_uri')
             ?: (Arr::get($social, 'google_redirect_uri') ?: (string) config('services.google.redirect', url('/integrations/google/callback')));
 
-        $appName = (string) config('app.name', 'KoAkademy');
+        $appName = (string) config('app.name', 'BDUHub');
 
         $config = [
             'google_calendar' => [
@@ -244,7 +244,7 @@ final class ApplicationIntegrationSettingsService
     {
         $prefix = (string) Arr::get($this->get(), 'calendar_feed.title_prefix');
 
-        return filled($prefix) ? $prefix : (string) config('app.name', 'KoAkademy');
+        return filled($prefix) ? $prefix : (string) config('app.name', 'BDUHub');
     }
 
     public function getCalendarFeedRruleWeeks(): int

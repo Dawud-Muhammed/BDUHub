@@ -8,13 +8,12 @@ use App\Enums\CivilStatus;
 use App\Enums\ClearanceStatus;
 use App\Enums\Gender;
 use App\Enums\Nationality;
-use App\Enums\Religion;
-use App\Enums\StudentData;
 use App\Enums\StudentStatus;
 use App\Models\Course;
 use App\Models\School;
 use App\Models\Student;
 use App\Models\User;
+use Database\Factories\StudentData;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -61,13 +60,14 @@ final class StudentSeeder extends Seeder
         $studentCount = 50;
         $baseYear = (int) date('Y');
 
-        // 1. Seed the fixed demo student record so john.student@student.koakademy.edu has a full academic profile
-        $demoUser = User::query()->where('email', 'john.student@student.koakademy.edu')->first();
+        // 1. Seed the fixed demo student record so dawit.tesfaye@student.bduhub.test has a full academic profile
+        $demoUser = User::query()->where('email', 'dawit.tesfaye@student.bduhub.test')->first();
         $bsitId = $courses['BSIT'] ?? $courseIds[0];
+        $demoOrigin = StudentData::randomOrigin();
         $demoBirthDate = StudentData::randomBirthDate(20, 21);
 
         Student::withoutSchoolScope()->updateOrCreate(
-            ['email' => 'john.student@student.koakademy.edu'],
+            ['email' => 'dawit.tesfaye@student.bduhub.test'],
             [
                 'institution_id' => $schoolId,
                 'school_id' => $schoolId,
@@ -75,16 +75,16 @@ final class StudentSeeder extends Seeder
                 'student_id' => $baseYear * 10000 + 1,
                 'lrn' => StudentData::randomLrn(),
                 'student_type' => 'college',
-                'first_name' => 'John',
-                'middle_name' => 'Santos',
-                'last_name' => 'Student',
+                'first_name' => 'Dawit',
+                'middle_name' => 'Amanuel',
+                'last_name' => 'Tesfaye',
                 'suffix' => null,
                 'phone' => StudentData::randomPhoneNumber(),
                 'birth_date' => $demoBirthDate,
                 'gender' => Gender::Male->value,
                 'civil_status' => CivilStatus::forStudents()->value,
-                'nationality' => Nationality::forPhilippines()->value,
-                'religion' => Religion::commonPhilippines()->value,
+                'nationality' => Nationality::Ethiopian->value,
+                'religion' => null,
                 'address' => StudentData::randomAddress(),
                 'emergency_contact' => StudentData::emergencyContact(),
                 'status' => StudentStatus::Enrolled->value,
@@ -93,9 +93,9 @@ final class StudentSeeder extends Seeder
                 'academic_year' => 3,
                 'clearance_status' => ClearanceStatus::CLEARED->value,
                 'contacts' => json_encode(StudentData::randomContacts()),
-                'region_of_origin' => fake()->randomElement(StudentData::sampleRegions()),
-                'province_of_origin' => fake()->randomElement(StudentData::sampleProvinces()),
-                'city_of_origin' => fake()->randomElement(StudentData::sampleCities()),
+                'region_of_origin' => $demoOrigin['region'],
+                'province_of_origin' => null,
+                'city_of_origin' => $demoOrigin['city'],
                 'is_indigenous_person' => false,
                 'indigenous_group' => null,
             ],
@@ -103,6 +103,7 @@ final class StudentSeeder extends Seeder
 
         // 2. Seed 50 college students evenly distributed across all 12 courses and all 4 year levels
         for ($i = 1; $i <= $studentCount; $i++) {
+            $origin = StudentData::randomOrigin();
             $gender = Gender::random();
             $academicYear = (($i - 1) % 4) + 1;
             $studentStatus = $studentStatuses[($i - 1) % count($studentStatuses)];
@@ -112,16 +113,15 @@ final class StudentSeeder extends Seeder
             $studentId = $baseYear * 10000 + ($i + 1);
 
             $firstName = $gender === Gender::Male
-                ? fake()->randomElement(StudentData::filipinoFirstNamesMale())
-                : fake()->randomElement(StudentData::filipinoFirstNamesFemale());
+                ? fake()->randomElement(StudentData::MALE_NAMES)
+                : fake()->randomElement(StudentData::FEMALE_NAMES);
 
-            $middleName = fake()->randomElement(StudentData::filipinoMiddleNames());
-            $lastName = fake()->randomElement(StudentData::filipinoLastNames());
-            $suffix = fake()->randomElement(StudentData::filipinoSuffixes());
+            $middleName = fake()->randomElement(StudentData::MALE_NAMES);
+            $lastName = fake()->randomElement(StudentData::MALE_NAMES);
 
             $slugFirst = preg_replace('/[^a-z0-9]+/', '', mb_strtolower((string) $firstName)) ?: 'student';
             $slugLast = preg_replace('/[^a-z0-9]+/', '', mb_strtolower((string) $lastName)) ?: 'user';
-            $email = sprintf('%s.%s.%d@student.koakademy.edu', $slugFirst, $slugLast, $i);
+            $email = sprintf('%s.%s.%d@student.bduhub.test', $slugFirst, $slugLast, $i);
 
             Student::withoutSchoolScope()->updateOrCreate(
                 ['email' => $email],
@@ -134,13 +134,13 @@ final class StudentSeeder extends Seeder
                     'first_name' => $firstName,
                     'middle_name' => $middleName,
                     'last_name' => $lastName,
-                    'suffix' => $suffix,
+                    'suffix' => null,
                     'phone' => StudentData::randomPhoneNumber(),
                     'birth_date' => $birthDate,
                     'gender' => $gender->value,
                     'civil_status' => CivilStatus::forStudents()->value,
-                    'nationality' => Nationality::forPhilippines()->value,
-                    'religion' => Religion::commonPhilippines()->value,
+                    'nationality' => Nationality::Ethiopian->value,
+                    'religion' => null,
                     'address' => StudentData::randomAddress(),
                     'emergency_contact' => StudentData::emergencyContact(),
                     'status' => $studentStatus->value,
@@ -149,13 +149,11 @@ final class StudentSeeder extends Seeder
                     'academic_year' => $academicYear,
                     'clearance_status' => fake()->randomElement($clearanceStatuses)->value,
                     'contacts' => json_encode(StudentData::randomContacts()),
-                    'region_of_origin' => fake()->randomElement(StudentData::sampleRegions()),
-                    'province_of_origin' => fake()->randomElement(StudentData::sampleProvinces()),
-                    'city_of_origin' => fake()->randomElement(StudentData::sampleCities()),
-                    'is_indigenous_person' => fake()->boolean(10),
-                    'indigenous_group' => fake()->boolean(10) ? fake()->randomElement([
-                        'Igorot', 'Mangyan', 'Tao', 'Badjao', 'Moro', 'Lumad', 'IP', null, null, null,
-                    ]) : null,
+                    'region_of_origin' => $origin['region'],
+                    'province_of_origin' => null,
+                    'city_of_origin' => $origin['city'],
+                    'is_indigenous_person' => false,
+                    'indigenous_group' => null,
                 ],
             );
         }

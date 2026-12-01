@@ -1,5 +1,5 @@
 name: Feature request
-description: Suggest an idea for KoAcademy
+description: Suggest an idea for BDUHub
 labels: [enhancement]
 body:
   - type: markdown
@@ -14,7 +14,7 @@ body:
     id: area
     attributes:
       label: Area / Module
-      description: Which area of KoAcademy would this feature apply to?
+      description: Which area of BDUHub would this feature apply to?
       options:
         - General
         - Admin Panel

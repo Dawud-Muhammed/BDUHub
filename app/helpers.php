@@ -9,7 +9,7 @@ if (! function_exists('format_timestamp')) {
      * Format a timestamp for frontend consumption with correct timezone handling.
      *
      * This function corrects the timezone labeling issue where the database stores
-     * Manila time with a UTC offset label. It shifts the timezone to ensure the
+     * local time with a UTC offset label. It shifts the timezone to ensure the
      * frontend displays the correct relative time.
      *
      * @param  mixed  $timestamp
@@ -46,5 +46,18 @@ if (! function_exists('format_timestamp_now')) {
     function format_timestamp_now(): string
     {
         return now()->toIso8601String();
+    }
+}
+
+if (! function_exists('document_currency_formatter')) {
+    function document_currency_formatter(string $currency): NumberFormatter
+    {
+        $locale = match ($currency) {
+            'ETB' => 'en_ET',
+            'PHP' => 'en_PH',
+            default => 'en_US',
+        };
+
+        return new NumberFormatter($locale, NumberFormatter::CURRENCY);
     }
 }

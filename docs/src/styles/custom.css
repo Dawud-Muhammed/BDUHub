@@ -1,4 +1,4 @@
-/* KoAkademy shadcn theme mapped to Starlight.
+/* BDUHub shadcn theme mapped to Starlight.
    Starlight defaults to dark values on :root and light values on [data-theme='light']. */
 
 /* Self-hosted fonts (fontsource) — no external requests. */
@@ -12,44 +12,44 @@
 :root,
 :root[data-theme="dark"] {
     /* shadcn dark palette */
-    --ko-background: oklch(0.1913 0 0);
-    --ko-foreground: oklch(0.9173 0.0133 82.4015);
-    --ko-card: oklch(0.2264 0 0);
-    --ko-primary: oklch(0.852 0.0205 100.6306);
-    --ko-primary-foreground: oklch(0.3329 0 0);
-    --ko-secondary: oklch(0.252 0 0);
-    --ko-muted: oklch(0.285 0 0);
-    --ko-muted-foreground: oklch(0.6348 0.0113 81.7875);
-    --ko-accent: oklch(0.3329 0 0);
-    --ko-border: oklch(0.2931 0 0);
-    --ko-sidebar: oklch(0.173 0 0);
-    --ko-sidebar-accent: oklch(0.3329 0 0);
+    --bdu-background: #131e2a;
+    --bdu-foreground: #eaf2f8;
+    --bdu-card: #1a2939;
+    --bdu-primary: #a0d7ff;
+    --bdu-primary-foreground: #18334d;
+    --bdu-secondary: oklch(0.252 0 0);
+    --bdu-muted: oklch(0.285 0 0);
+    --bdu-muted-foreground: oklch(0.6348 0.0113 81.7875);
+    --bdu-accent: #18334d;
+    --bdu-border: oklch(0.2931 0 0);
+    --bdu-sidebar: #0d1824;
+    --bdu-sidebar-accent: #18334d;
 
     /* Starlight core colors */
-    --sl-color-white: var(--ko-foreground) !important;
-    --sl-color-gray-1: var(--ko-foreground) !important;
-    --sl-color-gray-2: oklch(0.852 0.0205 100.6306) !important;
-    --sl-color-gray-3: var(--ko-muted-foreground) !important;
+    --sl-color-white: var(--bdu-foreground) !important;
+    --sl-color-gray-1: var(--bdu-foreground) !important;
+    --sl-color-gray-2: #a0d7ff !important;
+    --sl-color-gray-3: var(--bdu-muted-foreground) !important;
     --sl-color-gray-4: oklch(0.4681 0.0069 84.5829) !important;
-    --sl-color-gray-5: var(--ko-muted) !important;
-    --sl-color-gray-6: var(--ko-secondary) !important;
-    --sl-color-black: var(--ko-background) !important;
+    --sl-color-gray-5: var(--bdu-muted) !important;
+    --sl-color-gray-6: var(--bdu-secondary) !important;
+    --sl-color-black: var(--bdu-background) !important;
 
-    --sl-color-accent-low: var(--ko-accent) !important;
-    --sl-color-accent: var(--ko-primary) !important;
-    --sl-color-accent-high: var(--ko-foreground) !important;
+    --sl-color-accent-low: var(--bdu-accent) !important;
+    --sl-color-accent: var(--bdu-primary) !important;
+    --sl-color-accent-high: var(--bdu-foreground) !important;
 
-    --sl-color-text: var(--ko-foreground) !important;
-    --sl-color-text-accent: var(--ko-primary) !important;
-    --sl-color-text-invert: var(--ko-primary-foreground) !important;
-    --sl-color-bg: var(--ko-background) !important;
-    --sl-color-bg-nav: var(--ko-sidebar) !important;
-    --sl-color-bg-sidebar: var(--ko-sidebar) !important;
-    --sl-color-bg-inline-code: var(--ko-muted) !important;
-    --sl-color-bg-accent: var(--ko-primary) !important;
-    --sl-color-hairline-light: var(--ko-border) !important;
-    --sl-color-hairline: var(--ko-border) !important;
-    --sl-color-hairline-shade: var(--ko-background) !important;
+    --sl-color-text: var(--bdu-foreground) !important;
+    --sl-color-text-accent: var(--bdu-primary) !important;
+    --sl-color-text-invert: var(--bdu-primary-foreground) !important;
+    --sl-color-bg: var(--bdu-background) !important;
+    --sl-color-bg-nav: var(--bdu-sidebar) !important;
+    --sl-color-bg-sidebar: var(--bdu-sidebar) !important;
+    --sl-color-bg-inline-code: var(--bdu-muted) !important;
+    --sl-color-bg-accent: var(--bdu-primary) !important;
+    --sl-color-hairline-light: var(--bdu-border) !important;
+    --sl-color-hairline: var(--bdu-border) !important;
+    --sl-color-hairline-shade: var(--bdu-background) !important;
 
     --sl-font: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
     --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -61,45 +61,45 @@
 
 :root[data-theme="light"] {
     /* shadcn light palette */
-    --ko-background: oklch(0.9195 0.0169 88.003);
-    --ko-foreground: oklch(0.235 0 0);
-    --ko-card: oklch(0.953 0.0156 86.4257);
-    --ko-primary: oklch(0.3012 0 0);
-    --ko-primary-foreground: oklch(0.9169 0.0175 99.616);
-    --ko-secondary: oklch(0.8647 0.0201 87.5232);
-    --ko-muted: oklch(0.834 0.0232 87.163);
-    --ko-muted-foreground: oklch(0.4688 0.0136 84.5932);
-    --ko-accent: oklch(0.9169 0.0175 99.616);
-    --ko-border: oklch(0.8434 0.0231 87.1621);
-    --ko-sidebar: oklch(0.8985 0.0199 87.5195);
-    --ko-sidebar-accent: oklch(0.9169 0.0175 99.616);
+    --bdu-background: #f7fafd;
+    --bdu-foreground: oklch(0.235 0 0);
+    --bdu-card: #ffffff;
+    --bdu-primary: #164b80;
+    --bdu-primary-foreground: #e4f1fa;
+    --bdu-secondary: #dde9f4;
+    --bdu-muted: #d9e7f2;
+    --bdu-muted-foreground: oklch(0.4688 0.0136 84.5932);
+    --bdu-accent: #e4f1fa;
+    --bdu-border: #cedde9;
+    --bdu-sidebar: #ecf3fa;
+    --bdu-sidebar-accent: #e4f1fa;
 
     /* Starlight core colors */
-    --sl-color-white: var(--ko-foreground) !important;
-    --sl-color-gray-1: var(--ko-foreground) !important;
-    --sl-color-gray-2: oklch(0.3012 0 0) !important;
-    --sl-color-gray-3: var(--ko-muted-foreground) !important;
+    --sl-color-white: var(--bdu-foreground) !important;
+    --sl-color-gray-1: var(--bdu-foreground) !important;
+    --sl-color-gray-2: #164b80 !important;
+    --sl-color-gray-3: var(--bdu-muted-foreground) !important;
     --sl-color-gray-4: oklch(0.7057 0.025 82.0932) !important;
-    --sl-color-gray-5: var(--ko-border) !important;
-    --sl-color-gray-6: var(--ko-secondary) !important;
-    --sl-color-gray-7: var(--ko-card) !important;
-    --sl-color-black: var(--ko-background) !important;
+    --sl-color-gray-5: var(--bdu-border) !important;
+    --sl-color-gray-6: var(--bdu-secondary) !important;
+    --sl-color-gray-7: var(--bdu-card) !important;
+    --sl-color-black: var(--bdu-background) !important;
 
-    --sl-color-accent-low: var(--ko-accent) !important;
-    --sl-color-accent: var(--ko-primary) !important;
-    --sl-color-accent-high: var(--ko-foreground) !important;
+    --sl-color-accent-low: var(--bdu-accent) !important;
+    --sl-color-accent: var(--bdu-primary) !important;
+    --sl-color-accent-high: var(--bdu-foreground) !important;
 
-    --sl-color-text: var(--ko-foreground) !important;
-    --sl-color-text-accent: var(--ko-primary) !important;
-    --sl-color-text-invert: var(--ko-primary-foreground) !important;
-    --sl-color-bg: var(--ko-background) !important;
-    --sl-color-bg-nav: var(--ko-sidebar) !important;
-    --sl-color-bg-sidebar: var(--ko-sidebar) !important;
-    --sl-color-bg-inline-code: var(--ko-muted) !important;
-    --sl-color-bg-accent: var(--ko-primary) !important;
-    --sl-color-hairline-light: var(--ko-border) !important;
-    --sl-color-hairline: var(--ko-border) !important;
-    --sl-color-hairline-shade: var(--ko-border) !important;
+    --sl-color-text: var(--bdu-foreground) !important;
+    --sl-color-text-accent: var(--bdu-primary) !important;
+    --sl-color-text-invert: var(--bdu-primary-foreground) !important;
+    --sl-color-bg: var(--bdu-background) !important;
+    --sl-color-bg-nav: var(--bdu-sidebar) !important;
+    --sl-color-bg-sidebar: var(--bdu-sidebar) !important;
+    --sl-color-bg-inline-code: var(--bdu-muted) !important;
+    --sl-color-bg-accent: var(--bdu-primary) !important;
+    --sl-color-hairline-light: var(--bdu-border) !important;
+    --sl-color-hairline: var(--bdu-border) !important;
+    --sl-color-hairline-shade: var(--bdu-border) !important;
 
     --sl-shadow-sm: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 1px 2px -1px hsl(0 0% 0% / 0.1) !important;
     --sl-shadow-md: 0px 4px 10px 0px hsl(0 0% 0% / 0.1), 0px 2px 4px -1px hsl(0 0% 0% / 0.1) !important;
@@ -117,22 +117,22 @@
 
 /* Make sidebar active states match shadcn's accent surface. */
 .sidebar-content a[aria-current="page"] {
-    background: var(--ko-sidebar-accent);
-    color: var(--ko-primary);
+    background: var(--bdu-sidebar-accent);
+    color: var(--bdu-primary);
     border-radius: calc(0.5rem - 2px);
 }
 
 :root[data-theme="dark"] .sidebar-content a[aria-current="page"] {
-    color: var(--ko-primary);
+    color: var(--bdu-primary);
 }
 
 /* ---------------------------------------------------------------------------
-   Revamp polish — shadcn-docs aesthetic on the KoAkademy palette.
+   Revamp polish — shadcn-docs aesthetic on the BDUHub palette.
    --------------------------------------------------------------------------- */
 
 ::selection {
-    background: var(--ko-muted);
-    color: var(--ko-foreground);
+    background: var(--bdu-muted);
+    color: var(--bdu-foreground);
 }
 
 /* Typography: tighter display headings, relaxed reading rhythm. */
@@ -161,7 +161,7 @@
 /* Links: quiet underline that strengthens on hover. */
 .sl-markdown-content a {
     text-decoration: underline;
-    text-decoration-color: var(--ko-border);
+    text-decoration-color: var(--bdu-border);
     text-underline-offset: 0.2em;
     transition: text-decoration-color 120ms ease;
 }
@@ -172,8 +172,8 @@
 
 /* Inline code: chip style like shadcn docs. */
 .sl-markdown-content code:not(pre code) {
-    background: var(--ko-muted);
-    border: 1px solid var(--ko-border);
+    background: var(--bdu-muted);
+    border: 1px solid var(--bdu-border);
     border-radius: 0.3rem;
     padding: 0.1em 0.35em;
     font-size: 0.875em;
@@ -191,7 +191,7 @@
 
 /* Tables: full borders, padded cells, prominent header. */
 .sl-markdown-content table {
-    border: 1px solid var(--ko-border);
+    border: 1px solid var(--bdu-border);
     border-radius: 0.5rem;
     overflow: hidden;
     display: block;
@@ -200,32 +200,32 @@
 
 .sl-markdown-content th,
 .sl-markdown-content td {
-    border: 1px solid var(--ko-border);
+    border: 1px solid var(--bdu-border);
     padding: 0.5rem 0.875rem;
 }
 
 .sl-markdown-content th {
-    background: var(--ko-secondary);
+    background: var(--bdu-secondary);
     font-weight: 600;
     text-align: left;
 }
 
 /* Cards: bordered surfaces with a quiet hover lift. */
 .card {
-    border: 1px solid var(--ko-border) !important;
-    background: var(--ko-card) !important;
+    border: 1px solid var(--bdu-border) !important;
+    background: var(--bdu-card) !important;
     transition:
         border-color 150ms ease,
         transform 150ms ease;
 }
 
 .card:hover {
-    border-color: var(--ko-muted-foreground) !important;
+    border-color: var(--bdu-muted-foreground) !important;
 }
 
 /* Link cards behave like navigable surfaces. */
 .sl-link-card {
-    border: 1px solid var(--ko-border) !important;
+    border: 1px solid var(--bdu-border) !important;
     border-radius: 0.5rem;
     transition:
         border-color 150ms ease,
@@ -233,29 +233,29 @@
 }
 
 .sl-link-card:hover {
-    border-color: var(--ko-muted-foreground) !important;
+    border-color: var(--bdu-muted-foreground) !important;
 }
 
 /* Asides: keep accent bar, align surface with the palette. */
 .starlight-aside {
-    border: 1px solid var(--ko-border);
+    border: 1px solid var(--bdu-border);
 }
 
 /* Badges: outline pill consistent with shadcn. */
 .sl-badge {
-    border: 1px solid var(--ko-border);
+    border: 1px solid var(--bdu-border);
     border-radius: 9999px;
     font-weight: 500;
 }
 
 /* Pagination: bordered cards with hover. */
 .pagination-links a {
-    border: 1px solid var(--ko-border);
+    border: 1px solid var(--bdu-border);
     transition: border-color 150ms ease;
 }
 
 .pagination-links a:hover {
-    border-color: var(--ko-muted-foreground);
+    border-color: var(--bdu-muted-foreground);
 }
 
 /* Sidebar: refined group labels and spacing. */
@@ -271,12 +271,12 @@
 }
 
 .sidebar-content a:hover {
-    background: var(--ko-secondary);
+    background: var(--bdu-secondary);
 }
 
 /* Mobile nav (starlight-menu-dialog) keeps the same treatment. */
 starlight-menu-dialog a[aria-current="page"] {
-    background: var(--ko-sidebar-accent);
+    background: var(--bdu-sidebar-accent);
     border-radius: calc(0.5rem - 2px);
 }
 
@@ -288,7 +288,7 @@ starlight-menu-dialog a[aria-current="page"] {
 }
 
 .hero .tagline {
-    color: var(--ko-muted-foreground);
+    color: var(--bdu-muted-foreground);
 }
 
 .hero .actions a {
@@ -307,7 +307,7 @@ starlight-menu-dialog a[aria-current="page"] {
 .sl-markdown-content a:focus-visible,
 .sidebar-content a:focus-visible,
 .pagination-links a:focus-visible {
-    outline: 2px solid var(--ko-muted-foreground);
+    outline: 2px solid var(--bdu-muted-foreground);
     outline-offset: 2px;
 }
 

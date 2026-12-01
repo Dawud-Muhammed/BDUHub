@@ -14,7 +14,7 @@ Run locally:
     node --test tests/Unit/module-page-registry.test.mjs
     npm run build
 
-The starter's own workflow runs on pushes and pull requests in a contributor's repository. It installs that package into a Koakademy host workbench, checks formatting and behavior, and builds browser/SSR assets. Pin the workbench to the first compatible released SDK revision before publishing the template externally.
+The starter's own workflow runs on pushes and pull requests in a contributor's repository. It installs that package into a BDUHub host workbench, checks formatting and behavior, and builds browser/SSR assets. Pin the workbench to the first compatible released SDK revision before publishing the template externally.
 
 Registry signing and production publishing remain separate from contributor CI. The module registry documentation explains the review handoff; workflow changes are maintained in the separate registry repository.
 

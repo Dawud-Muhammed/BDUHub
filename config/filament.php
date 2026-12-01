@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+$pusherKey = env('VITE_PUSHER_APP_KEY');
+
 return [
 
     /*
@@ -9,8 +11,7 @@ return [
     | Broadcasting
     |--------------------------------------------------------------------------
     |
-    | By uncommenting the Laravel Echo configuration, you may connect Filament
-    | to any Pusher-compatible websockets server.
+    | Set the public Pusher key to connect Filament to a compatible server.
     |
     | This will allow your users to receive real-time notifications.
     |
@@ -18,9 +19,9 @@ return [
 
     'broadcasting' => [
 
-        'echo' => [
+        'echo' => filled($pusherKey) ? [
             'broadcaster' => 'pusher',
-            'key' => env('VITE_PUSHER_APP_KEY'),
+            'key' => $pusherKey,
             'cluster' => env('VITE_PUSHER_APP_CLUSTER'),
             'wsHost' => env('VITE_PUSHER_HOST'),
             'wsPort' => env('VITE_PUSHER_PORT'),
@@ -29,7 +30,7 @@ return [
             'disableStats' => true,
             'encrypted' => true,
             'forceTLS' => true,
-        ],
+        ] : null,
 
     ],
 

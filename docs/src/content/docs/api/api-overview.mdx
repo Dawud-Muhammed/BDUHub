@@ -1,20 +1,20 @@
 ---
 title: API Overview
-description: The tested public API subset for KoAkademy beta releases.
+description: The tested public API subset for BDUHub beta releases.
 ---
 
 # API Overview
 
-KoAkademy's API is beta. Only the routes listed here are a documented integration surface:
+BDUHub's API is beta. Only the routes listed here are a documented integration surface:
 
 | Authentication | Method and path | Purpose |
 | --- | --- | --- |
 | Optional feature, public | `GET /api/v1/public/settings` | Selected public website settings |
 | Laravel Sanctum | `GET /api/settings` and settings routes | Read and manage general settings |
 | Laravel Sanctum | `POST /api/students/verify` | Match a student ID and email |
-| OAuth (read or approved write) or Laravel Sanctum (`mcp:*`) | `POST /mcp/koakademy` | Model Context Protocol (MCP) server for AI agents |
+| OAuth (read or approved write) or Laravel Sanctum (`mcp:*`) | `POST /mcp/bduhub` | Model Context Protocol (MCP) server for AI agents |
 
-Routes that exist in the application but are not listed here are internal and may change without a public compatibility guarantee. In particular, KoAkademy does not publish a student CRUD API contract.
+Routes that exist in the application but are not listed here are internal and may change without a public compatibility guarantee. In particular, BDUHub does not publish a student CRUD API contract.
 
 ## Base URL
 
@@ -24,7 +24,7 @@ Use the configured application origin and `/api`, for example:
 https://school.example/api
 ```
 
-Do not substitute a fictional shared KoAkademy API hostname; self-hosted installations serve their own API.
+Do not substitute a fictional shared BDUHub API hostname; self-hosted installations serve their own API.
 
 ## Authentication
 
@@ -43,6 +43,6 @@ MCP clients may instead use browser-based OAuth authorization, including optiona
 
 Requests and responses use JSON and normal HTTP status codes. Callers must handle at least `401` for missing/invalid authentication, `403` for denied actions, `404` for missing or disabled resources, and `422` for validation errors.
 
-Field-level compatibility is limited to examples covered by endpoint tests. Pin the latest stable KoAkademy version and verify integrations in staging before upgrades.
+Field-level compatibility is limited to examples covered by endpoint tests. Pin the latest stable BDUHub version and verify integrations in staging before upgrades.
 
 Continue with [Model Context Protocol (MCP)](./mcp/), [Authenticated settings](./developer-api/), or [Student verification](./student-verification-api/).

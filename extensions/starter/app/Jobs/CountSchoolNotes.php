@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Koakademy\SchoolNotes\Jobs;
+namespace BDUHub\SchoolNotes\Jobs;
 
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Cache;
-use Koakademy\SchoolNotes\Models\SchoolNote;
+use BDUHub\SchoolNotes\Models\SchoolNote;
 
 final class CountSchoolNotes implements ShouldQueue
 {

@@ -341,7 +341,7 @@ export function LoginForm({ className, demoMode, errors, status, pendingSocialLi
                                 id="email"
                                 type="email"
                                 autoComplete="username webauthn"
-                                placeholder="name@school.edu"
+                                placeholder="name@bduhub.test"
                                 required
                                 autoFocus
                                 value={data.email}

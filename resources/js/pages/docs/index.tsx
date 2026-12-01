@@ -95,7 +95,7 @@ const documentationAreaLabels: Record<DocumentationType, string> = {
 
 export default function DocsIndex() {
     const { props } = usePage<PageProps>();
-    const orgShortName = props.branding?.organizationShortName || "UNI";
+    const orgShortName = props.branding?.organizationShortName || "BDU";
     const seo = props.seo;
 
     const { slug, type, page, navigation } = props;

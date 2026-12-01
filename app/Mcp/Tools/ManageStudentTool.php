@@ -171,8 +171,8 @@ final class ManageStudentTool extends Tool
             'status' => $schema->string()->description('Status: enrolled, applicant, graduated, on_leave, dropped.'),
             'reason' => $schema->string()->description('Reason for archiving, soft-deleting, or transferring records.'),
             'idempotency_key' => $schema->string()->description('Unique idempotency key for safe retries on create.'),
-            'ethnicity' => $schema->string()->description('Ethnicity / ethnolinguistic group, e.g. Ilocano, Kankanaey, Ibaloi.'),
-            'region_of_origin' => $this->choiceField($schema, 'region_of_origin', 'Region of origin. Accepts "CAR - Cordillera Administrative Region" style values and normalizes them.'),
+            'ethnicity' => $schema->string()->description('Self-reported ethnicity or ethnolinguistic group.'),
+            'region_of_origin' => $this->choiceField($schema, 'region_of_origin', 'Region of origin. Philippine reporting accepts region codes and full region labels.'),
             'province_of_origin' => $schema->string()->description('Province of origin.'),
             'city_of_origin' => $schema->string()->description('City / municipality of origin.'),
             'is_indigenous_person' => $schema->boolean()->description('Member of an Indigenous Peoples (IP) community.'),
@@ -185,7 +185,7 @@ final class ManageStudentTool extends Tool
             'is_magna_carta' => $schema->boolean()->description('Magna Carta of the Poor beneficiary.'),
             'is_underprivileged' => $schema->boolean()->description('Classified as underprivileged / low-income assistance.'),
             'is_first_generation' => $schema->boolean()->description('First-generation college student.'),
-            'family_income_bracket' => $this->choiceField($schema, 'family_income_bracket', 'Annual household income bracket. Accepts the label form e.g. "₱250,000 and below" and normalizes to the stored key.'),
+            'family_income_bracket' => $this->choiceField($schema, 'family_income_bracket', 'Annual household income bracket. Accepts the stored key or the income label in the configured currency.'),
         ];
     }
 

@@ -40,7 +40,7 @@ function grantFinancialDocumentFinanceAccess(User $user): void
 
 function enableFinancialDocumentMail(): GeneralSetting
 {
-    $settings = GeneralSetting::query()->firstOrCreate([], ['site_name' => 'KoAcademy']);
+    $settings = GeneralSetting::query()->firstOrCreate([], ['site_name' => 'BDUHub']);
     $moreConfigs = $settings->more_configs ?? [];
     $moreConfigs['notification_channels'] = ['enabled_channels' => ['mail']];
     $moreConfigs['finance_documents'] = [
@@ -468,8 +468,8 @@ it('renders a negative assessment adjustment on an official eInvoice', function 
     ])->render();
     $adjustment = collect($invoice->snapshot['charges'])
         ->firstWhere('label', 'Assessment adjustment');
-    $formatter = new NumberFormatter('en_PH', NumberFormatter::CURRENCY);
-    $formattedAdjustment = $formatter->formatCurrency(-500, 'PHP');
+    $formatter = new NumberFormatter('en_ET', NumberFormatter::CURRENCY);
+    $formattedAdjustment = $formatter->formatCurrency(-500, 'ETB');
 
     expect($adjustment['amount'])->toEqual(-500.0)
         ->and((float) collect($invoice->snapshot['charges'])->sum('amount'))->toBe(4500.0)

@@ -1,4 +1,4 @@
-# Self-contained local development container for KoAkademy.
+# Self-contained local development container for BDUHub.
 # Builds cleanly on a fresh clone (before vendor/ or node_modules/ exist)
 # and pins the same patched PHP 8.5.12 and Node.js 26.13.0 runtimes used in
 # production Docker builds.
@@ -70,7 +70,7 @@ RUN setcap "cap_net_bind_service=+ep" /usr/local/bin/php \
     && useradd -ms /bin/bash --no-user-group -g "${WWWGROUP}" -u "${WWWUSER}" sail \
     && git config --system --add safe.directory /var/www/html
 
-COPY php.ini /usr/local/etc/php/conf.d/99-koakademy-dev.ini
+COPY php.ini /usr/local/etc/php/conf.d/99-bduhub-dev.ini
 COPY supervisord.conf /etc/supervisor/conf.d/supervisord.conf
 COPY start-container /usr/local/bin/start-container
 RUN chmod +x /usr/local/bin/start-container
